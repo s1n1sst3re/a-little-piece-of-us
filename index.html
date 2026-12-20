@@ -1615,35 +1615,35 @@
     }
 
 
-    /* LIVE DAYS TOGETHER COUNTER */
-    .together-counter {
+    /* STATIC ARCHIVE MARKER */
+    .archive-note {
       display: grid;
       justify-items: center;
       gap: 5px;
       width: max-content;
-      max-width: 100%;
+      max-width: min(100%, 340px);
       margin: 20px auto 0;
-      padding: 12px 22px 13px;
+      padding: 13px 25px 14px;
       border: 1px solid rgba(218,204,157,.25);
       border-radius: 4px;
       background: linear-gradient(145deg, rgba(28,48,34,.68), rgba(9,18,12,.54));
       box-shadow: 0 10px 34px rgba(0,0,0,.14), inset 0 0 22px rgba(218,204,157,.035);
       text-align: center;
     }
-    .counter-caption {
+    .archive-caption {
       color: #d9bd7a;
       font-size: .5rem;
       letter-spacing: .22em;
     }
-    .counter-value-row { display: flex; align-items: baseline; gap: 8px; }
-    .counter-value-row strong {
+    .archive-value-row { display: flex; align-items: baseline; gap: 8px; }
+    .archive-value-row strong {
       color: #f1e4c2;
       font: 400 clamp(1.7rem, 5vw, 2.25rem)/1 Georgia, serif;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 0 22px rgba(215,184,111,.22);
     }
-    .counter-value-row span { color: #d8c99e; font: .84rem Georgia, serif; }
-    .counter-note { color: rgba(212,204,177,.58); font-size: .53rem; letter-spacing: .08em; }
+    .archive-value-row span { color: #d8c99e; font: .84rem Georgia, serif; }
+    .archive-subnote { color: rgba(212,204,177,.58); font-size: .53rem; letter-spacing: .08em; }
 
     /* SCRAPBOOK PAGES — warm paper, album corners and instant-photo frames */
     .tree-branch {
@@ -1752,7 +1752,7 @@
     .tree-branch .memory-photo-button:nth-child(even) { rotate: 1deg; }
     .tree-root { box-shadow: 0 18px 60px rgba(0,0,0,.2), inset 0 0 30px rgba(218,204,157,.05); }
     @media (max-width: 760px) {
-      .together-counter { margin-top: 17px; padding: 10px 17px 11px; }
+      .archive-note { margin-top: 17px; padding: 10px 17px 11px; }
       .tree-branch { padding: 14px 12px 15px; }
       .branch-heading { min-height: 0; padding: 2px 4px 11px; }
       .branch-title { font-size: 1.27rem; }
@@ -1764,7 +1764,7 @@
       .memory-photo-shelf { padding-top: 6px; }
     }
     @media (max-width: 390px) {
-      .together-counter { padding: 9px 15px 10px; }
+      .archive-note { padding: 9px 15px 10px; }
       .tree-branch { padding-left: 9px; padding-right: 9px; }
       .memory-toggle { padding: 10px 8px; }
     }
@@ -1858,7 +1858,7 @@
     }
 
 
-    /* Final polish for the tree ornaments and first-load counter animation */
+    /* Final polish for the tree ornaments */
     .tree-ornament:before {
       top: -15px;
       left: 50%;
@@ -1884,7 +1884,7 @@
     }
     .tree-ornament:after { z-index: 3; }
     @media (prefers-reduced-motion: reduce) {
-      .together-counter, .tree-ornament { animation: none !important; }
+      .archive-note, .tree-ornament { animation: none !important; }
     }
 
     /* Final scene: robust CSS snowfall, brighter bulbs and an uncropped globe. */
@@ -5157,7 +5157,7 @@
     .hero-inner > h1,
     .hero-inner > .hero-copy,
     .hero-inner > .hero-actions,
-    .hero-inner > .together-counter {
+    .hero-inner > .archive-note {
       opacity: 0;
       animation: heroArrival .82s cubic-bezier(.2,.7,.2,1) both;
     }
@@ -5166,7 +5166,7 @@
     .hero-inner > h1 { animation-delay: .34s; }
     .hero-inner > .hero-copy { animation-delay: .48s; }
     .hero-inner > .hero-actions { animation-delay: .62s; }
-    .hero-inner > .together-counter { animation-delay: .76s; }
+    .hero-inner > .archive-note { animation-delay: .76s; }
     @keyframes heroArrival {
       from { opacity: 0; transform: translate3d(0,16px,0); filter: blur(4px); }
       to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
@@ -5405,7 +5405,7 @@
     }
     @media (max-width: 760px) {
       .hero-ambient i { box-shadow: 0 0 6px 1px rgba(235,203,137,.18); }
-      .hero-inner > .together-counter { margin-top: 21px; }
+      .hero-inner > .archive-note { margin-top: 21px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-ambient i,
@@ -5414,7 +5414,7 @@
       .hero-inner > h1,
       .hero-inner > .hero-copy,
       .hero-inner > .hero-actions,
-      .hero-inner > .together-counter,
+      .hero-inner > .archive-note,
       .heart-stage:before {
         animation: none !important;
         opacity: 1 !important;
@@ -5470,13 +5470,13 @@
         <div class="hero-actions">
           <a class="button" href="#letter">прочитать письмо <span class="arrow">↓</span></a>
         </div>
-        <div class="together-counter" aria-label="Счётчик дней с 11 июля 2026 года">
-          <span class="counter-caption">С 11 ИЮЛЯ 2026</span>
-          <div class="counter-value-row">
-            <strong id="together-count" data-current="0">163</strong>
-            <span id="together-unit">дня вместе</span>
+        <div class="archive-note" aria-label="21 страница воспоминаний">
+          <span class="archive-caption">ЛИЧНЫЙ АРХИВ</span>
+          <div class="archive-value-row">
+            <strong>21</strong>
+            <span>страница</span>
           </div>
-          <span class="counter-note">и каждый день — часть истории</span>
+          <span class="archive-subnote">маленькие моменты, сохранённые здесь</span>
         </div>
       </div>
       <div class="hero-foot">some moments deserve to stay</div>
@@ -5659,50 +5659,6 @@
     if (entryCode !== 'c6e8f91a4b2d7c035a6e2b91') {
       document.body.innerHTML = '<main class="entry-gate"><div><div class="mark">✦</div><div class="kicker">a quiet little place</div><h1>Этот архив ждёт приглашения.</h1><p>Открой его по персональной ссылке.</p></div></main>';
     } else {
-    // Count calendar days inclusively from the day the relationship began.
-    const togetherStart = Date.UTC(2026, 6, 11);
-    const togetherCount = document.getElementById('together-count');
-    const togetherUnit = document.getElementById('together-unit');
-
-    function dayWord(value) {
-      const n = Math.abs(value) % 100;
-      const last = n % 10;
-      if (n > 10 && n < 20) return 'дней вместе';
-      if (last === 1) return 'день вместе';
-      if (last >= 2 && last <= 4) return 'дня вместе';
-      return 'дней вместе';
-    }
-
-    function updateTogetherCounter(animate) {
-      if (!togetherCount || !togetherUnit) return;
-      const now = new Date();
-      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      const days = Math.max(1, Math.floor((todayUtc - togetherStart) / 86400000) + 1);
-      const current = Number(togetherCount.dataset.current || 0);
-      const motionPreference = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      togetherUnit.textContent = dayWord(days);
-      togetherCount.dataset.current = String(days);
-      if (!animate || motionPreference || current === days) {
-        togetherCount.textContent = String(days);
-        return;
-      }
-      const startedAt = performance.now();
-      const duration = 950;
-      function tick(time) {
-        const progress = Math.min(1, (time - startedAt) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        togetherCount.textContent = String(Math.round(current + (days - current) * eased));
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    updateTogetherCounter(true);
-    window.addEventListener('focus', function () { updateTogetherCounter(false); });
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) updateTogetherCounter(false);
-    });
-
     const memories = [
       { group: 'beginning', date: '10.05.2025', title: 'Первая прогулка', subtitle: 'самое начало', text: 'Первая прогулка вместе. Момент, когда мы впервые пошли вместе гулять.' },
       { group: 'beginning', date: '31.05.2026', title: 'Снова встретились', subtitle: 'спустя время', text: 'Мы снова пересеклись и постепенно начали общаться.' },
