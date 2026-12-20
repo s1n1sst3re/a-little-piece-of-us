@@ -7983,6 +7983,105 @@
       }
     }
 
+  
+    /* THE LAST PAGE — layered torn paper, a quiet margin and a folded corner. */
+    .final-letter-card {
+      filter:
+        drop-shadow(0 23px 31px rgba(0,0,0,.40))
+        drop-shadow(0 2px 2px rgba(238,220,181,.10));
+    }
+    .final-letter-card:before {
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255,255,255,.72), transparent 35%),
+        radial-gradient(ellipse at 88% 90%, rgba(129,91,51,.14), transparent 43%),
+        linear-gradient(90deg, rgba(151,82,61,.045) 0 1px, transparent 1px 100%),
+        repeating-linear-gradient(0deg, rgba(105,79,43,.026) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #f3ead7 0%, #e5d7ba 49%, #eee3ce 100%);
+    }
+    .final-paper-margin {
+      position:absolute;
+      z-index:0;
+      top:19%;
+      bottom:17%;
+      left:7.4%;
+      width:1px;
+      background:linear-gradient(180deg,transparent,rgba(158,91,75,.34) 12%,rgba(158,91,75,.34) 88%,transparent);
+      box-shadow:1px 0 0 rgba(255,255,255,.24);
+      pointer-events:none;
+    }
+    .final-paper-fold {
+      position:absolute;
+      z-index:2;
+      right:2.5%;
+      bottom:2.3%;
+      width:clamp(31px,5vw,47px);
+      aspect-ratio:1;
+      clip-path:polygon(0 100%,100% 0,100% 100%);
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.64),transparent 42%),
+        linear-gradient(135deg,#d2c19e 0%,#f0e5ce 48%,#b5a17b 100%);
+      filter:drop-shadow(-3px -3px 3px rgba(73,51,29,.22));
+      opacity:.8;
+      pointer-events:none;
+    }
+    .final-paper-handnote {
+      display:block;
+      width:max-content;
+      max-width:100%;
+      margin:22px 0 -7px auto;
+      color:rgba(126,91,58,.78);
+      font:italic .86rem/1.35 "Segoe Script","Bradley Hand",cursive;
+      letter-spacing:.015em;
+      text-align:right;
+      transform:rotate(-1.8deg);
+      opacity:0;
+    }
+    .final-scene.is-revealed .final-paper-handnote {
+      animation:finalInkReveal .62s cubic-bezier(.2,.7,.2,1) 1.58s both;
+    }
+    .final-scene.is-revealed .final-paper-fold {
+      animation:finalFoldSettle .72s cubic-bezier(.2,.72,.18,1) 1.74s both;
+    }
+    @keyframes finalFoldSettle {
+      from { opacity:0; transform:translate(5px,-5px) rotate(7deg); }
+      to { opacity:.8; transform:translate(0,0) rotate(0); }
+    }
+    .final-paper-tape {
+      height:27px;
+      width:clamp(82px,11vw,100px);
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.42),transparent 34%,rgba(117,91,58,.08) 100%),
+        repeating-linear-gradient(90deg,rgba(133,111,75,.035) 0 1px,transparent 1px 5px),
+        linear-gradient(90deg,#f3e8c9,#d8c8a4 52%,#f1e5c4);
+      box-shadow:0 3px 7px rgba(61,43,23,.22),inset 0 1px 1px rgba(255,255,255,.55);
+    }
+    .final-paper-tape:before {
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:4px;
+      height:1px;
+      background:rgba(119,94,58,.12);
+    }
+    @media(max-width:760px) {
+      .final-paper-margin { left:6.5%; }
+      .final-paper-fold { right:2.8%; bottom:2.4%; width:33px; }
+      .final-paper-handnote { font-size:.75rem; margin-top:19px; }
+      .final-paper-tape { height:24px; }
+    }
+    @media(max-width:390px) {
+      .final-paper-handnote { font-size:.68rem; }
+      .final-paper-fold { width:29px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .final-paper-handnote,.final-paper-fold {
+        opacity:.8 !important;
+        animation:none !important;
+        transform:none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -8220,10 +8319,13 @@
         <article class="final-letter-card">
           <span class="paper-corner paper-corner-top" aria-hidden="true">✦</span>
           <span class="final-paper-tape" aria-hidden="true"></span>
+          <span class="final-paper-margin" aria-hidden="true"></span>
+          <span class="final-paper-fold" aria-hidden="true"></span>
           <div class="final-archive-stamp">ЛИСТ 21 · ЗИМА 2027</div>
           <div class="final-kicker">a little christmas keepsake</div>
           <h2>Пусть новый год принесёт чудеса</h2>
-          <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний - с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
+          <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний — с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
+          <span class="final-paper-handnote">из тех дней, что хочется хранить</span>
           <span class="final-date">С теплом, Захар · 2027</span>
           <span class="paper-corner paper-corner-bottom" aria-hidden="true">✧</span>
         </article>
@@ -9413,7 +9515,14 @@
     });
     letterClose.addEventListener('click', function () {
       setLetterOpen(false);
-      window.setTimeout(function () { letterToggle.focus(); }, 950);
+      // Restore keyboard focus without moving the visitor's reading position.
+      window.setTimeout(function () {
+        try {
+          letterToggle.focus({ preventScroll: true });
+        } catch (error) {
+          letterToggle.focus();
+        }
+      }, 950);
     });
 
 
