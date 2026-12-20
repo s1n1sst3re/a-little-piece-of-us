@@ -2845,6 +2845,54 @@
     @media (prefers-reduced-motion: reduce) {
       .book-cover,.book-stage.is-open .book-spread,.book-page.is-visible,.book-stage.turning-forward .book-spread,.book-stage.turning-back .book-spread { animation:none; transition:none; }
     }
+
+
+
+    /* PHOTO ACCESSIBILITY: let every album page grow to fit its complete gallery. */
+    .book-spread { min-height:0; height:auto; overflow:visible; }
+    .book-pages { min-height:0; height:auto; align-items:stretch; }
+    .book-page { min-height:0; height:auto; }
+    .book-page-paper { min-height:590px; height:auto; overflow:visible; }
+    .book-page .memory-detail { overflow:visible; }
+    .book-page .memory-photo-shelf { grid-auto-rows:auto; align-items:start; }
+    .book-page .memory-photo-button {
+      height:clamp(132px,16vw,176px); min-height:132px; padding:7px 7px 25px;
+      touch-action:manipulation; -webkit-tap-highlight-color:rgba(143,111,63,.18);
+      opacity:1; transform:none; z-index:2;
+    }
+    .book-page .memory-photo-button img { pointer-events:none; }
+    .book-page .memory-photo-button:active { transform:scale(.975); }
+    .book-page .memory-photo-button:disabled { opacity:.55; cursor:wait; }
+    .book-page .memory-photo-button.is-ready { opacity:1; }
+    .book-page .memory-photo-button .photo-handwritten-caption { pointer-events:none; }
+    .book-page .memory-photo-button .film-stamp,
+    .book-page .memory-photo-button .photo-mount-corner { pointer-events:none; }
+    @media (max-width:760px) {
+      .book-spread { min-height:0; height:auto; overflow:visible; }
+      .book-pages { min-height:0; height:auto; display:block; }
+      .book-page { min-height:0; height:auto; padding:7px; }
+      .book-page-paper { min-height:0; height:auto; overflow:visible; padding:23px 17px 28px; }
+      .book-page .memory-photo-shelf,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+        grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin-top:17px;
+      }
+      .book-page .memory-photo-button,
+      .book-page .memory-detail.has-many-photos .memory-photo-button {
+        width:100%; height:clamp(138px,39vw,178px); min-height:138px; padding:6px 6px 24px;
+      }
+      .book-page .memory-photo-button .photo-handwritten-caption { font-size:.58rem; }
+      .book-page .memory-video video { max-height:260px; }
+      .book-page-heading { padding:22px 5px 17px; }
+    }
+    @media (max-width:390px) {
+      .book-page-paper { padding:21px 13px 25px; }
+      .book-page .memory-photo-shelf,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf { gap:8px; }
+      .book-page .memory-photo-button,
+      .book-page .memory-detail.has-many-photos .memory-photo-button {
+        height:140px; min-height:140px; padding:5px 5px 23px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -3208,11 +3256,19 @@
       else if (event.clientX > rect.right - rect.width * .28) turnBook(1);
     });
     let bookTouchStartX = 0;
+    let bookTouchCanTurn = false;
     bookStage.addEventListener('touchstart', function (event) {
-      if (event.touches && event.touches.length === 1) bookTouchStartX = event.touches[0].clientX;
+      if (event.touches && event.touches.length === 1) {
+        bookTouchStartX = event.touches[0].clientX;
+        bookTouchCanTurn = !event.target.closest('.memory-photo-button, .memory-video, video, .book-controls, button');
+      }
     }, { passive: true });
     bookStage.addEventListener('touchend', function (event) {
-      if (!bookOpened || !event.changedTouches || !event.changedTouches.length) return;
+      if (!bookOpened || !bookTouchCanTurn || !event.changedTouches || !event.changedTouches.length) {
+        bookTouchCanTurn = false;
+        return;
+      }
+      bookTouchCanTurn = false;
       const delta = event.changedTouches[0].clientX - bookTouchStartX;
       if (Math.abs(delta) > 48) turnBook(delta < 0 ? 1 : -1);
     }, { passive: true });
