@@ -6657,9 +6657,11 @@
       button.setAttribute('aria-label', 'Открыть фотографию: ' + (photo.caption || photo.file));
 
       const image = document.createElement('img');
-      image.loading = 'lazy';
+      // Safari may defer lazy images inside initially hidden book pages forever.
+      // Memory photos must load immediately so their open buttons become available.
+      image.loading = className === 'memory-photo-button' ? 'eager' : 'lazy';
       image.decoding = 'async';
-      image.fetchPriority = 'low';
+      image.fetchPriority = className === 'memory-photo-button' ? 'auto' : 'low';
       image.alt = photo.caption || 'Фотография из архива';
 
       const photoItem = {
@@ -6783,9 +6785,11 @@
         tile.className = 'book-gallery-item';
         tile.style.setProperty('--tilt', (Math.random() * 1.8 - .9).toFixed(2) + 'deg');
         const image = document.createElement('img');
-        image.loading = 'lazy';
+        // The gallery is built while its overlay is hidden; eager avoids Safari's
+        // lazy-loading stall when the overlay becomes visible.
+        image.loading = 'eager';
         image.decoding = 'async';
-        image.fetchPriority = 'low';
+        image.fetchPriority = 'auto';
         image.src = item.src;
         image.alt = item.alt;
         const caption = document.createElement('span');
