@@ -1339,6 +1339,17 @@
       text-transform: uppercase;
       cursor: pointer;
     }
+    .letter-continue-wrap {
+      display: flex;
+      justify-content: center;
+      min-height: 0;
+      margin-top: 24px;
+    }
+    .letter-continue[hidden] { display: none; }
+    .letter-continue {
+      animation: reveal .45s ease both;
+      scroll-margin-top: 90px;
+    }
 
     /* LAST PAGE */
     .final-scene {
@@ -1881,7 +1892,7 @@
         <h1 id="main-title">A LITTLE <span>PIECE OF US</span></h1>
         <p class="hero-copy">Здесь собраны маленькие моменты, которые однажды стали важными. Память о хороших днях.</p>
         <div class="hero-actions">
-          <a class="button" href="#memories">открыть воспоминания <span class="arrow">↘</span></a>
+          <a class="button" href="#letter">прочитать письмо <span class="arrow">↓</span></a>
         </div>
         <div class="together-counter" aria-label="Счётчик дней с 11 июля 2026 года">
           <span class="counter-caption">С 11 ИЮЛЯ 2026</span>
@@ -1924,6 +1935,11 @@
             <p class="letter-signature">— Захар</p>
             <button class="letter-close" id="letter-close" type="button">сложить письмо</button>
           </article>
+        </div>
+        <div class="letter-continue-wrap">
+          <a class="button letter-continue" id="letter-continue" href="#memories" hidden>
+            открыть воспоминания <span class="arrow">↘</span>
+          </a>
         </div>
       </div>
     </section>
@@ -2434,6 +2450,8 @@
       envelopeArt.classList.toggle('open', open);
       letterToggle.setAttribute('aria-expanded', String(open));
       letterPaper.hidden = !open;
+      const continueButton = document.getElementById('letter-continue');
+      if (continueButton) continueButton.hidden = !open;
       if (open) {
         letterPaper.classList.remove('is-open');
         requestAnimationFrame(function () { letterPaper.classList.add('is-open'); });
