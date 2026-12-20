@@ -2047,7 +2047,7 @@
     }
 
 
-    /* Footer keepsake: the elf sits on the footer edge; the memory is a Polaroid. */
+    /* Footer keepsake: the elf sits on the left edge of the footer. */
     .final-scene { padding-bottom: 160px; }
     .final-elf { display: none !important; }
     .footer {
@@ -2076,34 +2076,6 @@
       image-rendering: pixelated;
       filter: drop-shadow(0 10px 24px rgba(0,0,0,.42));
       pointer-events: none;
-    }
-    .footer-polaroid {
-      position: absolute;
-      z-index: 2;
-      top: -104px;
-      right: clamp(16px, 5vw, 62px);
-      width: clamp(138px, 16vw, 184px);
-      margin: 0;
-      padding: 9px 9px 23px;
-      background: #eee6d6;
-      box-shadow: 0 12px 30px rgba(0,0,0,.42), 0 2px 5px rgba(255,255,255,.12);
-      transform: rotate(3deg);
-      box-sizing: border-box;
-    }
-    .footer-polaroid img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1.5 / 1;
-      object-fit: cover;
-      object-position: center 42%;
-      filter: saturate(.88) sepia(.06);
-    }
-    .footer-polaroid figcaption {
-      margin-top: 9px;
-      color: #514638;
-      font: .68rem/1.2 var(--serif);
-      letter-spacing: .04em;
-      text-align: center;
     }
     .footer-copy {
       position: absolute;
@@ -2136,13 +2108,6 @@
         top: -103px;
         width: clamp(116px, 34vw, 148px);
       }
-      .footer-polaroid {
-        top: -87px;
-        right: 12px;
-        width: clamp(112px, 34vw, 140px);
-        padding: 7px 7px 18px;
-      }
-      .footer-polaroid figcaption { margin-top: 7px; font-size: .59rem; }
       .footer-copy {
         bottom: 18px;
         width: min(58vw, 260px);
@@ -2154,7 +2119,6 @@
     @media (max-width: 390px) {
       .footer { min-height: 180px; padding-top: 112px; }
       .footer-elf { top: -96px; width: 120px; left: 5px; }
-      .footer-polaroid { top: -80px; right: 8px; width: 112px; }
       .footer-copy { width: 58vw; font-size: .45rem; letter-spacing: .08em; }
     }
 
@@ -2263,7 +2227,7 @@
     }
     .paper-corner-top { top: 24px; right: 34px; font-size: 19px; }
     .paper-corner-bottom { bottom: 23px; left: 34px; font-size: 14px; }
-    /* Warm light behind the elf and the Polaroid, with restrained gold details. */
+    /* Warm light behind the elf, with restrained gold details. */
     .footer:before {
       content: "";
       position: absolute;
@@ -2274,9 +2238,7 @@
       right: -5%;
       height: 310px;
       background:
-        radial-gradient(ellipse at 13% 56%, rgba(235,190,103,.22), transparent 25%),
-        radial-gradient(ellipse at 88% 52%, rgba(235,190,103,.19), transparent 24%),
-        radial-gradient(ellipse at 50% 88%, rgba(117,145,91,.08), transparent 38%);
+        radial-gradient(ellipse at 13% 56%, rgba(235,190,103,.24), transparent 30%);
       filter: blur(24px);
       opacity: .9;
     }
@@ -2292,7 +2254,6 @@
       pointer-events: none;
     }
     .footer-elf { filter: drop-shadow(0 0 18px rgba(231,188,100,.24)) drop-shadow(0 10px 24px rgba(0,0,0,.42)); }
-    .footer-polaroid { filter: drop-shadow(0 0 16px rgba(231,188,100,.19)); }
     .footer-copy:before,
     .footer-copy:after {
       content: "";
@@ -2480,10 +2441,6 @@
 
   <footer class="footer">
     <img class="footer-elf" src="./assets/photos/pixelphoto.png" alt="Захар в костюме новогоднего эльфа" loading="lazy" decoding="async">
-    <figure class="footer-polaroid">
-      <img src="./assets/photos/8september2026 2.jpg" alt="Захар и Арина вместе 8 сентября 2026 года" loading="lazy" decoding="async">
-      <figcaption>8 сентября 2026</figcaption>
-    </figure>
     <div class="footer-copy">
       <span class="footer-heart">✦</span>
       A LITTLE PIECE OF US · a tiny archive of memories
