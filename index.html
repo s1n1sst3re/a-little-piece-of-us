@@ -8082,6 +8082,100 @@
       }
     }
 
+  
+    /* FINAL FIX — the closed cover and open spread share one immutable canvas. */
+    .book-stage {
+      --book-canvas-height: 660px;
+      align-items: start;
+    }
+    .book-cover-wrap,
+    .book-spread {
+      width: min(100%, 760px) !important;
+      height: var(--book-canvas-height) !important;
+      min-height: var(--book-canvas-height) !important;
+      max-height: var(--book-canvas-height) !important;
+      box-sizing: border-box !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .book-cover {
+      width: 100% !important;
+      height: var(--book-canvas-height) !important;
+      min-height: var(--book-canvas-height) !important;
+      max-height: var(--book-canvas-height) !important;
+      box-sizing: border-box !important;
+    }
+    .book-spread {
+      padding: 17px !important;
+      overflow: hidden !important;
+    }
+    .book-pages {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      align-items: stretch !important;
+    }
+    .book-page {
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: 100% !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .book-page-paper {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: 100% !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .book-page .memory-detail {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .book-stage.is-closing .book-cover-wrap {
+      width: min(100%, 760px) !important;
+      height: var(--book-canvas-height) !important;
+    }
+    .book-stage.is-closing .book-cover {
+      width: 100% !important;
+      height: var(--book-canvas-height) !important;
+      min-height: var(--book-canvas-height) !important;
+    }
+    @media (max-width: 760px) {
+      .book-stage { --book-canvas-height: 600px; }
+      .book-cover-wrap,
+      .book-spread {
+        width: 100% !important;
+        height: var(--book-canvas-height) !important;
+        min-height: var(--book-canvas-height) !important;
+        max-height: var(--book-canvas-height) !important;
+      }
+      .book-cover {
+        height: var(--book-canvas-height) !important;
+        min-height: var(--book-canvas-height) !important;
+        max-height: var(--book-canvas-height) !important;
+      }
+      .book-spread { padding: 9px !important; }
+      .book-stage.is-closing .book-cover-wrap {
+        width: 100% !important;
+        height: var(--book-canvas-height) !important;
+      }
+      .book-stage.is-closing .book-cover {
+        height: var(--book-canvas-height) !important;
+        min-height: var(--book-canvas-height) !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-page .memory-detail { scroll-behavior: auto !important; }
+    }
+
   </style>
 </head>
 <body>
