@@ -3030,6 +3030,151 @@
       .book-page .photo-handwritten-caption { font-size:.56rem; }
     }
 
+
+
+    /* PHYSICAL BOOK + TWO-SIDED PAGE TURN */
+    .book-cover-wrap::before {
+      top:5px; right:-10px; bottom:-9px; left:14px;
+      background:repeating-linear-gradient(0deg,#bca982 0 1px,#eee5d2 1px 3px,#c8b892 3px 4px);
+      border-radius:5px 15px 15px 5px;
+      box-shadow:8px 10px 20px rgba(0,0,0,.35),inset -3px 0 4px rgba(73,51,27,.18);
+    }
+    .book-cover {
+      border-left:13px solid #18251b;
+      box-shadow:0 31px 76px rgba(0,0,0,.48),inset 12px 0 18px rgba(0,0,0,.28),
+        inset 0 0 0 8px rgba(207,177,116,.075),inset 0 0 0 10px rgba(207,177,116,.28),
+        2px 0 0 rgba(231,207,157,.22),5px 0 0 rgba(15,26,18,.75);
+      transform-style:preserve-3d;
+    }
+    .book-cover strong {
+      text-shadow:1px 1px 0 rgba(255,235,190,.18),-1px -1px 0 rgba(0,0,0,.24),0 5px 18px rgba(0,0,0,.22);
+    }
+    .book-spread {
+      isolation:isolate;
+      border-left:7px solid #3b2b1d;
+      box-shadow:0 30px 75px rgba(0,0,0,.52),0 5px 0 rgba(202,180,139,.12),
+        0 10px 0 rgba(67,48,31,.6),inset 0 0 38px rgba(0,0,0,.48);
+    }
+    .book-spread::before {
+      content:""; position:absolute; z-index:0; pointer-events:none;
+      top:8px; right:-9px; bottom:-9px; left:9px; border-radius:5px 8px 8px 5px;
+      border:1px solid rgba(123,94,58,.38);
+      background:repeating-linear-gradient(0deg,#b9a783 0 1px,#f0e7d4 1px 3px,#cbb996 3px 4px);
+      box-shadow:7px 9px 18px rgba(0,0,0,.30);
+    }
+    .book-pages { z-index:1; position:relative; }
+    .book-page-paper {
+      box-shadow:inset 0 0 28px rgba(121,87,42,.10),0 3px 8px rgba(0,0,0,.16),
+        1px 0 0 rgba(255,255,255,.52),2px 1px 0 rgba(139,109,66,.22),3px 3px 5px rgba(65,46,24,.12);
+    }
+    .book-page-ending { grid-column:2; }
+    .book-page-ending .book-page-paper {
+      min-height:590px; display:flex; flex-direction:column; justify-content:center;
+      padding:28px clamp(22px,3vw,48px); text-align:center;
+      background:
+        radial-gradient(ellipse at 50% 46%,rgba(255,255,255,.60),transparent 48%),
+        radial-gradient(ellipse at 85% 90%,rgba(129,91,42,.14),transparent 45%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.025) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#f3ead7,#e1d2b2 58%,#eee2cb);
+    }
+    .book-page-ending .book-page-topline { position:absolute; top:28px; left:clamp(22px,3vw,48px); right:clamp(22px,3vw,48px); }
+    .book-page-ending .book-page-heading { padding:50px 5px 16px; }
+    .book-page-ending .book-page-heading h3 { font-size:clamp(1.7rem,3vw,2.5rem); line-height:1.08; }
+    .book-page-ending .book-page-ornament { font-size:2rem; }
+    .book-page-ending .memory-detail {
+      max-width:430px; margin:0 auto; padding:22px 10px 0; font-size:1rem; line-height:1.85;
+    }
+    .book-page-ending .memory-detail::after {
+      content:"✧   2027   ✧"; display:block; margin-top:35px;
+      color:#997747; font:.68rem var(--sans); letter-spacing:.3em;
+    }
+
+    .book-close-button {
+      border:1px solid rgba(218,204,157,.30); border-radius:999px;
+      padding:10px 15px; background:rgba(204,166,91,.055); color:#d5c49c;
+      font:.62rem var(--sans); letter-spacing:.09em; cursor:pointer;
+      transition:background .2s,border-color .2s,transform .2s;
+    }
+    .book-close-button:hover { background:rgba(204,166,91,.16); border-color:rgba(218,204,157,.58); transform:translateY(-1px); }
+    .book-close-button:disabled { opacity:.4; cursor:default; transform:none; }
+
+    .book-flip-sheet {
+      position:absolute; z-index:12; top:17px; bottom:17px; left:50%;
+      width:calc(50% - 17px); transform-style:preserve-3d; transform-origin:left center;
+      pointer-events:none; box-shadow:0 7px 16px rgba(42,27,15,.22);
+      will-change:transform;
+    }
+    .book-flip-sheet.flip-forward { animation:bookLeafForward .72s cubic-bezier(.58,.04,.32,1) both; }
+    .book-flip-sheet.flip-backward { animation:bookLeafBackward .72s cubic-bezier(.58,.04,.32,1) both; }
+    .book-flip-sheet.flip-left { left:17px; transform-origin:right center; }
+    .book-flip-sheet.flip-right { left:50%; transform-origin:left center; }
+    .book-flip-face {
+      position:absolute; inset:0; overflow:hidden; background:#e9dfca;
+      backface-visibility:hidden; -webkit-backface-visibility:hidden;
+      border:1px solid rgba(117,87,49,.28);
+    }
+    .book-flip-back { transform:rotateY(180deg); }
+    .book-flip-face > .book-page {
+      display:block !important; width:100%; height:100%; min-height:0;
+      padding:0 !important; animation:none !important;
+    }
+    .book-flip-face .book-page-paper {
+      width:100%; height:100%; min-height:100%; overflow:hidden !important;
+      border-radius:1px; box-shadow:inset 0 0 24px rgba(121,87,42,.12),0 0 5px rgba(0,0,0,.12);
+    }
+    .book-stage.turning-forward .book-spread,
+    .book-stage.turning-back .book-spread { animation:none !important; }
+    @keyframes bookLeafForward {
+      0% { transform:rotateY(0deg); box-shadow:0 4px 9px rgba(42,27,15,.14); }
+      42% { box-shadow:7px 0 16px rgba(42,27,15,.28); }
+      100% { transform:rotateY(-180deg); box-shadow:0 0 5px rgba(42,27,15,.08); }
+    }
+    @keyframes bookLeafBackward {
+      0% { transform:rotateY(0deg); box-shadow:0 4px 9px rgba(42,27,15,.14); }
+      42% { box-shadow:-7px 0 16px rgba(42,27,15,.28); }
+      100% { transform:rotateY(180deg); box-shadow:0 0 5px rgba(42,27,15,.08); }
+    }
+
+    .book-stage.is-closing .book-cover-wrap {
+      display:block; position:absolute; z-index:2; inset:0; width:100%; margin:0;
+    }
+    .book-stage.is-closing .book-cover {
+      animation:bookCoverReturn .58s cubic-bezier(.2,.72,.18,1) both;
+    }
+    .book-stage.is-closing .book-spread {
+      animation:bookCloseSpread .58s cubic-bezier(.55,.05,.35,1) both;
+      transform-origin:left center;
+    }
+    @keyframes bookCoverReturn {
+      from { transform:rotateY(-94deg); opacity:.15; }
+      to { transform:rotateY(0); opacity:1; }
+    }
+    @keyframes bookCloseSpread {
+      0% { transform:rotateY(0) scaleX(1); opacity:1; }
+      100% { transform:rotateY(-10deg) scaleX(.04); opacity:.35; }
+    }
+    @media (max-width:760px) {
+      .book-cover-wrap::before { right:-7px; bottom:-7px; left:10px; }
+      .book-cover { border-left-width:10px; }
+      .book-spread { border-left-width:4px; }
+      .book-spread::before { top:5px; right:-6px; bottom:-6px; left:5px; }
+      .book-flip-sheet { top:9px; bottom:9px; left:9px; right:9px; width:auto; }
+      .book-flip-sheet.flip-left { left:9px; right:9px; }
+      .book-flip-sheet.flip-right { left:9px; right:9px; }
+      .book-flip-sheet.flip-mobile { transform-origin:left center; }
+      .book-page-ending { grid-column:auto; }
+      .book-page-ending .book-page-paper { min-height:590px; padding:28px 20px; }
+      .book-page-ending .book-page-topline { top:22px; left:20px; right:20px; }
+      .book-page-ending .book-page-heading { padding-top:80px; }
+      .book-controls { flex-wrap:wrap; gap:12px; }
+      .book-close-button { padding:9px 13px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .book-flip-sheet,.book-stage.is-closing .book-cover,.book-stage.is-closing .book-spread {
+        animation:none !important; transition:none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -3124,7 +3269,7 @@
             <strong>A LITTLE<br><em>PIECE OF US</em></strong>
             <span class="book-cover-rule"></span>
             <span class="book-cover-caption">НАША КНИГА ВОСПОМИНАНИЙ</span>
-            <span class="book-cover-year">2025 — 2026</span>
+            <span class="book-cover-year">2025 — 2027</span>
             <span class="book-cover-open">нажми, чтобы открыть <b>↗</b></span>
           </button>
         </div>
@@ -3134,8 +3279,9 @@
         </div>
         <div class="book-controls" id="book-controls" hidden>
           <button class="book-nav-button" id="book-prev" type="button" aria-label="Предыдущие страницы">←</button>
-          <span class="book-page-count" id="book-page-count">01 / 10</span>
+          <span class="book-page-count" id="book-page-count">01 / 21</span>
           <button class="book-nav-button" id="book-next" type="button" aria-label="Следующие страницы">→</button>
+          <button class="book-close-button" id="book-close" type="button">Закрыть книгу ×</button>
         </div>
         <p class="book-hint" id="book-hint">Листай страницы стрелками или нажимай на края книги</p>
       </div>
@@ -3267,7 +3413,8 @@
       { group: 'moments', date: '22.11.2026', title: 'Тихий вечер', subtitle: 'рисунок на двоих', text: 'Ты уснула, а ещё мы вместе нарисовали картину, которой менялись каждые 5 минут.' },
       { group: 'moments', date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместное фото', text: 'Наше совместное фото и ты в новогодней шапочке.' },
       { group: 'dates', date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя.' },
-      { group: 'dates', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'маленький зимний подарок', text: 'Сделал сердце из снега и хотел подарить его тебе.' }
+      { group: 'dates', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'маленький зимний подарок', text: 'Сделал сердце из снега и хотел подарить его тебе.' },
+      { group: 'ending', date: '31.12.2026', title: 'Продолжение следует…', subtitle: 'новая глава — 2027', text: 'На этом заканчивается только эта глава. Пусть 2027 год принесёт больше светлых дней, маленьких радостей и хороших моментов, которым однажды найдётся место на новых страницах.', isEnding: true }
     ];
 
     const bookPagesRoot = document.getElementById('book-pages');
@@ -3277,6 +3424,7 @@
     const bookPageCount = document.getElementById('book-page-count');
     const bookPrev = document.getElementById('book-prev');
     const bookNext = document.getElementById('book-next');
+    const bookClose = document.getElementById('book-close');
     const bookHint = document.getElementById('book-hint');
     const bookPageElements = [];
 
@@ -3288,7 +3436,7 @@
 
     memories.forEach(function (item, index) {
       const page = document.createElement('article');
-      page.className = 'book-page';
+      page.className = 'book-page' + (item.isEnding ? ' book-ending-page' : '');
       page.setAttribute('data-memory-date', item.date);
       page.setAttribute('aria-label', 'Страница ' + String(index + 1) + ': ' + item.title);
 
@@ -3385,8 +3533,9 @@
         const visible = index >= first && index < first + bookSpreadSize();
         page.classList.toggle('is-visible', visible);
         page.classList.toggle('has-bookmark', index === bookLastReadPage);
-        page.classList.toggle('book-left-page', visible && index === first && !bookIsMobile);
-        page.classList.toggle('book-right-page', visible && index === first + 1 && !bookIsMobile);
+        const endingPage = page.classList.contains('book-ending-page');
+        page.classList.toggle('book-left-page', visible && index === first && !bookIsMobile && !endingPage);
+        page.classList.toggle('book-right-page', visible && !bookIsMobile && (index === first + 1 || endingPage));
         page.setAttribute('aria-hidden', String(!visible));
       });
       const firstNumber = bookSpreadIndex * bookSpreadSize() + 1;
@@ -3400,18 +3549,107 @@
       bookStage.classList.toggle('book-at-end', bookSpreadIndex === total - 1);
     }
 
+    function makeFlipFace(sourcePage, faceClass) {
+      const face = document.createElement('div');
+      face.className = 'book-flip-face ' + faceClass;
+      if (!sourcePage) return face;
+      const copy = sourcePage.cloneNode(true);
+      copy.classList.add('is-visible');
+      copy.classList.remove('book-left-page', 'book-right-page');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+      copy.querySelectorAll('button').forEach(function (button) { button.tabIndex = -1; });
+      copy.querySelectorAll('video').forEach(function (video) { video.removeAttribute('controls'); });
+      face.appendChild(copy);
+      return face;
+    }
+
     function turnBook(direction) {
       if (!bookOpened || bookIsTurning) return;
       const next = bookSpreadIndex + direction;
       if (next < 0 || next >= bookSpreadTotal()) return;
+
       bookIsTurning = true;
+      const spreadSize = bookSpreadSize();
+      const firstPage = bookSpreadIndex * spreadSize;
+      const nextFirstPage = next * spreadSize;
+      const isEndingPage = !bookIsMobile &&
+        bookPageElements[firstPage] &&
+        bookPageElements[firstPage].classList.contains('book-ending-page');
+      let frontIndex;
+      let backIndex;
+      let flipSide;
+      let flipDirection;
+
+      if (direction > 0) {
+        frontIndex = bookIsMobile ? firstPage : Math.min(firstPage + 1, bookPageElements.length - 1);
+        backIndex = Math.min(nextFirstPage, bookPageElements.length - 1);
+        flipSide = bookIsMobile ? 'flip-mobile' : 'flip-right';
+        flipDirection = 'flip-forward';
+      } else if (isEndingPage) {
+        // The closing page sits on the outer-right side of the final desktop spread.
+        frontIndex = firstPage;
+        backIndex = Math.min(nextFirstPage + 1, bookPageElements.length - 1);
+        flipSide = 'flip-right';
+        flipDirection = 'flip-forward';
+      } else {
+        frontIndex = firstPage;
+        backIndex = bookIsMobile
+          ? nextFirstPage
+          : Math.min(nextFirstPage + 1, bookPageElements.length - 1);
+        flipSide = bookIsMobile ? 'flip-mobile' : 'flip-left';
+        flipDirection = 'flip-backward';
+      }
+
+      const sheet = document.createElement('div');
+      sheet.className = 'book-flip-sheet ' + flipSide + ' ' + flipDirection;
+      sheet.append(
+        makeFlipFace(bookPageElements[frontIndex], 'book-flip-front'),
+        makeFlipFace(bookPageElements[backIndex], 'book-flip-back')
+      );
+      bookSpread.appendChild(sheet);
       bookStage.classList.add(direction > 0 ? 'turning-forward' : 'turning-back');
-      window.setTimeout(function () {
+      bookPrev.disabled = true;
+      bookNext.disabled = true;
+      bookClose.disabled = true;
+
+      let spreadUpdated = false;
+      const updateAtMiddle = window.setTimeout(function () {
         bookSpreadIndex = next;
         showBookSpread(direction, true);
-        bookStage.classList.remove('turning-forward','turning-back');
+        spreadUpdated = true;
+      }, 360);
+
+      function finishFlip(event) {
+        if (event && event.target !== sheet) return;
+        window.clearTimeout(updateAtMiddle);
+        if (!spreadUpdated) {
+          bookSpreadIndex = next;
+          showBookSpread(direction, true);
+        }
+        sheet.remove();
+        bookStage.classList.remove('turning-forward', 'turning-back');
         bookIsTurning = false;
-      }, 260);
+        bookClose.disabled = false;
+      }
+      sheet.addEventListener('animationend', finishFlip);
+      window.setTimeout(function () { finishFlip(); }, 820);
+    }
+
+    function closeBook() {
+      if (!bookOpened || bookIsTurning) return;
+      bookIsTurning = true;
+      bookClose.disabled = true;
+      bookStage.classList.add('is-closing');
+      window.setTimeout(function () {
+        bookStage.classList.remove('is-open', 'is-closing', 'turning-forward', 'turning-back');
+        bookControls.hidden = true;
+        bookCover.disabled = false;
+        bookOpened = false;
+        bookIsTurning = false;
+        bookClose.disabled = false;
+        bookHint.textContent = 'Книга закрыта. Нажми на обложку, чтобы продолжить чтение.';
+      }, 620);
     }
 
     bookCover.addEventListener('click', function () {
@@ -3429,6 +3667,7 @@
     });
     bookPrev.addEventListener('click', function () { turnBook(-1); });
     bookNext.addEventListener('click', function () { turnBook(1); });
+    bookClose.addEventListener('click', closeBook);
     bookStage.addEventListener('click', function (event) {
       if (!bookOpened || event.target.closest('button')) return;
       const rect = bookStage.getBoundingClientRect();
@@ -3454,6 +3693,7 @@
     }, { passive: true });
     document.addEventListener('keydown', function (event) {
       if (!bookOpened || lightbox.classList.contains('open')) return;
+      if (event.key === 'Escape') closeBook();
       if (event.key === 'ArrowLeft') turnBook(-1);
       if (event.key === 'ArrowRight') turnBook(1);
     });
