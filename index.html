@@ -5121,6 +5121,296 @@
       .envelope-hint { transition: none; }
     }
 
+  
+    /* HERO — slow drifting glimmers and a gentle staggered entrance. */
+    .hero-ambient {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-ambient i {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: rgba(255,239,199,.9);
+      box-shadow: 0 0 8px 2px rgba(235,203,137,.22), 0 0 18px rgba(207,166,96,.12);
+      opacity: 0;
+      animation: heroDust var(--duration) linear var(--delay) infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes heroDust {
+      0% { opacity: 0; transform: translate3d(0,18px,0) scale(.6); }
+      16% { opacity: var(--opacity); }
+      78% { opacity: calc(var(--opacity) * .75); }
+      100% { opacity: 0; transform: translate3d(var(--drift),-88px,0) scale(1.25); }
+    }
+    .hero-inner, .hero-foot, .hero > .star { position: relative; z-index: 1; }
+    .hero > .star { position: absolute; }
+    .hero-inner > .eyebrow,
+    .hero-inner > .heart-stage,
+    .hero-inner > h1,
+    .hero-inner > .hero-copy,
+    .hero-inner > .hero-actions,
+    .hero-inner > .together-counter {
+      opacity: 0;
+      animation: heroArrival .82s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .hero-inner > .eyebrow { animation-delay: .08s; }
+    .hero-inner > .heart-stage { animation-delay: .2s; }
+    .hero-inner > h1 { animation-delay: .34s; }
+    .hero-inner > .hero-copy { animation-delay: .48s; }
+    .hero-inner > .hero-actions { animation-delay: .62s; }
+    .hero-inner > .together-counter { animation-delay: .76s; }
+    @keyframes heroArrival {
+      from { opacity: 0; transform: translate3d(0,16px,0); filter: blur(4px); }
+      to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
+    }
+    .heart-stage:before { animation: heroHeartGlow 4.8s ease-in-out 1s infinite alternate; }
+    @keyframes heroHeartGlow {
+      from { opacity: .1; scale: .86; }
+      to { opacity: .24; scale: 1.14; }
+    }
+
+    /* ENVELOPE — layered stationery paper, diagonal folds and raised wax. */
+    .envelope-art {
+      width: min(84vw, 360px);
+      height: 226px;
+      perspective: 1100px;
+      filter: drop-shadow(0 24px 32px rgba(0,0,0,.32));
+    }
+    .envelope-back {
+      overflow: hidden;
+      border: 1px solid rgba(164,139,92,.72);
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(0deg, rgba(108,83,47,.026) 0 1px, transparent 1px 5px),
+        radial-gradient(ellipse at 18% 18%, rgba(255,255,255,.6), transparent 44%),
+        linear-gradient(142deg, #f1e7d0 0%, #dfd0ad 54%, #cbbb96 100%);
+      box-shadow:
+        inset 0 2px 6px rgba(255,255,255,.45),
+        inset 0 -12px 24px rgba(104,79,44,.12),
+        inset 0 0 0 7px rgba(255,255,255,.07);
+    }
+    .envelope-back:after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(139,111,66,.22);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .envelope-letter-peek {
+      left: 9%;
+      right: 9%;
+      bottom: 13px;
+      height: 88%;
+      border: 1px solid rgba(167,142,99,.38);
+      border-radius: 4px 4px 2px 2px;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 23px, rgba(139,110,76,.09) 23px 24px),
+        linear-gradient(135deg, #fffdf5, #eee4cf);
+      box-shadow: 0 3px 12px rgba(75,55,31,.18), inset 0 0 14px rgba(255,255,255,.65);
+      transition: transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+    .envelope-front {
+      clip-path: none;
+      background: transparent;
+      transition: clip-path .72s cubic-bezier(.2,.7,.2,1) .12s;
+    }
+    .envelope-fold {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity .4s ease .18s;
+    }
+    .envelope-fold-left {
+      clip-path: polygon(0 0, 50% 50%, 0 100%);
+      background: linear-gradient(112deg, #eee1c5, #cdb991 82%);
+      filter: drop-shadow(1px 0 1px rgba(95,72,41,.16));
+    }
+    .envelope-fold-right {
+      clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+      background: linear-gradient(248deg, #e8dbbd, #c7b287 84%);
+      filter: drop-shadow(-1px 0 1px rgba(95,72,41,.14));
+    }
+    .envelope-fold-bottom {
+      clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+      background: linear-gradient(180deg, #d8c6a0, #c2ae84);
+      filter: drop-shadow(0 -2px 3px rgba(95,72,41,.13));
+    }
+    .envelope-flap {
+      height: 70%;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.48), transparent 36%),
+        linear-gradient(150deg, #f3e9d2 0%, #d9c79e 62%, #bca77d 100%);
+      transform-origin: 50% 0;
+      backface-visibility: hidden;
+      filter: drop-shadow(0 4px 3px rgba(88,65,37,.16));
+      transition: transform .95s cubic-bezier(.2,.7,.2,1), z-index .01s linear .48s;
+    }
+    .envelope-flap:after {
+      content: "";
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      top: 13%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.48), transparent);
+      transform: rotate(0deg);
+    }
+    .envelope-art.open .envelope-flap {
+      animation: envelopeFlapOpen .98s cubic-bezier(.18,.72,.2,1) .06s both;
+    }
+    @keyframes envelopeFlapOpen {
+      0% { transform: rotateX(0deg); }
+      36% { transform: rotateX(-118deg) translateY(-7px); }
+      100% { transform: rotateX(-180deg) translateY(-3px); }
+    }
+    .envelope-art.open .envelope-front { clip-path: none; }
+    .envelope-art.open .envelope-fold-left,
+    .envelope-art.open .envelope-fold-right { opacity: 0; }
+    .envelope-art.open .envelope-fold-bottom { opacity: 1; }
+    .envelope-art.open .envelope-letter-peek {
+      animation: envelopeLetterRise .96s cubic-bezier(.2,.7,.2,1) .18s both;
+    }
+    @keyframes envelopeLetterRise {
+      0% { transform: translateY(0) scale(1); }
+      64% { transform: translateY(-96px) scale(1.025); }
+      100% { transform: translateY(-88px) scale(1.015); }
+    }
+    .envelope-seal {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(237,201,158,.82);
+      border-radius: 47% 53% 51% 49%;
+      background:
+        radial-gradient(circle at 30% 23%, rgba(255,220,186,.45), transparent 25%),
+        radial-gradient(circle at 36% 30%, #b96c5a 0 8%, #91383a 38%, #5b202c 82%);
+      box-shadow:
+        0 7px 16px rgba(66,28,31,.42),
+        inset 0 2px 4px rgba(255,230,204,.42),
+        inset 0 -4px 7px rgba(44,13,25,.35),
+        0 0 0 2px rgba(100,48,38,.22);
+    }
+    .envelope-seal:before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(245,213,167,.5);
+      border-radius: 46% 54% 50% 50%;
+      box-shadow: inset 0 0 0 2px rgba(65,20,28,.12);
+    }
+    .envelope-seal:after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      width: 13px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,229,199,.42);
+      filter: blur(2px);
+      transform: rotate(-32deg);
+    }
+    .envelope-art.open .envelope-seal {
+      animation: sealRelease .52s cubic-bezier(.2,.7,.2,1) .04s both;
+    }
+    @keyframes sealRelease {
+      0% { opacity: 1; transform: scale(1) rotate(0); }
+      28% { opacity: 1; transform: scale(1.17) rotate(8deg); }
+      65% { opacity: .8; transform: translateY(5px) scale(.78) rotate(18deg); }
+      100% { opacity: 0; transform: translateY(10px) scale(.35) rotate(29deg); }
+    }
+    .envelope-art.open .envelope-hint {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .letter-paper.is-open {
+      animation: letterUnfold .76s cubic-bezier(.16,.72,.2,1) .46s both;
+    }
+
+    /* Phone tree: lock the ASCII tree and baubles to one shared, unclipped box. */
+    @media (max-width: 760px) {
+      .winter-tree-stage {
+        width: min(100%, 420px);
+        height: auto;
+        aspect-ratio: .96;
+        min-height: 0;
+        max-height: 440px;
+        margin: 12px auto 19px;
+      }
+      .winter-tree {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        overflow: hidden;
+        object-fit: contain;
+      }
+      .tree-ornament { width: clamp(35px, 10.4vw, 43px); }
+      .tree-ornament:nth-child(1) { left: 45%; top: 20%; }
+      .tree-ornament:nth-child(2) { left: 57%; top: 31%; }
+      .tree-ornament:nth-child(3) { left: 27%; top: 40%; }
+      .tree-ornament:nth-child(4) { left: 64%; top: 47%; }
+      .tree-ornament:nth-child(5) { left: 16%; top: 58%; }
+      .tree-ornament:nth-child(6) { left: 71%; top: 64%; }
+      .tree-ornament:nth-child(7) { left: 45%; top: 75%; }
+    }
+    @media (max-width: 390px) {
+      .winter-tree-stage {
+        width: min(100%, 350px);
+        aspect-ratio: .94;
+      }
+      .tree-ornament { width: clamp(34px, 10.5vw, 40px); }
+      .tree-ornament:nth-child(1) { left: 45%; top: 20%; }
+      .tree-ornament:nth-child(2) { left: 57%; top: 31%; }
+      .tree-ornament:nth-child(3) { left: 27%; top: 40%; }
+      .tree-ornament:nth-child(4) { left: 64%; top: 47%; }
+      .tree-ornament:nth-child(5) { left: 16%; top: 58%; }
+      .tree-ornament:nth-child(6) { left: 71%; top: 64%; }
+      .tree-ornament:nth-child(7) { left: 45%; top: 75%; }
+      .envelope-art { width: min(88vw, 320px); height: 204px; }
+    }
+    @media (max-width: 360px) {
+      .envelope-art { width: min(88vw, 294px); height: 190px; }
+      .envelope-seal { width: 52px; height: 52px; }
+      .winter-tree-stage { aspect-ratio: .92; }
+    }
+    @media (max-width: 760px) {
+      .hero-ambient i { box-shadow: 0 0 6px 1px rgba(235,203,137,.18); }
+      .hero-inner > .together-counter { margin-top: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ambient i,
+      .hero-inner > .eyebrow,
+      .hero-inner > .heart-stage,
+      .hero-inner > h1,
+      .hero-inner > .hero-copy,
+      .hero-inner > .hero-actions,
+      .hero-inner > .together-counter,
+      .heart-stage:before {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+      .envelope-art.open .envelope-flap,
+      .envelope-art.open .envelope-letter-peek,
+      .envelope-art.open .envelope-seal {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -5141,6 +5431,20 @@
       <span class="star" style="top:33%;right:15%;font-size:9px;animation-delay:-1s">✧</span>
       <span class="star" style="top:70%;left:12%;font-size:8px;animation-delay:-2s">✦</span>
       <span class="star" style="top:74%;right:19%;font-size:14px;animation-delay:-.5s">✧</span>
+      <div class="hero-ambient" aria-hidden="true">
+        <i style="--x:8%;--y:27%;--size:2px;--duration:12s;--delay:-2s;--drift:18px;--opacity:.38"></i>
+        <i style="--x:17%;--y:62%;--size:3px;--duration:15s;--delay:-8s;--drift:-15px;--opacity:.3"></i>
+        <i style="--x:26%;--y:18%;--size:2px;--duration:13s;--delay:-5s;--drift:12px;--opacity:.42"></i>
+        <i style="--x:34%;--y:78%;--size:2px;--duration:17s;--delay:-11s;--drift:-20px;--opacity:.32"></i>
+        <i style="--x:43%;--y:34%;--size:3px;--duration:14s;--delay:-4s;--drift:16px;--opacity:.34"></i>
+        <i style="--x:52%;--y:13%;--size:2px;--duration:16s;--delay:-12s;--drift:-14px;--opacity:.4"></i>
+        <i style="--x:61%;--y:70%;--size:2px;--duration:12s;--delay:-7s;--drift:15px;--opacity:.3"></i>
+        <i style="--x:69%;--y:25%;--size:3px;--duration:18s;--delay:-3s;--drift:-18px;--opacity:.36"></i>
+        <i style="--x:78%;--y:56%;--size:2px;--duration:14s;--delay:-10s;--drift:13px;--opacity:.4"></i>
+        <i style="--x:88%;--y:19%;--size:2px;--duration:16s;--delay:-6s;--drift:-16px;--opacity:.32"></i>
+        <i style="--x:93%;--y:72%;--size:3px;--duration:13s;--delay:-9s;--drift:14px;--opacity:.3"></i>
+        <i style="--x:12%;--y:85%;--size:2px;--duration:19s;--delay:-14s;--drift:19px;--opacity:.28"></i>
+      </div>
       <div class="hero-inner">
         <div class="eyebrow">a collection of little moments</div>
         <div class="heart-stage"><ascii-art piece="valentine-hearts" look="ascii" mono></ascii-art></div>
@@ -5173,7 +5477,11 @@
           <div class="envelope-art" id="envelope-art">
             <div class="envelope-back" aria-hidden="true"></div>
             <div class="envelope-letter-peek" aria-hidden="true">✦</div>
-            <div class="envelope-front" aria-hidden="true"></div>
+            <div class="envelope-front" aria-hidden="true">
+              <span class="envelope-fold envelope-fold-left"></span>
+              <span class="envelope-fold envelope-fold-right"></span>
+              <span class="envelope-fold envelope-fold-bottom"></span>
+            </div>
             <div class="envelope-flap" aria-hidden="true"></div>
             <button class="envelope-open" id="letter-toggle" type="button" aria-expanded="false" aria-controls="letter-paper">
               <span class="envelope-seal">✦</span>
