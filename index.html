@@ -2912,19 +2912,6 @@
     .book-page-paper {
       box-shadow:inset 0 0 28px rgba(121,87,42,.10),0 3px 8px rgba(0,0,0,.16),1px 0 0 rgba(255,255,255,.48),2px 1px 0 rgba(139,109,66,.20),3px 3px 5px rgba(65,46,24,.10);
     }
-    .book-page.has-bookmark .book-page-topline { padding-right:34px; }
-    .book-bookmark-ribbon {
-      position:absolute; z-index:4; top:-1px; right:12px; display:block;
-      width:25px; height:82px; pointer-events:none;
-      background:linear-gradient(90deg,#641d27 0%,#9f3439 48%,#74242d 100%);
-      clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
-      filter:drop-shadow(2px 3px 3px rgba(49,25,20,.34));
-    }
-    .book-bookmark-ribbon::after {
-      content:""; position:absolute; inset:0;
-      background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 35%,rgba(0,0,0,.12));
-      clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
-    }
     .book-spread::after {
       content:""; position:absolute; z-index:8; top:17px; right:17px;
       width:clamp(48px,7vw,78px); aspect-ratio:1; opacity:0; pointer-events:none;
@@ -2956,9 +2943,7 @@
     }
     @media (max-width:760px) {
       .book-cover-wrap::before { right:-6px; bottom:-5px; left:9px; }
-      .book-bookmark-ribbon { right:9px; width:21px; height:68px; }
-      .book-page.has-bookmark .book-page-topline { padding-right:29px; }
-      .book-spread::after { top:9px; right:9px; width:54px; }
+        .book-spread::after { top:9px; right:9px; width:54px; }
       .book-stage.turning-back .book-spread::after { left:9px; right:auto; }
     }
     @media (prefers-reduced-motion:reduce) {
@@ -2969,8 +2954,6 @@
 
 
     /* REFINED PHOTO CAPTIONS, RARE ARCHIVE STAMPS, AND A SINGLE REAL BOOKMARK. */
-    .book-bookmark-ribbon { display:none; }
-    .book-page.has-bookmark .book-bookmark-ribbon { display:block; }
 
     .book-page .memory-photo-button {
       display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
@@ -3451,6 +3434,83 @@
       .book-ephemera.ephemera-3 { left:12px; bottom:14px; transform:scale(.88) rotate(-4deg); }
     }
 
+
+    /* FINAL PHOTO NORMALIZATION: equal mounts, complete images, no overflow beyond the book. */
+    .book-pages,.book-page,.book-page-paper,.book-page .memory-detail,.book-page .memory-photo-shelf {
+      min-width:0; max-width:100%; box-sizing:border-box;
+    }
+    .book-page { overflow:hidden; }
+    .book-page-paper { width:100%; overflow:hidden !important; }
+    .book-page .memory-detail { width:100%; overflow:hidden; }
+    .book-page .memory-photo-shelf,
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+      display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      grid-auto-flow:row; grid-auto-rows:auto; align-items:stretch; gap:12px !important;
+      width:100%; max-width:100%; margin:17px 0 0 !important; padding:6px 2px 9px !important;
+      overflow:hidden;
+    }
+    .book-page .memory-photo-button {
+      display:flex !important; flex-direction:column; align-items:stretch; justify-content:flex-start;
+      gap:4px; width:100% !important; max-width:100% !important; min-width:0 !important;
+      min-height:0 !important; height:auto !important; margin:0 !important; padding:7px !important;
+      overflow:hidden !important; box-sizing:border-box; border:1px solid rgba(111,83,48,.26);
+      border-radius:2px; background:linear-gradient(145deg,#fffaf0,#eee3cd);
+      box-shadow:0 3px 9px rgba(65,46,24,.18),inset 0 0 0 1px rgba(255,255,255,.55);
+      transform:none !important; rotate:none !important;
+    }
+    .book-page .memory-photo-button img {
+      display:block; flex:0 0 auto; width:100% !important; max-width:100% !important;
+      height:auto !important; max-height:none !important; aspect-ratio:4 / 5 !important;
+      object-fit:contain !important; object-position:center; box-sizing:border-box;
+      border:1px solid rgba(102,77,47,.2); background:linear-gradient(145deg,#e8ddc6,#f3ead8);
+      pointer-events:none;
+    }
+    .book-page .photo-date-label {
+      display:block; min-width:0; min-height:1.15em; margin:2px 1px 0; color:#947548;
+      font:600 .49rem/1.15 ui-monospace,SFMono-Regular,Menlo,monospace;
+      letter-spacing:.035em; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .book-page .photo-handwritten-caption {
+      display:-webkit-box; position:static; min-width:0; min-height:2.35em; max-height:2.35em;
+      margin:0 1px 1px; overflow:hidden; color:#69573d;
+      font:italic .61rem/1.17 Georgia,"Times New Roman",serif; text-align:center;
+      white-space:normal; text-overflow:ellipsis; -webkit-box-orient:vertical;
+      -webkit-line-clamp:2; pointer-events:none;
+    }
+    /* A single photo occupies one normal grid cell and is centered, not enlarged. */
+    .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+      grid-column:1 / -1; width:calc((100% - 12px) / 2) !important;
+      max-width:calc((100% - 12px) / 2) !important; justify-self:center;
+    }
+    .book-page .memory-photo-button .film-stamp,
+    .book-page .memory-photo-button .photo-mount-corner { display:none !important; }
+    .book-flip-face,.book-flip-face > .book-page,.book-flip-face .book-page-paper {
+      max-width:100%; box-sizing:border-box;
+    }
+    @media (max-width:760px) {
+      .book-page .memory-photo-shelf,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important;
+        padding:5px 1px 8px !important;
+      }
+      .book-page .memory-photo-button { padding:5px !important; }
+      .book-page .photo-date-label { font-size:.45rem; }
+      .book-page .photo-handwritten-caption { font-size:.56rem; }
+      .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+        width:calc((100% - 9px) / 2) !important; max-width:calc((100% - 9px) / 2) !important;
+      }
+    }
+    @media (max-width:390px) {
+      .book-page .memory-photo-shelf,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf { gap:8px !important; }
+      .book-page .memory-photo-button { padding:4px !important; }
+      .book-page .photo-date-label { font-size:.42rem; }
+      .book-page .photo-handwritten-caption { font-size:.53rem; }
+      .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+        width:calc((100% - 8px) / 2) !important; max-width:calc((100% - 8px) / 2) !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -3750,10 +3810,6 @@
       ephemera.className = 'book-ephemera ephemera-' + (index % 4);
       ephemera.setAttribute('aria-hidden', 'true');
 
-      const ribbon = document.createElement('span');
-      ribbon.className = 'book-bookmark-ribbon';
-      ribbon.setAttribute('aria-hidden', 'true');
-
       paper.append(top, heading, ephemera);
       if (index % 4 === 0) {
         const archiveStamp = document.createElement('span');
@@ -3765,16 +3821,17 @@
         archiveStamp.append(stampWord, stampYear);
         paper.appendChild(archiveStamp);
       }
-      paper.append(detail, ribbon);
+      paper.append(detail);
       page.appendChild(paper);
       bookPagesRoot.appendChild(page);
       bookPageElements.push(page);
     });
 
-    const BOOKMARK_STORAGE_KEY = 'little-piece-bookmark-v1';
-    function loadBookBookmark() {
+    const BOOK_PROGRESS_STORAGE_KEY = 'little-piece-reading-progress-v2';
+    function loadBookProgress() {
       try {
-        const stored = window.localStorage.getItem(BOOKMARK_STORAGE_KEY);
+        const stored = window.localStorage.getItem(BOOK_PROGRESS_STORAGE_KEY) ??
+          window.localStorage.getItem('little-piece-bookmark-v1');
         if (stored === null) return 0;
         const pageIndex = Number(stored);
         return Number.isInteger(pageIndex) && pageIndex >= 0 && pageIndex < bookPageElements.length
@@ -3783,9 +3840,10 @@
         return 0;
       }
     }
-    function saveBookBookmark(pageIndex) {
+    function saveBookProgress(pageIndex) {
       try {
-        window.localStorage.setItem(BOOKMARK_STORAGE_KEY, String(pageIndex));
+        window.localStorage.setItem(BOOK_PROGRESS_STORAGE_KEY, String(pageIndex));
+        window.localStorage.removeItem('little-piece-bookmark-v1');
       } catch (error) {
         // The book still works when browser storage is unavailable.
       }
@@ -3798,7 +3856,7 @@
     function bookSpreadSize() { return bookIsMobile ? 1 : 2; }
     function bookSpreadTotal() { return Math.ceil(bookPageElements.length / bookSpreadSize()); }
 
-    let bookLastReadPage = loadBookBookmark();
+    let bookLastReadPage = loadBookProgress();
     let bookSpreadIndex = Math.floor(bookLastReadPage / bookSpreadSize());
 
     function showBookSpread(direction, updateBookmark) {
@@ -3807,13 +3865,12 @@
       if (updateBookmark) {
         const firstPage = bookSpreadIndex * bookSpreadSize();
         bookLastReadPage = Math.min(firstPage + bookSpreadSize() - 1, bookPageElements.length - 1);
-        saveBookBookmark(bookLastReadPage);
+        saveBookProgress(bookLastReadPage);
       }
       bookPageElements.forEach(function (page, index) {
         const first = bookSpreadIndex * bookSpreadSize();
         const visible = index >= first && index < first + bookSpreadSize();
         page.classList.toggle('is-visible', visible);
-        page.classList.toggle('has-bookmark', index === bookLastReadPage);
         const endingPage = page.classList.contains('book-ending-page');
         page.classList.toggle('book-left-page', visible && index === first && !bookIsMobile && !endingPage);
         page.classList.toggle('book-right-page', visible && !bookIsMobile && (index === first + 1 || endingPage));
@@ -3874,7 +3931,6 @@
         page.classList.toggle('is-visible', visible);
         page.classList.toggle('book-left-page', isLeft);
         page.classList.toggle('book-right-page', isRight);
-        page.classList.toggle('has-bookmark', index === bookLastReadPage);
         page.setAttribute('aria-hidden', String(!visible));
       });
     }
