@@ -974,49 +974,60 @@
       if (event.key === 'ArrowRight') stepLightbox(1);
     });
 
-    let pendingPhotos = photoFiles.length;
-    let loadedPhotos = 0;
-    photoFiles.forEach(function (name, index) {
-      const card = document.createElement('button');
-      card.className = 'photo-card';
-      card.type = 'button';
-      card.disabled = true;
-      card.setAttribute('aria-label', 'Открыть фотографию ' + String(index + 1).padStart(2, '0'));
+    function renderPhotoCards() {
+      let pendingPhotos = photoFiles.length;
+      let loadedPhotos = 0;
 
-      const image = document.createElement('img');
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.alt = 'Фотография из архива, кадр ' + String(index + 1).padStart(2, '0');
-      image.src = 'assets/photos/' + encodeURIComponent(name);
+      photoFiles.forEach(function (name, index) {
+        const card = document.createElement('button');
+        card.className = 'photo-card';
+        card.type = 'button';
+        card.disabled = true;
+        card.setAttribute('aria-label', 'Открыть фотографию ' + String(index + 1).padStart(2, '0'));
 
-      const label = document.createElement('span');
-      label.className = 'photo-label';
-      label.textContent = 'Кадр ' + String(index + 1).padStart(2, '0');
+        const image = document.createElement('img');
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.alt = 'Фотография из архива, кадр ' + String(index + 1).padStart(2, '0');
 
-      image.addEventListener('load', function () {
-        loadedPhotos += 1;
-        card.disabled = false;
-        card.appendChild(image);
-        card.appendChild(label);
+        const label = document.createElement('span');
+        label.className = 'photo-label';
+        label.textContent = 'Кадр ' + String(index + 1).padStart(2, '0');
+
+        card.append(image, label);
         photoGrid.appendChild(card);
-        photoItems[index] = {
-          src: image.src,
-          alt: image.alt,
-          label: 'Кадр ' + String(index + 1).padStart(2, '0')
-        };
-        card.addEventListener('click', function () { openLightbox(index); });
-        if (galleryObserver) galleryObserver.observe(card);
-        else card.classList.add('is-visible');
-        pendingPhotos -= 1;
-        if (pendingPhotos === 0 && loadedPhotos === 0) showGalleryEmpty();
-        galleryEmpty.hidden = true;
-      });
 
-      image.addEventListener('error', function () {
-        pendingPhotos -= 1;
-        if (pendingPhotos === 0 && loadedPhotos === 0) showGalleryEmpty();
+        image.addEventListener('load', function () {
+          loadedPhotos += 1;
+          card.disabled = false;
+          photoItems[index] = {
+            src: image.src,
+            alt: image.alt,
+            label: 'Кадр ' + String(index + 1).padStart(2, '0')
+          };
+          card.addEventListener('click', function () { openLightbox(index); });
+          if (galleryObserver) galleryObserver.observe(card);
+          else card.classList.add('is-visible');
+          pendingPhotos -= 1;
+          galleryEmpty.hidden = true;
+        });
+
+        image.addEventListener('error', function () {
+          pendingPhotos -= 1;
+          card.remove();
+          if (pendingPhotos === 0 && loadedPhotos === 0) showGalleryEmpty();
+        });
+
+        image.src = 'assets/photos/' + encodeURIComponent(name);
       });
-    });
+    }
+
+    // Check one file first. If the archive has not yet been copied into the site,
+    // show one clean note instead of dozens of empty photo frames.
+    const photoProbe = new Image();
+    photoProbe.onload = renderPhotoCards;
+    photoProbe.onerror = showGalleryEmpty;
+    photoProbe.src = 'assets/photos/' + encodeURIComponent(photoFiles[0]);
 
     const birthdayVideo = document.getElementById('birthday-video');
     const videoNote = document.getElementById('video-note');
