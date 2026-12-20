@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b090d">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>A LITTLE PIECE OF US</title>
+  <meta name="description" content="Небольшой архив тёплых воспоминаний.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b090d;
+      --panel: #151118;
+      --panel2: #1c151e;
+      --text: #f7eff5;
+      --muted: #a99ba8;
+      --pink: #f28ab9;
+      --hot: #ff4f9a;
+      --soft: #f8c7dc;
+      --line: rgba(248, 199, 220, .16);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(166, 56, 111, .20), transparent 38rem),
+        radial-gradient(ellipse at 100% 42%, rgba(97, 43, 82, .10), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      letter-spacing: .01em;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: auto;
+      padding: 26px 34px;
+    }
+    .brand {
+      font-size: .68rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.82);
+    }
+    .nav { display: flex; gap: 27px; align-items: center; }
+    .nav a {
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .nav a:hover { color: var(--soft); }
+    .hero {
+      min-height: 760px;
+      min-height: min(940px, 100svh);
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 125px 24px 70px;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .hero:before, .hero:after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(70vw, 680px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .13;
+      background: #d33f85;
+      animation: glow 8s ease-in-out infinite alternate;
+    }
+    .hero:after {
+      width: min(46vw, 420px);
+      background: #874c91;
+      transform: translate(48%, 34%);
+      animation-delay: -4s;
+    }
+    @keyframes glow { from { opacity: .08; scale: .88; } to { opacity: .2; scale: 1.08; } }
+    .hero-inner { width: min(100%, 760px); text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--soft);
+      font-size: .64rem;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+    .eyebrow:before, .eyebrow:after {
+      content: "";
+      width: 26px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink));
+    }
+    .eyebrow:after { transform: rotate(180deg); }
+    .heart-stage {
+      margin: 27px auto 23px;
+      width: 190px;
+      height: 160px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .heart-stage:before {
+      content: "";
+      position: absolute;
+      width: 130px; height: 130px;
+      background: rgba(255, 79, 154, .16);
+      filter: blur(36px);
+      border-radius: 50%;
+    }
+    #ascii-heart {
+      position: relative;
+      margin: 0;
+      color: var(--hot);
+      font: 700 13px/1.05 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre;
+      text-shadow: 0 0 22px rgba(255,79,154,.5);
+      transform-origin: center;
+      transition: transform .42s ease, opacity .42s ease;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 7.6vw, 5.65rem);
+      line-height: .96;
+      font-weight: 400;
+      letter-spacing: .055em;
+    }
+    h1 span { display: block; color: var(--soft); font-style: italic; }
+    .hero-copy {
+      max-width: 480px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font: 1.02rem/1.8 var(--serif);
+    }
+    .hero-actions { display: flex; justify-content: center; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(248,199,220,.38);
+      border-radius: 100px;
+      background: rgba(242,138,185,.10);
+      color: var(--text);
+      padding: 15px 24px;
+      font-size: .7rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    .button:hover { background: rgba(242,138,185,.19); border-color: var(--pink); transform: translateY(-2px); }
+    .button .arrow { color: var(--pink); font-size: 1rem; }
+    .hero-foot {
+      position: absolute;
+      bottom: 28px;
+      left: 20px; right: 20px;
+      color: rgba(169,155,168,.62);
+      text-align: center;
+      font-size: .59rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .star {
+      position: absolute;
+      color: var(--soft);
+      opacity: .4;
+      animation: twinkle 3s ease-in-out infinite;
+      user-select: none;
+    }
+    @keyframes twinkle { 0%,100% { opacity: .18; transform: scale(.8); } 50% { opacity: .75; transform: scale(1.2); } }
+    .section {
+      width: min(100% - 48px, 1050px);
+      margin: 0 auto;
+      padding: 112px 0;
+    }
+    .section-head { text-align: center; margin-bottom: 56px; }
+    .section-kicker {
+      color: var(--pink);
+      font-size: .62rem;
+      letter-spacing: .29em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 15px 0 14px;
+      font: 400 clamp(2.2rem, 5vw, 3.8rem)/1.05 var(--serif);
+      letter-spacing: .015em;
+    }
+    .section-desc {
+      max-width: 530px;
+      margin: 0 auto;
+      color: var(--muted);
+      font: 1rem/1.75 var(--serif);
+    }
+    .memory-layout {
+      display: grid;
+      grid-template-columns: minmax(210px, .7fr) minmax(0, 1.6fr);
+      gap: 54px;
+      align-items: start;
+    }
+    .memory-aside {
+      position: sticky;
+      top: 34px;
+      padding: 30px 26px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: linear-gradient(145deg, rgba(242,138,185,.08), rgba(255,255,255,.015));
+    }
+    .memory-aside .small-title {
+      color: var(--soft);
+      font-size: .62rem;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+    .tree-mini {
+      margin: 24px 0 19px;
+      color: var(--pink);
+      font: 12px/1.12 ui-monospace, monospace;
+      white-space: pre;
+      text-align: center;
+      text-shadow: 0 0 18px rgba(242,138,185,.25);
+    }
+    .memory-aside p { margin: 0; color: var(--muted); font: .95rem/1.7 var(--serif); }
+    .memory-count { display: block; margin-top: 22px; color: var(--text); font: 2rem var(--serif); }
+    .memory-count small { display: block; margin-top: 2px; color: var(--muted); font: .58rem var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .timeline { position: relative; display: grid; gap: 15px; }
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      bottom: 15px;
+      width: 1px;
+      background: linear-gradient(var(--hot), rgba(242,138,185,.06));
+    }
+    .memory {
+      position: relative;
+      margin-left: 43px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: linear-gradient(120deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      transition: border-color .25s ease, background .25s ease, transform .25s ease;
+      overflow: hidden;
+    }
+    .memory:before {
+      content: "";
+      position: absolute;
+      left: -36px; top: 23px;
+      width: 9px; height: 9px;
+      border: 1px solid var(--hot);
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 0 0 12px rgba(255,79,154,.4);
+    }
+    .memory:hover { border-color: rgba(242,138,185,.45); transform: translateX(3px); }
+    .memory-toggle {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 100px minmax(0,1fr) 24px;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+      color: inherit;
+      padding: 19px 21px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    .memory-date { color: var(--pink); font-size: .69rem; letter-spacing: .11em; white-space: nowrap; }
+    .memory-title { display: block; font: 1.22rem var(--serif); }
+    .memory-sub { display: block; margin-top: 5px; color: var(--muted); font-size: .76rem; }
+    .memory-plus { color: var(--pink); font-size: 1.3rem; text-align: center; transition: transform .25s ease; }
+    .memory-detail {
+      display: none;
+      margin: 0 22px 20px 139px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      color: #c7b9c5;
+      font: .94rem/1.7 var(--serif);
+    }
+    .memory.open .memory-detail { display: block; animation: reveal .3s ease both; }
+    .memory.open .memory-plus { transform: rotate(45deg); }
+    @keyframes reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    .gallery-section {
+      background: linear-gradient(180deg, transparent, rgba(111,47,83,.10) 45%, transparent);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .photo-placeholder {
+      min-height: 225px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(242,138,185,.13), transparent 55%),
+        linear-gradient(145deg, #1d1520, #100d13);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-placeholder:after {
+      content: "♡";
+      position: absolute;
+      right: 13px; bottom: -34px;
+      font: 8rem var(--serif);
+      color: rgba(242,138,185,.07);
+    }
+    .photo-number { color: var(--pink); font-size: .62rem; letter-spacing: .2em; }
+    .photo-name { position: relative; z-index: 1; font: 1.25rem var(--serif); }
+    .photo-note { position: relative; z-index: 1; margin-top: 6px; color: var(--muted); font-size: .7rem; }
+    .gallery-note {
+      margin: 24px auto 0;
+      max-width: 600px;
+      text-align: center;
+      color: var(--muted);
+      font: .9rem/1.7 var(--serif);
+    }
+    .winter {
+      position: relative;
+      padding: 110px 24px 125px;
+      text-align: center;
+      overflow: hidden;
+      border-top: 1px solid rgba(248,199,220,.07);
+      border-bottom: 1px solid rgba(248,199,220,.07);
+      background: radial-gradient(ellipse at 50% 65%, rgba(95,55,96,.19), transparent 55%);
+    }
+    .winter-tree {
+      margin: 28px auto;
+      color: var(--soft);
+      font: 13px/1.16 ui-monospace, monospace;
+      white-space: pre;
+      text-shadow: 0 0 18px rgba(242,138,185,.24);
+      animation: tree-glow 4s ease-in-out infinite alternate;
+    }
+    @keyframes tree-glow { from { opacity: .75; } to { opacity: 1; text-shadow: 0 0 28px rgba(242,138,185,.45); } }
+    .winter-copy { max-width: 490px; margin: auto; color: var(--muted); font: 1rem/1.8 var(--serif); }
+    .snow {
+      position: absolute;
+      top: -20px;
+      color: rgba(255,255,255,.55);
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall { to { transform: translate3d(35px, 110vh, 0) rotate(180deg); opacity: .05; } }
+    .footer {
+      padding: 40px 24px 52px;
+      text-align: center;
+      color: rgba(169,155,168,.62);
+      font-size: .6rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .footer-heart { display: block; margin-bottom: 12px; color: var(--pink); font-size: 1rem; }
+    @media (max-width: 760px) {
+      .topbar { padding: 21px 20px; }
+      .nav { gap: 14px; }
+      .nav a { font-size: .59rem; letter-spacing: .07em; }
+      .brand { font-size: .57rem; letter-spacing: .16em; }
+      .hero { min-height: 780px; min-height: 94svh; padding-top: 110px; }
+      .heart-stage { margin-top: 45px; }
+      .hero-copy { font-size: .97rem; }
+      .section { width: min(100% - 34px, 600px); padding: 82px 0; }
+      .section-head { margin-bottom: 38px; }
+      .memory-layout { grid-template-columns: 1fr; gap: 28px; }
+      .memory-aside { position: relative; top: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 19px; }
+      .memory-aside .small-title { grid-column: 1 / -1; }
+      .tree-mini { margin: 12px 0 0; grid-row: span 2; font-size: 9px; }
+      .memory-aside p { font-size: .86rem; }
+      .memory-count { margin-top: 12px; font-size: 1.5rem; }
+      .memory-count small { font-size: .5rem; }
+      .memory-toggle { grid-template-columns: 78px minmax(0,1fr) 20px; gap: 11px; padding: 16px 14px; }
+      .memory-date { font-size: .61rem; }
+      .memory-title { font-size: 1.07rem; }
+      .memory-sub { font-size: .69rem; }
+      .memory-detail { margin: 0 15px 17px 103px; font-size: .87rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .photo-placeholder { min-height: 170px; padding: 14px; }
+      .photo-name { font-size: 1.08rem; }
+      .winter { padding: 86px 15px 95px; }
+      .winter-tree { font-size: 11px; }
+    }
+    @media (max-width: 390px) {
+      .nav { gap: 9px; }
+      .nav a { font-size: .53rem; }
+      .brand { font-size: .5rem; }
+      .memory-toggle { grid-template-columns: 70px minmax(0,1fr) 18px; gap: 8px; }
+      .memory-detail { margin-left: 90px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .photo-placeholder { min-height: 150px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="На главную">A little piece of us</a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="#memories">воспоминания</a>
+      <a href="#gallery">галерея</a>
+      <a href="#winter">зима</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <span class="star" style="top:19%;left:17%;font-size:13px">✦</span>
+      <span class="star" style="top:33%;right:15%;font-size:9px;animation-delay:-1s">✧</span>
+      <span class="star" style="top:70%;left:12%;font-size:8px;animation-delay:-2s">✦</span>
+      <span class="star" style="top:74%;right:19%;font-size:14px;animation-delay:-.5s">✧</span>
+      <div class="hero-inner">
+        <div class="eyebrow">a collection of little moments</div>
+        <div class="heart-stage"><pre id="ascii-heart" aria-label="Анимированное ASCII-сердце">  **   **
+ ****** ******
+**************
+ ************
+  **********
+    ******
+      **</pre></div>
+        <h1 id="main-title">A LITTLE <span>PIECE OF US</span></h1>
+        <p class="hero-copy">Здесь собраны маленькие моменты, которые однажды стали важными. Без громких обещаний. Просто память о хороших днях.</p>
+        <div class="hero-actions">
+          <a class="button" href="#memories">открыть воспоминания <span class="arrow">↘</span></a>
+        </div>
+      </div>
+      <div class="hero-foot">some moments deserve to stay</div>
+    </section>
+
+    <section class="section" id="memories">
+      <div class="section-head">
+        <div class="section-kicker">chapter one · our timeline</div>
+        <h2>Дерево воспоминаний</h2>
+        <p class="section-desc">У каждого маленького момента своя веточка. Нажми на дату, чтобы открыть историю.</p>
+      </div>
+      <div class="memory-layout">
+        <aside class="memory-aside">
+          <div class="small-title">little things, kept close</div>
+          <pre class="tree-mini" aria-hidden="true">       *
+      /♡\
+     /♡ ♡\
+    /♡   ♡\
+   /♡ ♡ ♡ ♡\
+       ||</pre>
+          <p>Не все важные вещи выглядят большими. Иногда это прогулка, случайный кадр или вечер на кухне.</p>
+          <span class="memory-count">18<small>дат в этой истории</small></span>
+        </aside>
+        <div class="timeline" id="timeline" aria-label="Хронология воспоминаний"></div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section">
+        <div class="section-head">
+          <div class="section-kicker">chapter two · little frames</div>
+          <h2>Галерея мгновений</h2>
+          <p class="section-desc">Небольшие кадры из разных дней — прогулки, поездки, подарки и просто моменты.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="photo-placeholder"><span class="photo-number">01 / WALKS</span><div><div class="photo-name">Прогулки</div><div class="photo-note">первые кадры и знакомые места</div></div></div>
+          <div class="photo-placeholder"><span class="photo-number">02 / KRASNODAR</span><div><div class="photo-name">Краснодар</div><div class="photo-note">день маленького путешествия</div></div></div>
+          <div class="photo-placeholder"><span class="photo-number">03 / SUMMER</span><div><div class="photo-name">Лето</div><div class="photo-note">августовские воспоминания</div></div></div>
+          <div class="photo-placeholder"><span class="photo-number">04 / DETAILS</span><div><div class="photo-name">Мелочи</div><div class="photo-note">подарки, игрушки и смешные детали</div></div></div>
+          <div class="photo-placeholder"><span class="photo-number">05 / COOKING</span><div><div class="photo-name">На кухне</div><div class="photo-note">онигири, хачапури и магниты</div></div></div>
+          <div class="photo-placeholder"><span class="photo-number">06 / WINTER</span><div><div class="photo-name">Зима</div><div class="photo-note">снег, огоньки и последние кадры года</div></div></div>
+        </div>
+        <p class="gallery-note">Эта галерея станет фотоколлекцией, когда кадры будут разложены по местам. Пока здесь оставлены аккуратные места для них.</p>
+      </div>
+    </section>
+
+    <section class="winter" id="winter">
+      <div class="section-kicker">chapter three · winter memories</div>
+      <h2>Тихая зимняя сказка</h2>
+      <pre class="winter-tree" aria-label="Рождественская ASCII-ёлка">              ✦
+             /\
+            /♡ \
+           /  ✧ \
+          / ♡   ♡\
+         /   ✦    \
+        / ♡     ♡  \
+       /_____✧______\
+             ||
+             ||
+        *  *  *  *  *</pre>
+      <p class="winter-copy">Пусть здесь останутся снег, огоньки и несколько тёплых воспоминаний среди холодных дней.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-heart">♡</span>
+    A LITTLE PIECE OF US · a tiny archive of memories
+  </footer>
+
+  <script>
+    const memories = [
+      { date: '10.05.2025', title: 'Первая прогулка', subtitle: 'самое начало', text: 'Первая прогулка вместе. Один из тех дней, с которых хочется начинать эту историю.' },
+      { date: '31.05.2026', title: 'Снова знакомы', subtitle: 'повторное знакомство', text: 'День, когда мы снова начали узнавать друг друга и наше общение началось заново.' },
+      { date: '17.06.2026', title: 'Первые найденные кадры', subtitle: 'прогулка после знакомства', text: 'Фотографии с одной из первых прогулок после того, как мы снова стали общаться.' },
+      { date: '11.07.2026', title: 'Начало отношений', subtitle: 'особенная дата', text: 'День, который мы запомнили как начало наших отношений.' },
+      { date: '20.07.2026', title: 'Поездка в Краснодар', subtitle: 'маленькое путешествие', text: 'Наша поездка в Краснодар и впечатления, которые хочется сохранить.' },
+      { date: '23.08.2026', title: 'День рождения', subtitle: 'видео на память', text: 'Мой день рождения. Здесь будет тот самый видеомомент из этого дня.' },
+      { date: '25.08.2026', title: 'Редкий Фуглер', subtitle: 'неожиданная находка', text: 'Та прогулка, на которой нам попался суперредкий брелок Фуглер.' },
+      { date: '01.09.2026', title: 'Сентябрьская веточка', subtitle: 'отдельное воспоминание', text: 'Пусть эта дата тоже останется здесь — отдельным маленьким моментом.' },
+      { date: '08.09.2026', title: 'Школьный день', subtitle: 'тату и фотографии', text: 'Ты сделала мне тату, мы ходили вокруг школы и фотографировались.' },
+      { date: '12.09.2026', title: 'Фуглер-наггетс', subtitle: 'маленький подарок', text: 'День, когда я купил тебе Фуглер-наггетс. Два кадра с этой маленькой историей.' },
+      { date: '13.09.2026', title: 'Гепард с датой', subtitle: 'подарок на память', text: 'Гепард с твоей датой рождения — на одном кадре он у тебя в руках, на другом в пакете.' },
+      { date: '12.10.2026', title: 'Один октябрьский кадр', subtitle: 'маленькая деталь дня', text: 'Фото с баночкой энергетика — простая деталь, которая тоже осталась в архиве.' },
+      { date: '17.10.2026', title: 'Готовим онигири', subtitle: 'вечер на кухне', text: 'Готовили онигири вместе. Иногда обычный вечер становится отдельным воспоминанием.' },
+      { date: '25.10.2026', title: 'Хачапури и магниты', subtitle: 'творческий вечер', text: 'Готовили хачапури и рисовали одинаковые магниты.' },
+      { date: '22.11.2026', title: 'Тихий вечер', subtitle: 'рисунок на двоих', text: 'Ты уснула, а ещё мы вместе нарисовали одинаковую картинку.' },
+      { date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместное фото', text: 'Наше совместное фото и ты в новогодней шапочке.' },
+      { date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя.' },
+      { date: '11.12.2026', title: 'Снежное сердце', subtitle: 'маленький зимний подарок', text: 'Сделал сердце из снега и подарил его тебе.' }
+    ];
+
+    const timeline = document.getElementById('timeline');
+    memories.forEach(function (item, index) {
+      const article = document.createElement('article');
+      article.className = 'memory';
+      const button = document.createElement('button');
+      button.className = 'memory-toggle';
+      button.type = 'button';
+      button.setAttribute('aria-expanded', 'false');
+      button.innerHTML =
+        '<span class="memory-date">' + item.date + '</span>' +
+        '<span><span class="memory-title">' + item.title + '</span><span class="memory-sub">' + item.subtitle + '</span></span>' +
+        '<span class="memory-plus" aria-hidden="true">＋</span>';
+      const detail = document.createElement('div');
+      detail.className = 'memory-detail';
+      detail.textContent = item.text;
+      button.addEventListener('click', function () {
+        const isOpen = article.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+      article.appendChild(button);
+      article.appendChild(detail);
+      timeline.appendChild(article);
+    });
+
+    const heartFrames = [
+      '  **   **  \n ****** ****** \n***************\n ************* \n  ***********  \n    *******    \n      ***      \n       *       ',
+      '   **     **   \n  ****** ******  \n *****************\n  *************** \n   *************  \n     *********    \n       *****      \n         *        ',
+      '  **   **  \n ****** ****** \n***************\n ************* \n  ***********  \n    *******    \n      ***      \n       *       '
+    ];
+    let frame = 0;
+    const heart = document.getElementById('ascii-heart');
+    setInterval(function () {
+      frame = (frame + 1) % heartFrames.length;
+      heart.style.transform = frame === 1 ? 'scale(1.08)' : 'scale(1)';
+      heart.style.opacity = frame === 1 ? '.88' : '1';
+      heart.textContent = heartFrames[frame];
+    }, 850);
+
+    for (let i = 0; i < 22; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snow';
+      flake.textContent = i % 4 === 0 ? '✧' : '·';
+      flake.style.left = (Math.random() * 100) + '%';
+      flake.style.animationDuration = (9 + Math.random() * 13) + 's';
+      flake.style.animationDelay = (-Math.random() * 18) + 's';
+      flake.style.fontSize = (8 + Math.random() * 9) + 'px';
+      document.getElementById('winter').appendChild(flake);
+    }
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
