@@ -8539,6 +8539,7 @@
         tile.type = 'button';
         tile.className = 'book-gallery-item';
         tile.style.setProperty('--gallery-index', String(Math.min(index, 12)));
+        tile.style.setProperty('--gallery-delay', String(Math.min(index, 12) * 28) + 'ms');
         tile.dataset.year = item.date ? item.date.split('.').pop() : '';
         tile.dataset.search = (item.label + ' ' + item.date).toLocaleLowerCase('ru');
 
@@ -8598,7 +8599,7 @@
         total.textContent = visible + (visible === 1 ? ' фотография' : visible >= 2 && visible <= 4 ? ' фотографии' : ' фотографий');
         empty.hidden = visible !== 0;
       }
-      search.addEventListener('input', filterGalleryItems);
+      search.oninput = filterGalleryItems;
       filterGalleryItems();
     }
     buildBookGallery();
