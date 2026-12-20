@@ -6742,6 +6742,124 @@
       }
     }
 
+  
+
+    /* MOTION PACING — slower, more cinematic timing without changing the existing choreography. */
+    @media (prefers-reduced-motion: no-preference) {
+      :root {
+        --motion-ui: 480ms;
+        --motion-reveal: 1180ms;
+      }
+
+      /* Let the opening screen settle instead of rushing through its entrance. */
+      .hero-inner > .eyebrow,
+      .hero-inner > h1,
+      .hero-inner > .hero-copy,
+      .hero-inner > .hero-actions,
+      .hero-inner > .archive-note {
+        animation-duration: 1.42s;
+      }
+      .hero-inner > .h1 { animation-delay: .34s; }
+      .hero-inner > h1 { animation-delay: .4s; }
+      .hero-inner > .hero-copy { animation-delay: .68s; }
+      .hero-inner > .hero-actions { animation-delay: .94s; }
+      .hero-inner > .archive-note { animation-delay: 1.16s; }
+      .site-reveal {
+        transition:
+          opacity 1.18s var(--ease-out-soft) var(--reveal-delay, 0ms),
+          transform 1.28s var(--ease-out-soft) var(--reveal-delay, 0ms),
+          filter 1.18s ease var(--reveal-delay, 0ms);
+      }
+
+      /* Envelope opening is deliberately unhurried; the parts move as one sequence. */
+      .envelope-art { transition: transform .68s var(--ease-out-soft), filter .68s ease; }
+      .envelope-flap { transition: transform 1.42s var(--ease-out-soft), z-index .01s linear .7s; }
+      .envelope-art.open .envelope-flap {
+        animation-duration: 1.42s;
+        animation-timing-function: cubic-bezier(.18, .72, .2, 1);
+      }
+      .envelope-art.open .envelope-letter-peek {
+        animation-duration: 1.48s;
+        animation-timing-function: var(--ease-out-soft);
+      }
+      .envelope-art.open .envelope-seal { animation-duration: .82s; }
+      .letter-paper.is-open {
+        animation-duration: 1.08s;
+        animation-delay: .5s;
+      }
+      .letter-close { transition-duration: .42s; }
+
+      /* Larger, slower page motions; JS waits for the leaf to finish before changing state. */
+      .book-cover {
+        transition:
+          transform 1.24s cubic-bezier(.2, .78, .16, 1),
+          opacity 1s ease,
+          box-shadow .62s ease,
+          filter .62s ease;
+      }
+      .book-stage.is-opening-spread .book-spread {
+        animation-duration: 1.12s;
+      }
+      .book-stage.is-closing .book-cover { animation-duration: 1.02s; }
+      .book-stage.is-closing .book-spread { animation-duration: 1.02s; }
+      .book-flip-sheet.flip-forward,
+      .book-flip-sheet.flip-backward {
+        animation-duration: 1.12s !important;
+        animation-timing-function: cubic-bezier(.42, .02, .18, 1) !important;
+      }
+      .book-stage.turning-forward .book-spread::after,
+      .book-stage.turning-back .book-spread::after {
+        animation-duration: .68s;
+      }
+      .book-nav-button,
+      .book-close-button { transition-duration: .48s; }
+
+      /* Photos and ornaments appear with a calmer stagger. */
+      .memory-photo-button {
+        transition-duration: .86s, .86s, .42s, .52s;
+        transition-delay: calc(var(--photo-index, 0) * 55ms);
+      }
+      .memory-photo-button img,
+      .book-page .memory-photo-button img {
+        transition-duration: .92s, .68s;
+      }
+      .tree-ornament {
+        transition-duration: .86s, .86s, .58s, .58s;
+        transition-delay: calc(var(--photo-index, 0) * 90ms);
+        animation-duration: 7.2s;
+      }
+      .tree-lights i { animation-duration: 5.2s; }
+      .tree-branch { transition-duration: .78s; }
+
+      /* Overlays and the final keepsake receive a little more breathing room. */
+      .lightbox { transition-duration: .46s; }
+      .lightbox-figure img { transition-duration: .56s, .64s; }
+      .book-contents.open { animation-duration: .46s; }
+      .book-contents-panel { animation-duration: .68s; }
+      .book-gallery.open .book-gallery-panel { animation-duration: .68s; }
+      .book-gallery-item { transition-duration: .52s, .52s, .52s; }
+      .final-scene.is-revealed .keepsake-box { animation-duration: 1.32s; }
+      .final-scene.is-revealed .final-letter-card > .final-archive-stamp { animation-duration: .82s; }
+      .final-scene.is-revealed .final-letter-card > .final-kicker { animation-duration: .82s; }
+      .final-scene.is-revealed .final-letter-card > h2 { animation-duration: .9s; }
+      .final-scene.is-revealed .final-letter-card > p { animation-duration: .96s; }
+      .final-scene.is-revealed .final-letter-card > .final-date { animation-duration: .88s; }
+      .final-letter-card { animation-duration: 9.5s; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-stage.is-opening .book-cover,
+      .book-stage.is-opening-spread .book-spread,
+      .book-stage.is-closing .book-cover,
+      .book-stage.is-closing .book-spread,
+      .envelope-art.open .envelope-flap,
+      .envelope-art.open .envelope-letter-peek,
+      .envelope-art.open .envelope-seal {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -7300,7 +7418,7 @@
         bookClose.disabled = false;
       }
       sheet.addEventListener('animationend', finishFlip);
-      fallbackTimer = window.setTimeout(function () { finishFlip(); }, 920);
+      fallbackTimer = window.setTimeout(function () { finishFlip(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1280);
     }
     function closeBook() {
       if (!bookOpened || bookIsTurning) return;
@@ -7317,7 +7435,7 @@
         bookIsTurning = false;
         bookClose.disabled = false;
         bookHint.textContent = 'Книга закрыта. Нажми на обложку, чтобы продолжить чтение.';
-      }, 740);
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1080);
     }
 
     bookCover.addEventListener('click', function () {
@@ -7333,8 +7451,8 @@
         showBookSpread(1, false);
         window.setTimeout(function () {
           bookStage.classList.remove('is-opening-spread');
-        }, 800);
-      }, 980);
+        }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1160);
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1280);
     });
     bookPrev.addEventListener('click', function () { turnBook(-1); });
     bookNext.addEventListener('click', function () { turnBook(1); });
