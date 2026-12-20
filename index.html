@@ -1939,33 +1939,33 @@
     .final-snowfall:after {
       content: "";
       position: absolute;
-      inset: -120% -8% 0;
+      inset: 0;
       pointer-events: none;
       background-repeat: repeat;
-      opacity: .82;
-      will-change: transform;
+      opacity: .9;
+      will-change: background-position;
     }
     .final-snowfall:before {
       background-image:
-        radial-gradient(circle, rgba(255,255,255,.95) 0 1.4px, transparent 2px),
-        radial-gradient(circle, rgba(255,250,231,.8) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgba(255,255,255,.75) 0 2px, transparent 2.8px);
+        radial-gradient(circle, rgba(255,255,255,.98) 0 1.7px, transparent 2.5px),
+        radial-gradient(circle, rgba(255,250,231,.9) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.86) 0 2.2px, transparent 3px);
       background-size: 83px 97px, 131px 149px, 191px 173px;
       background-position: 0 0, 34px 62px, 72px 18px;
-      animation: snowfallLayer 13s linear infinite;
+      animation: snowfallLayer 8s linear infinite;
     }
     .final-snowfall:after {
       background-image:
-        radial-gradient(circle, rgba(255,255,255,.85) 0 2px, transparent 3px),
-        radial-gradient(circle, rgba(255,247,222,.78) 0 1px, transparent 2px);
+        radial-gradient(circle, rgba(255,255,255,.92) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(255,247,222,.86) 0 1.3px, transparent 2px);
       background-size: 157px 137px, 109px 113px;
       background-position: 54px 27px, 12px 78px;
-      animation: snowfallLayer 19s linear infinite reverse;
-      opacity: .65;
+      animation: snowfallLayer 12s linear infinite reverse;
+      opacity: .78;
     }
     @keyframes snowfallLayer {
-      from { transform: translate3d(0,0,0); }
-      to { transform: translate3d(28px,120%,0); }
+      from { background-position: 0 0, 34px 62px, 72px 18px; }
+      to { background-position: 28px 390px, 62px 452px, 100px 408px; }
     }
     .final-flake { z-index: 3; color: rgba(255,255,255,.94); text-shadow: 0 0 9px rgba(255,255,255,.75); }
     .final-scene-inner {
@@ -1980,8 +1980,8 @@
       display: block;
       position: relative;
       isolation: auto;
-      width: min(68vw, 250px);
-      height: 230px;
+      width: min(74vw, 270px);
+      height: 255px;
       margin: 22px auto 12px;
       padding: 0;
       overflow: visible !important;
@@ -2000,14 +2000,14 @@
     .final-date { display: block; position: relative; z-index: 4; margin-top: 10px; }
     @media (max-width: 760px) {
       .final-scene { padding: 94px 20px 68px; }
-      .final-snow-globe { width: min(72vw, 220px); height: 205px; margin-top: 18px; }
+      .final-snow-globe { width: min(78vw, 245px); height: 235px; margin-top: 20px; }
     }
     @media (max-width: 390px) {
       .final-scene { padding: 88px 18px 62px; }
-      .final-snow-globe { width: min(76vw, 205px); height: 190px; }
+      .final-snow-globe { width: min(82vw, 225px); height: 215px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .final-snowfall:before, .final-snowfall:after,
+      .final-snowfall:before, .final-snowfall:after { animation: none !important; }
       .final-garland, .final-scene:after { animation: none !important; }
       .final-flake { animation: none !important; }
     }
