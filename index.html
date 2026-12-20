@@ -2293,7 +2293,7 @@
       position: absolute;
       z-index: 2;
       right: clamp(20px, 6vw, 72px);
-      top: -95px;
+      top: -95px !important;
       display: block;
       width: clamp(82px, 9.5vw, 116px);
       max-width: none;
@@ -2310,12 +2310,12 @@
     @media (max-width: 760px) {
       .footer-pup {
         right: 12px;
-        top: -95px;
+        top: -95px !important;
         width: clamp(70px, 22vw, 91px);
       }
     }
     @media (max-width: 390px) {
-      .footer-pup { right: 9px; top: -95px; width: 76px; }
+      .footer-pup { right: 9px; top: -95px !important; width: 76px; }
     }
 
     /* Mobile photo viewer: sharp, contained image and an always-visible close control. */
