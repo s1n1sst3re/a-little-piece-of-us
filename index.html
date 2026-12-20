@@ -5149,8 +5149,9 @@
       78% { opacity: calc(var(--opacity) * .75); }
       100% { opacity: 0; transform: translate3d(var(--drift),-88px,0) scale(1.25); }
     }
-    .hero-inner, .hero-foot, .hero > .star { position: relative; z-index: 1; }
-    .hero > .star { position: absolute; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-foot { position: absolute; z-index: 1; }
+    .hero > .star { position: absolute; z-index: 1; }
     .hero-inner > .eyebrow,
     .hero-inner > .heart-stage,
     .hero-inner > h1,
