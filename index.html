@@ -4977,7 +4977,8 @@
         bookReadingProgress.setAttribute('aria-valuetext', readingPercent + '% прочитано');
       }
       bookPrev.disabled = bookSpreadIndex === 0;
-      bookNext.disabled = bookSpreadIndex >= total - 1;
+      // At the last page, the forward control opens the back cover instead of being disabled.
+      bookNext.disabled = false;
       bookStage.classList.toggle('book-at-start', bookSpreadIndex === 0);
       bookStage.classList.toggle('book-at-end', bookSpreadIndex === total - 1);
     }
@@ -5039,7 +5040,7 @@
         if (direction < 0) {
           bookBackCover.classList.remove('is-visible');
           bookSpread.style.display = '';
-          showBookSpread(0, false);
+          showBookSpread(bookSpreadTotal() - 1, false);
         }
         return;
       }
@@ -5283,16 +5284,17 @@
     const lightboxCaption = document.getElementById('lightbox-caption');
     const lightboxCounter = document.getElementById('lightbox-counter');
 
+    let lightboxItems = photoItems;
     function renderLightbox(index) {
-      if (!photoItems.length) return;
-      activePhotoIndex = (index + photoItems.length) % photoItems.length;
-      const item = photoItems[activePhotoIndex];
+      if (!lightboxItems.length) return;
+      activePhotoIndex = (index + lightboxItems.length) % lightboxItems.length;
+      const item = lightboxItems[activePhotoIndex];
       lightboxImage.src = item.src;
       lightboxImage.alt = item.alt;
       lightboxCaption.textContent = item.label;
       lightboxCounter.textContent =
         String(activePhotoIndex + 1).padStart(2, '0') + ' / ' +
-        String(photoItems.length).padStart(2, '0');
+        String(lightboxItems.length).padStart(2, '0');
     }
 
     let lightboxScrollY = 0;
@@ -5300,8 +5302,10 @@
     let lightboxReturnFocus = null;
     let lightboxBodyStyle = null;
 
-    function openLightbox(index) {
-      if (!photoItems[index] || lightbox.classList.contains('open')) return;
+    function openLightbox(index, items) {
+      const sourceItems = items || photoItems;
+      if (!sourceItems[index] || lightbox.classList.contains('open')) return;
+      lightboxItems = sourceItems;
       lightboxScrollY = window.scrollY || window.pageYOffset || 0;
       lightboxScrollX = window.scrollX || window.pageXOffset || 0;
       lightboxReturnFocus = document.activeElement;
@@ -5338,6 +5342,7 @@
       }
       lightboxReturnFocus = null;
       lightboxBodyStyle = null;
+      lightboxItems = photoItems;
     }
 
     function stepLightbox(direction) {
@@ -5517,11 +5522,12 @@
         caption.textContent = item.label;
         tile.append(image, caption);
         tile.addEventListener('click', function () {
-          const index = photoItems.indexOf(item);
+          const memoryItems = photoItems.filter(function (photo) { return photo.isMemory; });
+          const index = memoryItems.indexOf(item);
           if (index >= 0) {
             bookGallery.classList.remove('open');
             bookGallery.setAttribute('aria-hidden', 'true');
-            openLightbox(index);
+            openLightbox(index, memoryItems);
           }
         });
         bookGalleryGrid.appendChild(tile);
