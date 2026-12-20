@@ -5820,6 +5820,198 @@
       }
     }
 
+
+    /* THE LAST LEAF — a true full-width closing spread on desktop. */
+    .book-ending-page {
+      grid-column: 1 / -1;
+      padding: 17px 19px;
+      border: 0 !important;
+    }
+    .book-ending-page.book-right-page,
+    .book-ending-page.book-left-page {
+      border: 0 !important;
+    }
+    .book-ending-page .book-page-paper {
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 62px clamp(28px, 7vw, 92px) 48px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(255,255,255,.78), transparent 49%),
+        radial-gradient(ellipse at 7% 9%, rgba(170,126,64,.15), transparent 22%),
+        radial-gradient(ellipse at 94% 91%, rgba(133,91,43,.13), transparent 25%),
+        repeating-linear-gradient(0deg, rgba(104,78,43,.032) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #f5ecd9 0%, #e8dbbf 52%, #f0e5cf 100%);
+      box-shadow:
+        inset 0 0 42px rgba(121,87,42,.12),
+        inset 0 0 0 1px rgba(255,255,255,.42),
+        0 4px 12px rgba(55,38,19,.17);
+    }
+    .book-ending-page .book-page-paper::after {
+      inset: 13px;
+      border: 1px solid rgba(139,105,58,.38);
+      box-shadow: inset 0 0 0 4px rgba(255,250,231,.16);
+    }
+    .book-ending-page .book-page-topline {
+      position: absolute;
+      top: 29px;
+      left: clamp(26px, 5vw, 64px);
+      right: clamp(26px, 5vw, 64px);
+    }
+    .book-ending-page .book-ephemera { display: none; }
+    .book-ending-page .book-page-heading {
+      width: min(100%, 760px);
+      padding: 14px 5px 16px;
+    }
+    .book-ending-page .book-page-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: #a17b42;
+      font-size: 2.2rem;
+      text-shadow: 0 2px 0 rgba(255,255,255,.62), 0 0 18px rgba(161,123,66,.22);
+    }
+    .book-ending-page .book-page-ornament::before,
+    .book-ending-page .book-page-ornament::after {
+      content: "";
+      display: block;
+      width: clamp(40px, 8vw, 92px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(151,115,57,.58), transparent);
+    }
+    .book-ending-page .book-page-heading h3 {
+      margin: 15px 0 12px;
+      color: #493a29;
+      font-size: clamp(2.2rem, 4.2vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -.012em;
+    }
+    .book-ending-page .book-page-subtitle {
+      color: #92764d;
+      font-size: .9rem;
+      letter-spacing: .07em;
+    }
+    .book-ending-page .memory-detail {
+      width: min(100%, 660px);
+      margin: 0 auto;
+      padding: 23px 10px 0;
+      border: 0;
+      color: #594a36;
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      line-height: 1.9;
+      text-align: center;
+    }
+    .book-ending-page .memory-detail::before {
+      content: "";
+      display: block;
+      width: 78px;
+      height: 1px;
+      margin: 0 auto 20px;
+      background: linear-gradient(90deg, transparent, rgba(151,115,57,.55), transparent);
+    }
+    .book-ending-page .memory-detail::after {
+      content: "✧   2027   ✧";
+      display: block;
+      margin-top: 37px;
+      color: #997747;
+      font: .72rem var(--sans);
+      letter-spacing: .34em;
+    }
+
+    /* THE COVER — richer leather grain, embossed title, and a gold spine detail. */
+    .book-cover {
+      background:
+        radial-gradient(ellipse at 51% 31%, rgba(225,192,119,.24), transparent 42%),
+        radial-gradient(ellipse at 16% 82%, rgba(4,10,7,.34), transparent 43%),
+        repeating-linear-gradient(117deg, rgba(255,255,255,.027) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(8deg, rgba(0,0,0,.052) 0 1px, transparent 1px 7px),
+        linear-gradient(110deg, #142219 0%, #293d2d 48%, #0e1912 100%);
+      box-shadow:
+        0 34px 82px rgba(0,0,0,.52),
+        inset 12px 0 22px rgba(0,0,0,.32),
+        inset 0 0 0 7px rgba(207,177,116,.06),
+        inset 0 0 0 9px rgba(207,177,116,.28),
+        inset 0 1px 0 rgba(255,255,255,.16),
+        inset 0 -3px 10px rgba(0,0,0,.28);
+    }
+    .book-cover strong,
+    .book-cover strong em {
+      color: #ead4a5;
+      text-shadow:
+        0 1px 0 rgba(255,247,218,.56),
+        0 2px 0 rgba(111,79,37,.68),
+        0 3px 2px rgba(0,0,0,.38),
+        0 6px 14px rgba(0,0,0,.34),
+        0 0 24px rgba(214,183,120,.18);
+      -webkit-text-stroke: .25px rgba(255,239,197,.22);
+    }
+    .book-cover-spine {
+      width: 25px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.5), rgba(226,193,128,.22) 48%, rgba(0,0,0,.28)),
+        linear-gradient(180deg, transparent 0 13%, rgba(226,193,128,.34) 13.2% 13.5%, transparent 13.7% 86%, rgba(226,193,128,.34) 86.2% 86.5%, transparent 86.7%);
+      box-shadow: 1px 0 0 rgba(235,211,157,.18), 5px 0 12px rgba(0,0,0,.2);
+    }
+    .book-cover-spine::before {
+      content: "";
+      position: absolute;
+      top: 18%;
+      bottom: 18%;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, rgba(237,211,157,.62) 18%, rgba(237,211,157,.62) 82%, transparent);
+      box-shadow: 0 0 5px rgba(237,211,157,.2);
+    }
+    .book-cover-spine::after {
+      content: "✦";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ebd098;
+      font: .78rem var(--serif);
+      text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 10px rgba(226,193,128,.42);
+    }
+    .book-cover:before {
+      border-color: rgba(235,211,157,.52);
+      box-shadow:
+        inset 0 0 0 1px rgba(235,211,157,.1),
+        inset 0 0 22px rgba(218,184,111,.05),
+        0 0 20px rgba(218,184,111,.07);
+    }
+    @media (max-width: 760px) {
+      .book-ending-page { grid-column: auto; padding: 7px; }
+      .book-ending-page .book-page-paper {
+        min-height: 480px;
+        padding: 76px 22px 42px;
+      }
+      .book-ending-page .book-page-topline { top: 23px; left: 20px; right: 20px; }
+      .book-ending-page .book-page-heading { padding: 12px 3px 15px; }
+      .book-ending-page .book-page-heading h3 { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+      .book-ending-page .book-page-subtitle { font-size: .78rem; }
+      .book-ending-page .memory-detail { padding: 20px 2px 0; font-size: 1rem; line-height: 1.78; }
+      .book-ending-page .memory-detail::after { margin-top: 28px; }
+      .book-cover-spine { left: 19px; width: 18px; }
+      .book-cover-spine::after { font-size: .66rem; }
+    }
+    @media (max-width: 390px) {
+      .book-ending-page .book-page-paper { min-height: 450px; padding: 72px 18px 36px; }
+      .book-ending-page .book-page-heading h3 { font-size: 1.95rem; }
+      .book-ending-page .book-page-ornament { gap: 12px; font-size: 1.8rem; }
+      .book-ending-page .book-page-ornament::before,
+      .book-ending-page .book-page-ornament::after { width: 34px; }
+      .book-ending-page .memory-detail { font-size: .96rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-cover-spine::before,
+      .book-cover-spine::after { transition: none !important; }
+    }
+
   </style>
 </head>
 <body>
