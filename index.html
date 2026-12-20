@@ -8186,7 +8186,7 @@
       transform-origin: left center !important;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      animation: bookCoverReturnClean .9s cubic-bezier(.42,.02,.24,1) both !important;
+      animation: bookCoverReturnClean .9s cubic-bezier(.42,.02,.24,1) both;
     }
     .book-stage.is-closing .book-spread {
       animation: none !important;
@@ -8216,6 +8216,14 @@
         transform: rotateY(0deg) translateZ(0);
         opacity: 1;
         filter: brightness(1);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-stage.is-closing .book-cover {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
       }
     }
 
