@@ -5701,6 +5701,58 @@
       }
     }
 
+
+    /* FULL-FRAME CHRISTMAS TREE — size the stage to the piece's native 80x38 grid. */
+    .winter-tree-stage {
+      width: min(100%, 650px) !important;
+      height: auto !important;
+      aspect-ratio: 1.267368 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      margin: 20px auto 25px !important;
+    }
+    .winter-tree {
+      position: absolute !important;
+      inset: 0 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      overflow: visible !important;
+      --ascii-size: 13.5px !important;
+    }
+
+    /* Coordinates are the ornament CENTRES on the 80x38 artwork grid. */
+    .tree-ornament { transform: translate(-50%, -50%) scale(.82); }
+    .tree-ornament.is-ready { transform: translate(-50%, -50%) scale(1); }
+    .tree-ornament:nth-child(1) { left: 50%; top: 23.7%; }
+    .tree-ornament:nth-child(2) { left: 42.5%; top: 36.8%; }
+    .tree-ornament:nth-child(3) { left: 57.5%; top: 36.8%; }
+    .tree-ornament:nth-child(4) { left: 38.75%; top: 50%; }
+    .tree-ornament:nth-child(5) { left: 61.25%; top: 50%; }
+    .tree-ornament:nth-child(6) { left: 33.75%; top: 60.5%; }
+    .tree-ornament:nth-child(7) { left: 66.25%; top: 60.5%; }
+
+    @media (max-width: 760px) {
+      .winter-tree-stage {
+        width: min(100%, 420px) !important;
+        height: auto !important;
+        aspect-ratio: 1.267368 !important;
+        max-height: none !important;
+        margin: 12px auto 19px !important;
+      }
+      .winter-tree {
+        --ascii-size: clamp(5px, calc((100vw - 30px) * 0.020764), 8.72px) !important;
+      }
+      .tree-ornament { width: clamp(28px, 8.8vw, 37px); }
+    }
+    @media (max-width: 390px) {
+      .winter-tree-stage { width: min(100%, 420px) !important; }
+      .tree-ornament { width: clamp(27px, 8.8vw, 34px); }
+    }
+
   </style>
 </head>
 <body>
@@ -5881,7 +5933,7 @@
       <div class="section-kicker">chapter three · winter memories</div>
       <h2>Ёлка воспоминаний</h2>
       <div class="winter-tree-stage">
-        <ascii-art class="winter-tree" piece="christmas-tree" look="dots" size="16" dot-size="54" density="112" speed="0.64"></ascii-art>
+        <ascii-art class="winter-tree" piece="christmas-tree" look="ascii"></ascii-art>
         <div class="tree-lights" aria-hidden="true">
           <i style="--x:49%;--y:18%;--d:0s"></i><i style="--x:39%;--y:31%;--d:-.7s"></i>
           <i style="--x:59%;--y:36%;--d:-1.3s"></i><i style="--x:30%;--y:48%;--d:-.3s"></i>
