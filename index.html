@@ -3769,6 +3769,110 @@
       overflow:visible !important;
     }
 
+
+    /* ROOT CAUSE FIX: legacy scrapbook CSS positioned photos absolutely.
+       Reset that old positioning so each whole image participates in its frame layout. */
+    .book-page .memory-photo-shelf,
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+      display:grid !important;
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      grid-auto-flow:row !important;
+      align-items:stretch !important;
+      overflow:visible !important;
+    }
+    .book-page .memory-photo-button {
+      position:relative !important;
+      display:flex !important;
+      flex-direction:column !important;
+      align-items:stretch !important;
+      justify-content:flex-start !important;
+      width:100% !important;
+      max-width:100% !important;
+      min-width:0 !important;
+      height:auto !important;
+      min-height:0 !important;
+      padding:8px !important;
+      overflow:hidden !important;
+      box-sizing:border-box !important;
+    }
+    .book-page .memory-photo-button img {
+      position:relative !important;
+      inset:auto !important;
+      top:auto !important;
+      right:auto !important;
+      bottom:auto !important;
+      left:auto !important;
+      display:block !important;
+      flex:0 0 auto !important;
+      width:100% !important;
+      max-width:100% !important;
+      height:190px !important;
+      min-height:190px !important;
+      max-height:none !important;
+      margin:0 auto !important;
+      aspect-ratio:auto !important;
+      object-fit:contain !important;
+      object-position:center center !important;
+      background:rgba(110,88,57,.10) !important;
+      box-sizing:border-box !important;
+    }
+    .book-page .photo-date-label,
+    .book-page .photo-handwritten-caption {
+      position:static !important;
+      inset:auto !important;
+      flex:0 0 auto !important;
+      width:100%;
+      max-width:100%;
+      box-sizing:border-box;
+    }
+    .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+      grid-column:1 / -1 !important;
+      width:84% !important;
+      max-width:84% !important;
+      justify-self:center !important;
+    }
+    @media (max-width:760px) {
+      .book-page .memory-photo-shelf,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+        grid-template-columns:minmax(0,1fr) !important;
+        gap:13px !important;
+      }
+      .book-page .memory-photo-button {
+        width:100% !important;
+        max-width:100% !important;
+        padding:7px !important;
+      }
+      .book-page .memory-photo-button img {
+        height:245px !important;
+        min-height:245px !important;
+        max-height:none !important;
+      }
+      .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+        width:100% !important;
+        max-width:100% !important;
+      }
+      .book-page .photo-date-label { font-size:.48rem !important; }
+      .book-page .photo-handwritten-caption {
+        min-height:0 !important;
+        max-height:none !important;
+        font-size:.62rem !important;
+      }
+    }
+    @media (max-width:390px) {
+      .book-page .memory-photo-button img {
+        height:225px !important;
+        min-height:225px !important;
+      }
+    }
+    /* Keep a visible book spread underneath each turning leaf; no whole-spread fade. */
+    .book-stage.turning-forward .book-spread,
+    .book-stage.turning-back .book-spread {
+      opacity:1 !important;
+      visibility:visible !important;
+      filter:none !important;
+      transform:none !important;
+    }
+
 </style>
 </head>
 <body>
