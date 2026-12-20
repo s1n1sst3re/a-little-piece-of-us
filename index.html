@@ -2159,99 +2159,6 @@
     }
 
 
-    /* A small scrapbook note balances the footer composition. */
-    .footer-polaroid { position: absolute; }
-    .footer-polaroid:before {
-      content: "";
-      position: absolute;
-      z-index: 4;
-      top: -8px;
-      left: 50%;
-      width: 62px;
-      height: 17px;
-      transform: translateX(-50%) rotate(-4deg);
-      background: rgba(215,195,145,.7);
-      box-shadow: 0 1px 3px rgba(0,0,0,.12);
-    }
-    .footer-note {
-      position: absolute;
-      top: 25px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-1deg);
-      width: min(33vw, 350px);
-      min-height: 94px;
-      padding: 15px 20px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-      box-sizing: border-box;
-      border: 1px solid rgba(206,184,132,.22);
-      background:
-        linear-gradient(135deg, rgba(233,219,185,.055), rgba(233,219,185,.018)),
-        rgba(16,14,13,.44);
-      box-shadow: 0 8px 26px rgba(0,0,0,.16);
-      text-align: center;
-    }
-    .footer-note:before,
-    .footer-note:after {
-      content: "✦";
-      position: absolute;
-      color: rgba(218,190,126,.64);
-      font-size: 11px;
-    }
-    .footer-note:before { top: -7px; left: 12px; }
-    .footer-note:after { bottom: -7px; right: 12px; }
-    .footer-note-kicker {
-      color: rgba(218,190,126,.76);
-      font-size: .48rem;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-    .footer-note-text {
-      max-width: 290px;
-      color: #e6dbc4;
-      font: italic 1.08rem/1.35 var(--serif);
-    }
-    .footer-note-mark {
-      color: rgba(196,180,145,.56);
-      font-size: .46rem;
-      letter-spacing: .2em;
-    }
-    .footer:after {
-      content: "✧";
-      position: absolute;
-      right: 35%;
-      top: 145px;
-      color: rgba(218,190,126,.43);
-      font-size: 14px;
-      pointer-events: none;
-    }
-    @media (max-width: 760px) {
-      .footer { min-height: 282px; }
-      .footer-note {
-        position: relative;
-        top: auto;
-        left: auto;
-        transform: none;
-        width: min(88%, 330px);
-        min-height: 82px;
-        margin: 0 auto 66px;
-        padding: 11px 14px 9px;
-        gap: 5px;
-      }
-      .footer-note-text { font-size: 1rem; }
-      .footer-note-kicker { font-size: .43rem; }
-      .footer-note-mark { font-size: .42rem; }
-      .footer:after { display: none; }
-    }
-    @media (max-width: 390px) {
-      .footer { min-height: 274px; }
-      .footer-note { margin-bottom: 65px; width: min(90%, 310px); }
-      .footer-note-text { font-size: .96rem; }
-    }
-
   </style>
 </head>
 <body>
@@ -2406,11 +2313,6 @@
       <img src="./assets/photos/8september2026 2.jpg" alt="Захар и Арина вместе 8 сентября 2026 года" loading="lazy" decoding="async">
       <figcaption>8 сентября 2026</figcaption>
     </figure>
-    <div class="footer-note">
-      <span class="footer-note-kicker">из маленького архива</span>
-      <span class="footer-note-text">Некоторые дни хочется сохранить чуть дольше.</span>
-      <span class="footer-note-mark">✦ &nbsp; 2026 &nbsp; ✦</span>
-    </div>
     <div class="footer-copy">
       <span class="footer-heart">✦</span>
       A LITTLE PIECE OF US · a tiny archive of memories
