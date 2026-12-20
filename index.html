@@ -4686,6 +4686,349 @@
       .book-gallery-item { transition:none !important; }
     }
 
+
+    /* ATMOSPHERE — warm paper, quiet glow, and a keepsake chest */
+    .letter-stage {
+      position:relative;
+      isolation:isolate;
+    }
+    .letter-stage:before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:-35px -22px;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse at 50% 42%,rgba(206,170,103,.17),transparent 58%),
+        radial-gradient(ellipse at 22% 76%,rgba(120,54,49,.09),transparent 38%);
+      filter:blur(12px);
+      animation:letterCandleGlow 7s ease-in-out infinite alternate;
+    }
+    .letter-stage:after {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:-16px;
+      pointer-events:none;
+      opacity:.5;
+      background-image:
+        radial-gradient(circle at 12% 24%,rgba(246,224,174,.55) 0 1px,transparent 2px),
+        radial-gradient(circle at 82% 18%,rgba(246,224,174,.4) 0 1px,transparent 2px),
+        radial-gradient(circle at 74% 78%,rgba(246,224,174,.35) 0 1px,transparent 2px),
+        radial-gradient(circle at 28% 84%,rgba(246,224,174,.3) 0 1px,transparent 2px);
+      animation:letterDustDrift 11s ease-in-out infinite alternate;
+    }
+    @keyframes letterCandleGlow {
+      from { opacity:.62; transform:scale(.97); }
+      to { opacity:1; transform:scale(1.035); }
+    }
+    @keyframes letterDustDrift {
+      from { transform:translate3d(0,5px,0); opacity:.25; }
+      to { transform:translate3d(0,-8px,0); opacity:.58; }
+    }
+    .letter-paper {
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      border-color:rgba(181,145,86,.52);
+      background:
+        radial-gradient(ellipse at 16% 12%,rgba(255,255,255,.82),transparent 35%),
+        radial-gradient(ellipse at 88% 90%,rgba(139,91,47,.12),transparent 42%),
+        repeating-linear-gradient(to bottom,transparent 0 31px,rgba(143,102,120,.075) 31px 32px),
+        linear-gradient(135deg,#fffaf0,#f0e5cd);
+      box-shadow:0 27px 68px rgba(0,0,0,.36),0 0 0 7px rgba(201,169,112,.045),inset 0 0 28px rgba(128,91,47,.08);
+    }
+    .letter-paper:after {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:0;
+      pointer-events:none;
+      opacity:.13;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='lettergrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lettergrain)' opacity='.32'/%3E%3C/svg%3E");
+      mix-blend-mode:multiply;
+    }
+    .envelope-seal {
+      box-shadow:0 0 0 5px rgba(194,151,87,.09),0 0 22px rgba(196,156,88,.19);
+      animation:sealGlow 4.5s ease-in-out infinite;
+    }
+    @keyframes sealGlow {
+      0%,100% { box-shadow:0 0 0 4px rgba(194,151,87,.06),0 0 12px rgba(196,156,88,.12); }
+      50% { box-shadow:0 0 0 7px rgba(194,151,87,.12),0 0 25px rgba(196,156,88,.26); }
+    }
+    .final-scene {
+      background:
+        radial-gradient(ellipse at 50% 44%,rgba(43,91,58,.28),transparent 52%),
+        radial-gradient(ellipse at 50% 100%,rgba(165,125,62,.2),transparent 56%),
+        linear-gradient(180deg,#0b100c,#080b09);
+    }
+    .final-scene:before {
+      opacity:.25;
+      background-image:
+        radial-gradient(ellipse at 50% 52%,rgba(218,184,111,.11),transparent 48%),
+        radial-gradient(circle,rgba(255,226,190,.78) 0 1px,transparent 1.7px);
+      background-size:auto,58px 58px;
+      animation:finalRoomGlow 9s ease-in-out infinite alternate;
+    }
+    @keyframes finalRoomGlow {
+      from { filter:brightness(.82); opacity:.16; }
+      to { filter:brightness(1.18); opacity:.3; }
+    }
+    .keepsake-box {
+      position:relative;
+      isolation:isolate;
+      width:min(100%,730px);
+      margin:48px auto 12px;
+      padding:clamp(22px,4vw,38px);
+      border:1px solid rgba(218,184,111,.65);
+      border-radius:8px 8px 13px 13px;
+      background:
+        repeating-linear-gradient(8deg,rgba(255,255,255,.018) 0 1px,transparent 1px 7px),
+        radial-gradient(ellipse at 50% 4%,rgba(219,184,111,.13),transparent 54%),
+        linear-gradient(115deg,#18251b,#253629 48%,#101a14);
+      box-shadow:0 36px 88px rgba(0,0,0,.52),inset 0 0 0 7px rgba(216,184,119,.045),
+        inset 0 0 0 8px rgba(216,184,119,.22),inset 0 14px 28px rgba(0,0,0,.18);
+      opacity:0;
+      transform:translateY(14px) scale(.985);
+    }
+    .keepsake-box:before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      top:-22px;
+      left:-7px;
+      right:-7px;
+      height:42px;
+      border:1px solid rgba(226,194,126,.66);
+      border-radius:9px 9px 4px 4px;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.25),transparent 18%,rgba(235,204,143,.08) 50%,transparent 82%,rgba(0,0,0,.22)),
+        linear-gradient(180deg,#344735,#1a291d);
+      box-shadow:0 9px 18px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .keepsake-box:after {
+      content:"";
+      position:absolute;
+      left:50%;
+      bottom:-1px;
+      width:min(34%,170px);
+      height:1px;
+      transform:translateX(-50%);
+      background:linear-gradient(90deg,transparent,rgba(231,199,133,.7),transparent);
+    }
+    .keepsake-box-tag {
+      position:absolute;
+      z-index:3;
+      top:-14px;
+      left:50%;
+      transform:translateX(-50%);
+      padding:5px 12px;
+      border:1px solid rgba(218,184,111,.38);
+      border-radius:2px;
+      color:#dec894;
+      background:#17251b;
+      font:.48rem var(--sans);
+      letter-spacing:.2em;
+      white-space:nowrap;
+    }
+    .keepsake-box-clasp {
+      position:absolute;
+      z-index:3;
+      left:50%;
+      bottom:-19px;
+      display:grid;
+      place-items:center;
+      width:38px;
+      height:38px;
+      transform:translateX(-50%);
+      border:1px solid rgba(226,194,126,.72);
+      border-radius:50%;
+      color:#e4c990;
+      background:radial-gradient(circle at 35% 30%,#3b4b34,#142019 72%);
+      box-shadow:0 5px 15px rgba(0,0,0,.3),inset 0 0 0 4px rgba(226,194,126,.07);
+      font:1rem var(--serif);
+    }
+    .final-scene.is-revealed .keepsake-box { animation:keepsakeBoxSettle .95s cubic-bezier(.2,.72,.18,1) .12s forwards; }
+    @keyframes keepsakeBoxSettle {
+      0% { opacity:0; transform:translateY(14px) scale(.985); filter:brightness(.8); }
+      70% { opacity:1; transform:translateY(-2px) scale(1.003); filter:brightness(1.08); }
+      100% { opacity:1; transform:translateY(0) scale(1); filter:brightness(1); }
+    }
+
+    /* BOOK CONTENTS */
+    .book-contents {
+      position:fixed;
+      inset:0;
+      z-index:10030;
+      display:none;
+      overflow:auto;
+      padding:clamp(14px,3vw,34px);
+      background:rgba(5,9,6,.96);
+      backdrop-filter:blur(14px);
+    }
+    .book-contents.open { display:block; animation:contentsFadeIn .22s ease both; }
+    @keyframes contentsFadeIn { from { opacity:0; } to { opacity:1; } }
+    body.book-contents-open { overflow:hidden; }
+    .book-contents-panel {
+      position:relative;
+      width:min(100%,760px);
+      margin:0 auto;
+      padding:32px clamp(8px,2vw,20px) 48px;
+    }
+    .book-contents-close {
+      position:sticky;
+      top:0;
+      float:right;
+      z-index:2;
+      width:42px;
+      height:42px;
+      border:1px solid rgba(218,204,157,.35);
+      border-radius:50%;
+      color:#eadbb8;
+      background:#142019;
+      font-size:1.55rem;
+      cursor:pointer;
+    }
+    .book-contents-kicker {
+      padding-top:8px;
+      color:var(--pink);
+      font-size:.58rem;
+      letter-spacing:.3em;
+      text-align:center;
+    }
+    .book-contents-panel h2 {
+      margin:12px 0 7px;
+      color:#f0e5c9;
+      font:2.2rem var(--serif);
+      text-align:center;
+    }
+    .book-contents-panel>p {
+      margin:0 0 28px;
+      color:var(--muted);
+      font:.9rem var(--serif);
+      text-align:center;
+    }
+    .book-contents-list { display:grid; gap:4px; clear:both; }
+    .book-contents-group {
+      margin:22px 0 5px;
+      padding:0 10px 9px;
+      border-bottom:1px solid rgba(218,204,157,.16);
+      color:#d5bd85;
+      font:.58rem var(--sans);
+      letter-spacing:.2em;
+      text-transform:uppercase;
+    }
+    .book-contents-item {
+      display:grid;
+      grid-template-columns:42px minmax(0,1fr) 24px;
+      align-items:center;
+      gap:12px;
+      width:100%;
+      padding:12px 10px;
+      border:1px solid transparent;
+      border-radius:4px;
+      color:#eee4ca;
+      background:rgba(255,255,255,.025);
+      text-align:left;
+      cursor:pointer;
+      transition:background .2s ease,border-color .2s ease,transform .2s ease;
+    }
+    .book-contents-item:hover,.book-contents-item:focus-visible {
+      border-color:rgba(218,184,111,.3);
+      background:rgba(204,166,91,.09);
+      transform:translateX(3px);
+      outline:none;
+    }
+    .book-contents-number { color:#bba16b; font:.68rem ui-monospace,monospace; }
+    .book-contents-detail { display:grid; gap:4px; min-width:0; }
+    .book-contents-detail strong { overflow:hidden; color:#f1e7d0; font:1.02rem var(--serif); text-overflow:ellipsis; white-space:nowrap; }
+    .book-contents-detail small { color:#aeb8a9; font:.62rem var(--sans); letter-spacing:.08em; }
+    .book-contents-arrow { color:#cdb47c; text-align:center; }
+    .book-contents-button {
+      padding:9px 13px;
+      border:1px solid rgba(218,204,157,.28);
+      border-radius:30px;
+      color:#eadbb8;
+      background:rgba(204,166,91,.08);
+      font:.62rem var(--sans);
+      letter-spacing:.08em;
+      cursor:pointer;
+    }
+    .book-contents-button:hover { background:rgba(204,166,91,.18); }
+
+    /* PHOTO PREVIEW — loading feedback, adjacent prefetch, and zoom */
+    .lightbox-figure { position:relative; overflow:auto; overscroll-behavior:contain; }
+    .lightbox-figure img {
+      opacity:0;
+      cursor:zoom-in;
+      transform:scale(1);
+      transition:opacity .24s ease,transform .24s ease;
+    }
+    .lightbox-figure img.is-loaded { opacity:1; }
+    .lightbox-figure.is-loading:before {
+      content:"";
+      position:absolute;
+      z-index:2;
+      top:calc(50% - 22px);
+      left:calc(50% - 22px);
+      width:34px;
+      height:34px;
+      border:2px solid rgba(226,194,126,.2);
+      border-top-color:#dfc184;
+      border-radius:50%;
+      animation:lightboxSpinner .8s linear infinite;
+    }
+    @keyframes lightboxSpinner { to { transform:rotate(360deg); } }
+    .lightbox-figure.is-error:after {
+      content:"Не удалось загрузить фотографию";
+      position:absolute;
+      inset:50% 12px auto;
+      transform:translateY(-50%);
+      color:#e8d8b7;
+      font:.9rem var(--serif);
+      text-align:center;
+    }
+    .lightbox-figure.is-zoomed img { transform:scale(1.45); cursor:zoom-out; }
+    .lightbox-zoom {
+      position:absolute;
+      z-index:3;
+      top:22px;
+      left:24px;
+      min-height:42px;
+      padding:0 15px;
+      border:1px solid rgba(218,204,157,.25);
+      border-radius:30px;
+      color:var(--text);
+      background:rgba(255,255,255,.06);
+      font:.62rem var(--sans);
+      letter-spacing:.12em;
+      cursor:pointer;
+    }
+    .lightbox-zoom:hover { border-color:var(--pink); background:rgba(204,166,91,.15); }
+    @media(max-width:760px) {
+      .keepsake-box { margin-top:42px; padding:24px 12px 30px; }
+      .keepsake-box:before { top:-17px; height:34px; }
+      .keepsake-box-tag { font-size:.4rem; letter-spacing:.12em; }
+      .book-contents { padding:10px; }
+      .book-contents-panel { padding:24px 2px 36px; }
+      .book-contents-panel h2 { font-size:1.85rem; }
+      .book-contents-item { grid-template-columns:32px minmax(0,1fr) 18px; gap:8px; padding:11px 7px; }
+      .book-contents-detail strong { font-size:.94rem; }
+      .lightbox { padding:calc(env(safe-area-inset-top) + 62px) 52px calc(env(safe-area-inset-bottom) + 54px); }
+      .lightbox-close { top:calc(env(safe-area-inset-top) + 12px); right:14px; }
+      .lightbox-zoom { top:calc(env(safe-area-inset-top) + 13px); left:14px; }
+      .lightbox-arrow { width:38px; height:38px; }
+      .lightbox-prev { left:7px; }
+      .lightbox-next { right:7px; }
+      .lightbox-figure figcaption { font-size:.76rem; line-height:1.4; text-align:center; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .letter-stage:before,.letter-stage:after,.envelope-seal,.final-scene:before,
+      .final-scene.is-revealed .keepsake-box,.lightbox-figure.is-loading:before,
+      .book-contents.open { animation:none !important; }
+      .letter-paper { scroll-behavior:auto; }
+      .book-contents-item,.lightbox-figure img { transition:none !important; }
+    }
   </style>
 </head>
 <body>
@@ -4783,7 +5126,7 @@
             <span class="book-cover-rule"></span>
             <span class="book-cover-caption">НАША КНИГА ВОСПОМИНАНИЙ</span>
             <span class="book-cover-year">2025 — 2027</span>
-            <span class="book-cover-open">нажми, чтобы открыть <b>↗</b></span>
+            <span class="book-cover-open" id="book-cover-open-hint">нажми, чтобы открыть <b>↗</b></span>
           </button>
         </div>
         <div class="book-spread" id="book-spread" aria-label="Страницы книги">
@@ -4803,6 +5146,7 @@
           <button class="book-nav-button" id="book-prev" type="button" aria-label="Предыдущие страницы">←</button>
           <span class="book-page-count" id="book-page-count">01 / 21</span>
           <button class="book-nav-button" id="book-next" type="button" aria-label="Следующие страницы">→</button>
+          <button class="book-contents-button" id="book-contents-open" type="button">Содержание</button>
           <button class="book-gallery-button" id="book-gallery-open" type="button">Все фотографии</button>
           <button class="book-close-button" id="book-close" type="button">Закрыть книгу ×</button>
         </div>
@@ -4822,8 +5166,18 @@
         <div class="book-gallery-grid" id="book-gallery-grid"></div>
       </div>
     </div>
+    <div class="book-contents" id="book-contents" role="dialog" aria-modal="true" aria-label="Содержание книги" aria-hidden="true">
+      <div class="book-contents-panel">
+        <button class="book-contents-close" id="book-contents-close" type="button" aria-label="Закрыть содержание">×</button>
+        <div class="book-contents-kicker">A LITTLE PIECE OF US</div>
+        <h2>Содержание</h2>
+        <p>Выбери воспоминание, к которому хочется вернуться.</p>
+        <nav class="book-contents-list" id="book-contents-list" aria-label="Страницы книги"></nav>
+      </div>
+    </div>
     <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
       <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">×</button>
+      <button class="lightbox-zoom" id="lightbox-zoom" type="button" aria-label="Увеличить фотографию" aria-pressed="false">Увеличить</button>
       <button class="lightbox-arrow lightbox-prev" id="lightbox-prev" type="button" aria-label="Предыдущая фотография">‹</button>
       <figure class="lightbox-figure">
         <img id="lightbox-image" alt="">
@@ -4856,6 +5210,8 @@
       <span class="final-star final-star-two" aria-hidden="true">✧</span>
       <span class="final-star final-star-three" aria-hidden="true">✦</span>
       <div class="final-scene-inner">
+        <div class="keepsake-box" role="group" aria-label="Шкатулка с воспоминаниями">
+          <span class="keepsake-box-tag" aria-hidden="true">A LITTLE PIECE OF US · 2025—2027</span>
         <article class="final-letter-card">
           <span class="paper-corner paper-corner-top" aria-hidden="true">✦</span>
           <span class="final-paper-tape" aria-hidden="true"></span>
@@ -4866,6 +5222,8 @@
           <span class="final-date">С теплом, Захар · 2027</span>
           <span class="paper-corner paper-corner-bottom" aria-hidden="true">✧</span>
         </article>
+          <span class="keepsake-box-clasp" aria-hidden="true">✦</span>
+        </div>
       </div>
     </section>
   </main>
@@ -4967,6 +5325,11 @@
     const bookBackCover = document.getElementById('book-back-cover');
     const bookGallery = document.getElementById('book-gallery');
     const bookGalleryGrid = document.getElementById('book-gallery-grid');
+    const bookContents = document.getElementById('book-contents');
+    const bookContentsList = document.getElementById('book-contents-list');
+    const bookContentsOpen = document.getElementById('book-contents-open');
+    const bookContentsClose = document.getElementById('book-contents-close');
+    const bookCoverOpenHint = document.getElementById('book-cover-open-hint');
     const bookPageElements = [];
 
     function formatBookDate(value) {
@@ -5063,6 +5426,17 @@
     let bookLastReadPage = loadBookProgress();
     let bookSpreadIndex = Math.floor(bookLastReadPage / bookSpreadSize());
 
+    function updateBookResumeHint() {
+      if (!bookCoverOpenHint) return;
+      if (bookLastReadPage > 0) {
+        bookCoverOpenHint.innerHTML = 'продолжить · страница ' +
+          String(bookLastReadPage + 1).padStart(2, '0') + ' <b>↗</b>';
+      } else {
+        bookCoverOpenHint.innerHTML = 'нажми, чтобы открыть <b>↗</b>';
+      }
+    }
+    updateBookResumeHint();
+
     function showBookSpread(direction, updateBookmark) {
       const total = bookSpreadTotal();
       bookSpreadIndex = Math.max(0, Math.min(total - 1, bookSpreadIndex));
@@ -5070,6 +5444,7 @@
         const firstPage = bookSpreadIndex * bookSpreadSize();
         bookLastReadPage = Math.min(firstPage + bookSpreadSize() - 1, bookPageElements.length - 1);
         saveBookProgress(bookLastReadPage);
+        updateBookResumeHint();
       }
       bookPageElements.forEach(function (page, index) {
         const first = bookSpreadIndex * bookSpreadSize();
@@ -5277,6 +5652,83 @@
     bookPrev.addEventListener('click', function () { turnBook(-1); });
     bookNext.addEventListener('click', function () { turnBook(1); });
     bookClose.addEventListener('click', closeBook);
+
+    const bookGroupTitles = {
+      beginning: 'С самого начала',
+      places: 'Прогулки и поездки',
+      dates: 'Особенные даты',
+      moments: 'Маленькие моменты',
+      ending: 'Последняя страница'
+    };
+    let bookContentsReturnFocus = null;
+    function buildBookContents() {
+      bookContentsList.replaceChildren();
+      let activeGroup = '';
+      memories.forEach(function (item, index) {
+        if (item.group !== activeGroup) {
+          activeGroup = item.group;
+          const heading = document.createElement('h3');
+          heading.className = 'book-contents-group';
+          heading.textContent = bookGroupTitles[activeGroup] || 'Воспоминания';
+          bookContentsList.appendChild(heading);
+        }
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'book-contents-item';
+        row.setAttribute('aria-label', 'Перейти к странице ' + (index + 1) + ': ' + item.title);
+        const number = document.createElement('span');
+        number.className = 'book-contents-number';
+        number.textContent = String(index + 1).padStart(2, '0');
+        const detail = document.createElement('span');
+        detail.className = 'book-contents-detail';
+        const title = document.createElement('strong');
+        title.textContent = item.title;
+        const date = document.createElement('small');
+        date.textContent = item.date;
+        detail.append(title, date);
+        const arrow = document.createElement('span');
+        arrow.className = 'book-contents-arrow';
+        arrow.textContent = '↗';
+        row.append(number, detail, arrow);
+        row.addEventListener('click', function () {
+          if (bookIsTurning) return;
+          bookBackCover.classList.remove('is-visible');
+          bookSpread.style.display = '';
+          bookSpreadIndex = Math.floor(index / bookSpreadSize());
+          showBookSpread(0, true);
+          closeBookContents();
+          bookHint.textContent = 'Открыта страница ' + String(index + 1).padStart(2, '0') + ' · ' + item.title;
+        });
+        bookContentsList.appendChild(row);
+      });
+    }
+    function openBookContents() {
+      if (bookIsTurning || !bookOpened) return;
+      buildBookContents();
+      bookContentsReturnFocus = document.activeElement;
+      bookContents.classList.add('open');
+      bookContents.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('book-contents-open');
+      bookContentsClose.focus({ preventScroll: true });
+    }
+    function closeBookContents() {
+      if (!bookContents.classList.contains('open')) return;
+      bookContents.classList.remove('open');
+      bookContents.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('book-contents-open');
+      if (bookContentsReturnFocus && typeof bookContentsReturnFocus.focus === 'function') {
+        bookContentsReturnFocus.focus({ preventScroll: true });
+      }
+      bookContentsReturnFocus = null;
+    }
+    bookContentsOpen.addEventListener('click', openBookContents);
+    bookContentsClose.addEventListener('click', closeBookContents);
+    bookContents.addEventListener('click', function (event) {
+      if (event.target === bookContents) closeBookContents();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && bookContents.classList.contains('open')) closeBookContents();
+    });
     bookBackCover.addEventListener('click', closeBook);
     bookStage.addEventListener('click', function (event) {
       if (!bookOpened || event.target.closest('button')) return;
@@ -5302,7 +5754,7 @@
       if (Math.abs(delta) > 48) turnBook(delta < 0 ? 1 : -1);
     }, { passive: true });
     document.addEventListener('keydown', function (event) {
-      if (!bookOpened || lightbox.classList.contains('open')) return;
+      if (!bookOpened || lightbox.classList.contains('open') || bookContents.classList.contains('open')) return;
       if (event.key === 'Escape') closeBook();
       if (event.key === 'ArrowLeft') turnBook(-1);
       if (event.key === 'ArrowRight') turnBook(1);
@@ -5318,7 +5770,19 @@
     });
 
     const finalScene = document.querySelector('.final-scene');
-    if (finalScene) finalScene.classList.add('is-revealed');
+    if (finalScene) {
+      if ('IntersectionObserver' in window) {
+        const finalSceneObserver = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            finalScene.classList.add('is-revealed');
+            finalSceneObserver.disconnect();
+          }
+        }, { threshold: 0.18 });
+        finalSceneObserver.observe(finalScene);
+      } else {
+        finalScene.classList.add('is-revealed');
+      }
+    }
 
     // Add each date-labelled file here after it is placed in assets/photos.
     // The date must match the memory card exactly (DD.MM.YYYY).
@@ -5398,19 +5862,60 @@
     const lightboxImage = document.getElementById('lightbox-image');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxFigure = document.querySelector('.lightbox-figure');
+    const lightboxZoom = document.getElementById('lightbox-zoom');
 
     let lightboxItems = photoItems;
+    function preloadLightboxNeighbors() {
+      if (lightboxItems.length < 2) return;
+      [-1, 1].forEach(function (offset) {
+        const neighbor = lightboxItems[(activePhotoIndex + offset + lightboxItems.length) % lightboxItems.length];
+        if (!neighbor || !neighbor.src) return;
+        const preload = new Image();
+        preload.decoding = 'async';
+        preload.fetchPriority = 'low';
+        preload.src = neighbor.src;
+      });
+    }
     function renderLightbox(index) {
       if (!lightboxItems.length) return;
       activePhotoIndex = (index + lightboxItems.length) % lightboxItems.length;
       const item = lightboxItems[activePhotoIndex];
-      lightboxImage.src = item.src;
+      lightboxFigure.classList.remove('is-error', 'is-zoomed');
+      lightboxFigure.classList.add('is-loading');
+      lightboxImage.classList.remove('is-loaded');
       lightboxImage.alt = item.alt;
+      lightboxImage.setAttribute('aria-busy', 'true');
       lightboxCaption.textContent = item.label;
+      lightboxZoom.textContent = 'Увеличить';
+      lightboxZoom.setAttribute('aria-pressed', 'false');
+      lightboxImage.onload = function () {
+        if (lightboxImage.getAttribute('src') !== item.src) return;
+        lightboxFigure.classList.remove('is-loading', 'is-error');
+        lightboxImage.classList.add('is-loaded');
+        lightboxImage.setAttribute('aria-busy', 'false');
+      };
+      lightboxImage.onerror = function () {
+        if (lightboxImage.getAttribute('src') !== item.src) return;
+        lightboxFigure.classList.remove('is-loading');
+        lightboxFigure.classList.add('is-error');
+        lightboxImage.setAttribute('aria-busy', 'false');
+        lightboxCaption.textContent = item.label + ' · не удалось загрузить';
+      };
+      lightboxImage.src = item.src;
+      if (lightboxImage.complete && lightboxImage.naturalWidth > 0) lightboxImage.onload();
       lightboxCounter.textContent =
         String(activePhotoIndex + 1).padStart(2, '0') + ' / ' +
         String(lightboxItems.length).padStart(2, '0');
+      preloadLightboxNeighbors();
     }
+
+    function toggleLightboxZoom() {
+      const zoomed = lightboxFigure.classList.toggle('is-zoomed');
+      lightboxZoom.textContent = zoomed ? 'Уменьшить' : 'Увеличить';
+      lightboxZoom.setAttribute('aria-pressed', String(zoomed));
+    }
+    lightboxZoom.addEventListener('click', toggleLightboxZoom);
 
     let lightboxScrollY = 0;
     let lightboxScrollX = 0;
@@ -5448,6 +5953,8 @@
       if (lightboxBodyStyle === null) document.body.removeAttribute('style');
       else document.body.setAttribute('style', lightboxBodyStyle);
       lightboxImage.removeAttribute('src');
+      lightboxImage.classList.remove('is-loaded');
+      lightboxFigure.classList.remove('is-loading', 'is-error', 'is-zoomed');
       const previousScrollBehavior = document.documentElement.style.scrollBehavior;
       document.documentElement.style.scrollBehavior = 'auto';
       window.scrollTo({ left: restoreX, top: restoreY, behavior: 'auto' });
@@ -5506,6 +6013,7 @@
       const image = document.createElement('img');
       image.loading = 'lazy';
       image.decoding = 'async';
+      image.fetchPriority = 'low';
       image.alt = photo.caption || 'Фотография из архива';
 
       const photoItem = {
@@ -5631,6 +6139,7 @@
         const image = document.createElement('img');
         image.loading = 'lazy';
         image.decoding = 'async';
+        image.fetchPriority = 'low';
         image.src = item.src;
         image.alt = item.alt;
         const caption = document.createElement('span');
