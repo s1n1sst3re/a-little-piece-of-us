@@ -1852,6 +1852,38 @@
       .together-counter, .tree-ornament { animation: none !important; }
     }
 
+    /* Snow globe sizing: give the ASCII illustration enough room on every screen */
+    .final-snow-globe {
+      width: min(72vw, 270px);
+      height: 245px;
+      margin: 0 auto 22px;
+      overflow: visible;
+      display: grid;
+      place-items: center;
+    }
+    .final-snow-globe ascii-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .final-scene { overflow: visible; }
+    @media (max-width: 760px) {
+      .final-snow-globe {
+        width: min(68vw, 220px);
+        height: 210px;
+        margin-bottom: 18px;
+      }
+      .final-scene { min-height: 740px; }
+    }
+    @media (max-width: 390px) {
+      .final-snow-globe {
+        width: min(66vw, 200px);
+        height: 190px;
+      }
+      .final-scene { min-height: 720px; }
+    }
+
   </style>
 </head>
 <body>
