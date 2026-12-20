@@ -2733,6 +2733,114 @@
       }
     }
 
+
+
+
+    /* THE MEMORY BOOK */
+    .book-stage { width: min(100%, 1080px); margin: 0 auto; position: relative; perspective: 1800px; }
+    .book-cover-wrap { width: min(100%, 760px); margin: 0 auto; perspective: 1600px; }
+    .book-cover {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; min-height: 570px; padding: 54px 36px; overflow: hidden; cursor: pointer; color: #eadbb8;
+      border: 1px solid rgba(220,190,126,.7); border-radius: 9px 18px 18px 9px;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(196,158,88,.19), transparent 48%),
+        linear-gradient(110deg, #17251b 0%, #243629 48%, #101c15 100%);
+      box-shadow: 0 28px 70px rgba(0,0,0,.42), inset 12px 0 18px rgba(0,0,0,.22), inset 0 0 0 9px rgba(207,177,116,.07), inset 0 0 0 10px rgba(207,177,116,.25);
+      transform-origin: left center; transition: transform .9s cubic-bezier(.2,.72,.18,1), opacity .55s ease;
+      text-align: center;
+    }
+    .book-cover:before { content:""; position:absolute; inset:24px; border:1px solid rgba(216,190,133,.4); border-radius:3px; pointer-events:none; }
+    .book-cover-spine { position:absolute; left:27px; top:0; bottom:0; width:12px; background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(226,193,128,.15),rgba(0,0,0,.18)); }
+    .book-cover-ornament { font: 3.2rem var(--serif); color:#d5b879; margin-bottom:30px; text-shadow:0 0 25px rgba(213,184,121,.3); }
+    .book-cover-kicker { color:#cbb887; font-size:.62rem; letter-spacing:.34em; text-transform:uppercase; }
+    .book-cover strong { display:block; margin:24px 0 18px; font:400 clamp(2.5rem,7vw,5.2rem)/.98 var(--serif); letter-spacing:.07em; }
+    .book-cover strong em { color:#e4c990; font-weight:400; }
+    .book-cover-rule { width:100px; height:1px; margin:10px 0 22px; background:linear-gradient(90deg,transparent,#c8aa70,transparent); }
+    .book-cover-caption { font-size:.63rem; letter-spacing:.25em; color:#d7c69e; }
+    .book-cover-year { margin-top:12px; font: .9rem var(--serif); color:rgba(235,220,184,.7); letter-spacing:.18em; }
+    .book-cover-open { position:absolute; bottom:43px; color:rgba(235,220,184,.72); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; }
+    .book-cover-open b { color:#e2c17e; font-size:1rem; margin-left:7px; }
+    .book-spread {
+      display:none; position:relative; width:100%; min-height:650px; padding:17px;
+      border:1px solid rgba(210,184,128,.4); border-radius:8px;
+      background:linear-gradient(90deg,#4c3826,#30291e 2%,#211b15 50%,#30291e 98%,#4c3826);
+      box-shadow:0 28px 70px rgba(0,0,0,.45), inset 0 0 35px rgba(0,0,0,.45);
+      transform-style:preserve-3d;
+    }
+    .book-stage.is-open .book-cover-wrap { display:none; }
+    .book-stage.is-open .book-spread { display:block; animation:bookReveal .75s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes bookReveal { from { opacity:0; transform:rotateY(-8deg) translateY(12px); } to { opacity:1; transform:rotateY(0) translateY(0); } }
+    .book-pages { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; min-height:616px; }
+    .book-page { display:none; min-width:0; min-height:616px; padding:17px 19px; position:relative; }
+    .book-page.is-visible { display:block; animation:pageAppear .38s ease both; }
+    .book-page.book-left-page { border-right:1px solid rgba(115,82,45,.18); }
+    .book-page.book-right-page { border-left:1px solid rgba(255,255,255,.16); }
+    @keyframes pageAppear { from { opacity:.45; transform:translateX(7px); } to { opacity:1; transform:translateX(0); } }
+    .book-page-paper {
+      position:relative; min-height:580px; height:100%; padding:28px clamp(16px,2.4vw,34px) 25px; overflow:hidden;
+      color:#493c2b; border:1px solid rgba(125,94,52,.28); border-radius:2px;
+      background:
+        radial-gradient(ellipse at 13% 10%,rgba(255,255,255,.58),transparent 34%),
+        radial-gradient(ellipse at 86% 88%,rgba(129,91,42,.13),transparent 43%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.025) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#f0e6cf,#e2d4b5 58%,#eadfc8);
+      box-shadow:inset 0 0 28px rgba(121,87,42,.10),0 3px 8px rgba(0,0,0,.16);
+    }
+    .book-page-paper:after { content:""; position:absolute; inset:9px; border:1px solid rgba(140,106,58,.28); pointer-events:none; }
+    .book-page-topline { position:relative; z-index:1; display:flex; justify-content:space-between; gap:8px; padding-bottom:12px; border-bottom:1px solid rgba(125,94,52,.27); color:#8a7049; font:.57rem var(--sans); letter-spacing:.13em; }
+    .book-page-folio { white-space:nowrap; }
+    .book-page-heading { position:relative; z-index:1; text-align:center; padding:26px 4px 17px; }
+    .book-page-ornament { color:#a17c43; font:1.35rem var(--serif); }
+    .book-page-heading h3 { margin:10px 0 7px; font:400 clamp(1.35rem,2.3vw,2rem)/1.12 var(--serif); color:#493a29; }
+    .book-page-subtitle { margin:0; color:#92764d; font:italic .82rem var(--serif); }
+    .book-page .memory-detail { display:block; position:relative; z-index:1; margin:0; padding:17px 0 0; border-top:1px solid rgba(125,94,52,.2); color:#594a36; font:.9rem/1.65 var(--serif); }
+    .book-page .memory-photo-shelf { position:relative; z-index:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:17px; align-items:start; }
+    .book-page .memory-photo-button { position:relative; display:block; width:100%; height:145px; min-width:0; padding:7px 7px 24px; border:1px solid rgba(111,83,48,.25); background:#f7efdE; box-shadow:0 3px 9px rgba(65,46,24,.2); transform:rotate(-1deg); cursor:zoom-in; overflow:hidden; }
+    .book-page .memory-photo-button:nth-child(even) { transform:rotate(1.1deg); }
+    .book-page .memory-photo-button img { display:block; width:100%; height:100%; object-fit:cover; }
+    .book-page .photo-handwritten-caption { position:absolute; left:6px; right:6px; bottom:5px; overflow:hidden; color:#766247; font:italic .55rem var(--serif); white-space:nowrap; text-overflow:ellipsis; }
+    .book-page .film-stamp,.book-page .photo-mount-corner { display:none; }
+    .book-page .memory-video { position:relative; z-index:1; margin-top:14px; }
+    .book-page .memory-video video { display:block; width:100%; max-height:190px; background:#211b15; }
+    .book-page .memory-video small { display:block; margin-top:5px; color:#92764d; font:.62rem var(--sans); text-align:center; }
+    .book-controls { display:flex; justify-content:center; align-items:center; gap:24px; padding:22px 0 5px; }
+    .book-nav-button { width:44px; height:44px; border:1px solid rgba(218,204,157,.35); border-radius:50%; color:#eadbb8; background:rgba(204,166,91,.08); cursor:pointer; font-size:1.25rem; transition:background .2s,transform .2s; }
+    .book-nav-button:hover:not(:disabled) { background:rgba(204,166,91,.2); transform:translateY(-2px); }
+    .book-nav-button:disabled { opacity:.25; cursor:default; }
+    .book-page-count { color:#cdbb91; font:.66rem var(--sans); letter-spacing:.2em; min-width:100px; text-align:center; }
+    .book-hint { margin:13px 0 0; text-align:center; color:rgba(205,190,155,.64); font:.68rem var(--sans); letter-spacing:.08em; }
+    .book-stage.turning-forward .book-spread { animation:bookTurnForward .26s ease both; }
+    .book-stage.turning-back .book-spread { animation:bookTurnBack .26s ease both; }
+    @keyframes bookTurnForward { 50% { transform:rotateY(-3deg) translateX(-5px); opacity:.72; } }
+    @keyframes bookTurnBack { 50% { transform:rotateY(3deg) translateX(5px); opacity:.72; } }
+    @media (max-width:760px) {
+      .book-cover { min-height:480px; padding:42px 25px; }
+      .book-cover-spine { left:19px; }
+      .book-cover:before { inset:17px; }
+      .book-cover-ornament { margin-bottom:23px; }
+      .book-cover-open { bottom:34px; font-size:.55rem; }
+      .book-spread { min-height:0; padding:9px; }
+      .book-pages { display:block; min-height:0; }
+      .book-page { min-height:0; padding:7px; }
+      .book-page-paper { min-height:570px; padding:25px 20px; }
+      .book-page-heading { padding:28px 5px 20px; }
+      .book-page-heading h3 { font-size:1.8rem; }
+      .book-page .memory-detail { font-size:.94rem; }
+      .book-page .memory-photo-button { height:clamp(125px,36vw,190px); }
+      .book-page .memory-video video { max-height:230px; }
+      .book-controls { padding-top:17px; }
+    }
+    @media (max-width:390px) {
+      .book-cover { min-height:430px; }
+      .book-page-paper { min-height:540px; padding:22px 15px; }
+      .book-page .memory-photo-shelf { gap:8px; }
+      .book-page .memory-photo-button { height:125px; padding:5px 5px 21px; }
+      .book-page .photo-handwritten-caption { font-size:.49rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-cover,.book-stage.is-open .book-spread,.book-page.is-visible,.book-stage.turning-forward .book-spread,.book-stage.turning-back .book-spread { animation:none; transition:none; }
+    }
 </style>
 </head>
 <body>
@@ -2818,24 +2926,29 @@
         <p class="section-desc">Каждый месяц — отдельная глава. Открой его и выбери дату, чтобы вернуться к одному из моментов.</p>
       </div>
 
-      <div class="memory-tree-wrap">
-        <div class="tree-root">
-          <span class="tree-root-mark" aria-hidden="true">✦</span>
-          <div class="tree-root-copy">
-            <span class="tree-root-kicker">a little piece of us</span>
-            <strong>НАША ИСТОРИЯ</strong>
-            <small>9 месяцев · 20 моментов, которые захотелось сохранить</small>
-          </div>
+      <div class="book-stage" id="memory-book-stage">
+        <div class="book-cover-wrap">
+          <button class="book-cover" id="book-open" type="button" aria-label="Открыть книгу воспоминаний">
+            <span class="book-cover-spine"></span>
+            <span class="book-cover-ornament" aria-hidden="true">✦</span>
+            <span class="book-cover-kicker">a collection of little moments</span>
+            <strong>A LITTLE<br><em>PIECE OF US</em></strong>
+            <span class="book-cover-rule"></span>
+            <span class="book-cover-caption">НАША КНИГА ВОСПОМИНАНИЙ</span>
+            <span class="book-cover-year">2025 — 2026</span>
+            <span class="book-cover-open">нажми, чтобы открыть <b>↗</b></span>
+          </button>
         </div>
-
-        <div class="tree-connector" aria-hidden="true">
-          <svg viewBox="0 0 1000 88" preserveAspectRatio="none">
-            <path d="M500 0 V88"/>
-          </svg>
+        <div class="book-spread" id="book-spread" aria-label="Страницы книги">
+          <div class="book-pages" id="book-pages"></div>
+          <div class="book-gutter" aria-hidden="true"></div>
         </div>
-
-        <div class="tree-branches" id="memory-tree" aria-label="Ветви воспоминаний"></div>
-        <div class="tree-tail"><span>✦</span> а дальше — только те моменты, которые однажды захочется сохранить</div>
+        <div class="book-controls" id="book-controls" hidden>
+          <button class="book-nav-button" id="book-prev" type="button" aria-label="Предыдущие страницы">←</button>
+          <span class="book-page-count" id="book-page-count">01 / 10</span>
+          <button class="book-nav-button" id="book-next" type="button" aria-label="Следующие страницы">→</button>
+        </div>
+        <p class="book-hint" id="book-hint">Листай страницы стрелками или нажимай на края книги</p>
       </div>
     </section>
 
@@ -2968,117 +3081,144 @@
       { group: 'dates', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'маленький зимний подарок', text: 'Сделал сердце из снега и хотел подарить его тебе.' }
     ];
 
-    const tree = document.getElementById('memory-tree');
-    const monthNames = [
-      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
-      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
-    ];
-    const monthGroupsMap = new Map();
+    const bookPagesRoot = document.getElementById('book-pages');
+    const bookStage = document.getElementById('memory-book-stage');
+    const bookCover = document.getElementById('book-open');
+    const bookControls = document.getElementById('book-controls');
+    const bookPageCount = document.getElementById('book-page-count');
+    const bookPrev = document.getElementById('book-prev');
+    const bookNext = document.getElementById('book-next');
+    const bookHint = document.getElementById('book-hint');
+    const bookPageElements = [];
 
-    memories.forEach(function (item) {
-      const parts = item.date.split('.');
-      const month = parts[1];
-      const year = parts[2];
-      const key = year + '-' + month;
-      if (!monthGroupsMap.has(key)) monthGroupsMap.set(key, []);
-      monthGroupsMap.get(key).push(item);
-    });
-
-    const monthGroups = Array.from(monthGroupsMap.entries()).sort(function (a, b) {
-      return a[0].localeCompare(b[0]);
-    });
-
-    const archiveMonthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-    function formatArchiveDate(value) {
+    function formatBookDate(value) {
       const parts = value.split('.');
-      return parts[0] + ' ' + archiveMonthNames[Number(parts[1]) - 1] + ' ' + parts[2];
+      const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+      return parts[0] + ' ' + months[Number(parts[1]) - 1] + ' ' + parts[2];
     }
 
-    let albumPageNumber = 0;
-    monthGroups.forEach(function (entry, monthIndex) {
-      const key = entry[0];
-      const monthMemories = entry[1];
-      const year = key.slice(0, 4);
-      const monthNumber = Number(key.slice(5, 7));
-      const section = document.createElement('section');
-      section.className = 'tree-branch';
-      section.setAttribute('aria-label', monthNames[monthNumber - 1] + ' ' + year);
+    memories.forEach(function (item, index) {
+      const page = document.createElement('article');
+      page.className = 'book-page';
+      page.setAttribute('data-memory-date', item.date);
+      page.setAttribute('aria-label', 'Страница ' + String(index + 1) + ': ' + item.title);
+
+      const paper = document.createElement('div');
+      paper.className = 'book-page-paper';
+
+      const top = document.createElement('div');
+      top.className = 'book-page-topline';
+      const date = document.createElement('span');
+      date.className = 'book-page-date';
+      date.textContent = formatBookDate(item.date);
+      const folio = document.createElement('span');
+      folio.className = 'book-page-folio';
+      folio.textContent = '— ' + String(index + 1).padStart(2, '0') + ' —';
+      top.append(date, folio);
 
       const heading = document.createElement('div');
-      heading.className = 'branch-heading';
+      heading.className = 'book-page-heading';
+      const ornament = document.createElement('span');
+      ornament.className = 'book-page-ornament';
+      ornament.textContent = ['✦','✧','❀','✧'][index % 4];
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+      const subtitle = document.createElement('p');
+      subtitle.className = 'book-page-subtitle';
+      subtitle.textContent = item.subtitle;
+      heading.append(ornament, title, subtitle);
 
-      const number = document.createElement('span');
-      number.className = 'branch-number';
-      number.textContent = String(monthIndex + 1).padStart(2, '0') + ' / ' + String(monthGroups.length).padStart(2, '0');
+      const detail = document.createElement('div');
+      detail.className = 'memory-detail';
+      detail.textContent = item.text;
 
-      const title = document.createElement('strong');
-      title.className = 'branch-title';
-      title.textContent = monthNames[monthNumber - 1] + ' ' + year;
+      paper.append(top, heading, detail);
+      page.appendChild(paper);
+      bookPagesRoot.appendChild(page);
+      bookPageElements.push(page);
+    });
 
-      const range = document.createElement('span');
-      range.className = 'branch-range';
-      const count = monthMemories.length;
-      range.textContent = count + ' ' + (count === 1 ? 'воспоминание' : (count < 5 ? 'воспоминания' : 'воспоминаний'));
+    let bookOpened = false;
+    let bookSpreadIndex = 0;
+    let bookIsMobile = window.matchMedia('(max-width: 760px)').matches;
+    let bookIsTurning = false;
 
-      const leaf = document.createElement('span');
-      leaf.className = 'branch-leaf';
-      leaf.setAttribute('aria-hidden', 'true');
-      leaf.textContent = ['✧', '✦', '✦', '❀'][monthIndex % 4];
+    function bookSpreadSize() { return bookIsMobile ? 1 : 2; }
+    function bookSpreadTotal() { return Math.ceil(bookPageElements.length / bookSpreadSize()); }
 
-      heading.append(number, title, range, leaf);
-
-      const moments = document.createElement('div');
-      moments.className = 'branch-moments';
-
-      monthMemories.forEach(function (item) {
-        const article = document.createElement('article');
-        article.className = 'tree-memory';
-        article.setAttribute('data-memory-date', item.date);
-
-        const button = document.createElement('button');
-        button.className = 'memory-toggle';
-        button.type = 'button';
-        button.setAttribute('aria-expanded', 'false');
-
-        const date = document.createElement('span');
-        date.className = 'memory-date';
-        date.textContent = formatArchiveDate(item.date);
-
-        const title = document.createElement('span');
-        title.className = 'memory-title';
-        title.textContent = item.title;
-
-        const sub = document.createElement('span');
-        sub.className = 'memory-sub';
-        sub.textContent = item.subtitle;
-
-        const plus = document.createElement('span');
-        plus.className = 'memory-plus';
-        plus.setAttribute('aria-hidden', 'true');
-        plus.textContent = '+';
-
-        const folio = document.createElement('span');
-        folio.className = 'memory-folio';
-        folio.textContent = 'ЛИСТ ' + String(++albumPageNumber).padStart(2, '0');
-        folio.setAttribute('aria-hidden', 'true');
-
-        button.append(date, title, plus, sub, folio);
-
-        const detail = document.createElement('div');
-        detail.className = 'memory-detail';
-        detail.textContent = item.text;
-
-        button.addEventListener('click', function () {
-          const isOpen = article.classList.toggle('open');
-          button.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        article.append(button, detail);
-        moments.appendChild(article);
+    function showBookSpread(direction) {
+      const total = bookSpreadTotal();
+      bookSpreadIndex = Math.max(0, Math.min(total - 1, bookSpreadIndex));
+      bookPageElements.forEach(function (page, index) {
+        const first = bookSpreadIndex * bookSpreadSize();
+        const visible = index >= first && index < first + bookSpreadSize();
+        page.classList.toggle('is-visible', visible);
+        page.classList.toggle('book-left-page', visible && index === first && !bookIsMobile);
+        page.classList.toggle('book-right-page', visible && index === first + 1 && !bookIsMobile);
+        page.setAttribute('aria-hidden', String(!visible));
       });
+      const firstNumber = bookSpreadIndex * bookSpreadSize() + 1;
+      const lastNumber = Math.min(bookPageElements.length, firstNumber + bookSpreadSize() - 1);
+      bookPageCount.textContent = String(firstNumber).padStart(2,'0') +
+        (lastNumber !== firstNumber ? '–' + String(lastNumber).padStart(2,'0') : '') +
+        ' / ' + String(bookPageElements.length).padStart(2,'0');
+      bookPrev.disabled = bookSpreadIndex === 0;
+      bookNext.disabled = bookSpreadIndex >= total - 1;
+      bookStage.classList.toggle('book-at-start', bookSpreadIndex === 0);
+      bookStage.classList.toggle('book-at-end', bookSpreadIndex === total - 1);
+    }
 
-      section.append(heading, moments);
-      tree.appendChild(section);
+    function turnBook(direction) {
+      if (!bookOpened || bookIsTurning) return;
+      const next = bookSpreadIndex + direction;
+      if (next < 0 || next >= bookSpreadTotal()) return;
+      bookIsTurning = true;
+      bookStage.classList.add(direction > 0 ? 'turning-forward' : 'turning-back');
+      window.setTimeout(function () {
+        bookSpreadIndex = next;
+        showBookSpread(direction);
+        bookStage.classList.remove('turning-forward','turning-back');
+        bookIsTurning = false;
+      }, 260);
+    }
+
+    bookCover.addEventListener('click', function () {
+      bookOpened = true;
+      bookStage.classList.add('is-open');
+      bookControls.hidden = false;
+      bookHint.textContent = 'Перелистывай книгу стрелками или свайпом';
+      showBookSpread(1);
+    });
+    bookPrev.addEventListener('click', function () { turnBook(-1); });
+    bookNext.addEventListener('click', function () { turnBook(1); });
+    bookStage.addEventListener('click', function (event) {
+      if (!bookOpened || event.target.closest('button')) return;
+      const rect = bookStage.getBoundingClientRect();
+      if (event.clientX < rect.left + rect.width * .28) turnBook(-1);
+      else if (event.clientX > rect.right - rect.width * .28) turnBook(1);
+    });
+    let bookTouchStartX = 0;
+    bookStage.addEventListener('touchstart', function (event) {
+      if (event.touches && event.touches.length === 1) bookTouchStartX = event.touches[0].clientX;
+    }, { passive: true });
+    bookStage.addEventListener('touchend', function (event) {
+      if (!bookOpened || !event.changedTouches || !event.changedTouches.length) return;
+      const delta = event.changedTouches[0].clientX - bookTouchStartX;
+      if (Math.abs(delta) > 48) turnBook(delta < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener('keydown', function (event) {
+      if (!bookOpened || lightbox.classList.contains('open')) return;
+      if (event.key === 'ArrowLeft') turnBook(-1);
+      if (event.key === 'ArrowRight') turnBook(1);
+    });
+    window.addEventListener('resize', function () {
+      const mobileNow = window.matchMedia('(max-width: 760px)').matches;
+      if (mobileNow !== bookIsMobile) {
+        const currentPage = bookSpreadIndex * bookSpreadSize();
+        bookIsMobile = mobileNow;
+        bookSpreadIndex = Math.floor(currentPage / bookSpreadSize());
+        if (bookOpened) showBookSpread(0);
+      }
     });
 
     const finalScene = document.querySelector('.final-scene');
