@@ -1235,7 +1235,13 @@
       z-index: 0;
       transform: rotateX(180deg);
     }
-    .envelope-art.open .envelope-letter-peek { transform: translateY(-76px); }
+    .envelope-art.open .envelope-front {
+      clip-path: polygon(0 100%, 50% 51%, 100% 100%);
+    }
+    .envelope-art.open .envelope-letter-peek {
+      z-index: 2;
+      transform: translateY(-76px);
+    }
     .envelope-open {
       appearance: none;
       position: absolute;
