@@ -4267,6 +4267,240 @@
       .book-flip-sheet.flip-mobile { transform-origin:left center !important; }
     }
 
+  
+    
+    /* PHOTO COMPOSITIONS: fit the frame to the photograph instead of shrinking the image inside it. */
+    .book-page .memory-photo-shelf,
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+      display:grid !important;
+      grid-auto-flow:row !important;
+      align-items:start !important;
+      gap:12px !important;
+      width:100% !important;
+      max-width:100% !important;
+      margin:15px 0 0 !important;
+      padding:5px 2px 9px !important;
+      overflow:visible !important;
+    }
+    .book-page .memory-photo-button {
+      display:flex !important;
+      flex-direction:column !important;
+      align-items:stretch !important;
+      justify-content:flex-start !important;
+      gap:4px !important;
+      width:100% !important;
+      max-width:100% !important;
+      min-width:0 !important;
+      height:auto !important;
+      min-height:0 !important;
+      max-height:none !important;
+      padding:7px !important;
+      overflow:hidden !important;
+      box-sizing:border-box !important;
+      border:1px solid rgba(126,96,55,.30) !important;
+      border-radius:3px !important;
+      background:linear-gradient(145deg,#fffaf0,#eee3cd) !important;
+      box-shadow:0 3px 8px rgba(65,46,24,.15),inset 0 0 0 1px rgba(255,255,255,.5) !important;
+      transform:none !important;
+      rotate:none !important;
+    }
+    .book-page .memory-photo-button img {
+      position:relative !important;
+      inset:auto !important;
+      display:block !important;
+      width:100% !important;
+      height:auto !important;
+      min-height:0 !important;
+      max-height:190px !important;
+      aspect-ratio:auto !important;
+      object-fit:contain !important;
+      object-position:center !important;
+      margin:0 auto !important;
+      background:transparent !important;
+      border:0 !important;
+      box-shadow:none !important;
+    }
+    .book-page .photo-date-label {
+      display:block !important;
+      height:auto !important;
+      min-height:0 !important;
+      max-height:1.2em !important;
+      margin:2px 1px 0 !important;
+      overflow:hidden !important;
+      font-size:.46rem !important;
+      line-height:1.2 !important;
+      text-align:center !important;
+      white-space:nowrap !important;
+      text-overflow:ellipsis !important;
+    }
+    .book-page .photo-handwritten-caption {
+      display:-webkit-box !important;
+      position:static !important;
+      height:auto !important;
+      min-height:0 !important;
+      max-height:2.3em !important;
+      margin:0 1px 1px !important;
+      overflow:hidden !important;
+      font-size:.58rem !important;
+      line-height:1.15 !important;
+      text-align:center !important;
+      white-space:normal !important;
+      -webkit-box-orient:vertical !important;
+      -webkit-line-clamp:2 !important;
+    }
+    .book-page .memory-photo-shelf.photo-layout-single {
+      grid-template-columns:minmax(0, .78fr) !important;
+      justify-content:center !important;
+    }
+    .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+      width:100% !important;
+      max-width:100% !important;
+      justify-self:center !important;
+    }
+    .book-page .memory-photo-shelf.photo-layout-pair,
+    .book-page .memory-photo-shelf.photo-layout-grid {
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+    .book-page .memory-photo-shelf.photo-layout-triptych,
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact {
+      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+      gap:9px !important;
+    }
+    .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button,
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button {
+      padding:5px !important;
+    }
+    .book-page .memory-photo-button:focus-visible {
+      outline:2px solid rgba(151,115,58,.65) !important;
+      outline-offset:3px !important;
+    }
+    .book-page .memory-photo-button .film-stamp,
+    .book-page .memory-photo-button .photo-mount-corner { display:none !important; }
+
+    @media (max-width:760px) {
+      .book-page .memory-photo-shelf,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+        gap:9px !important;
+        margin-top:12px !important;
+      }
+      .book-page .memory-photo-button { padding:6px !important; }
+      .book-page .memory-photo-button img { max-height:158px !important; }
+      .book-page .memory-photo-shelf.photo-layout-single { grid-template-columns:minmax(0,.82fr) !important; }
+      .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button img {
+        max-height:116px !important;
+      }
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button img {
+        max-height:108px !important;
+      }
+      .book-page .memory-photo-shelf.photo-layout-grid .memory-photo-button img {
+        max-height:145px !important;
+      }
+      .book-page .memory-photo-shelf.photo-layout-pair .memory-photo-button img {
+        max-height:155px !important;
+      }
+    }
+    @media (max-width:390px) {
+      .book-page .memory-photo-shelf.photo-layout-triptych,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact {
+        gap:7px !important;
+      }
+      .book-page .memory-photo-button { padding:5px !important; }
+      .book-page .memory-photo-button img { max-height:145px !important; }
+      .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button img {
+        max-height:104px !important;
+      }
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button img {
+        max-height:96px !important;
+      }
+    }
+
+    /* A little more of an old printed album: fine divider, paper corners and warm details. */
+    .book-page-heading::after {
+      content:"✦  ─────  ✦";
+      display:block;
+      margin:14px auto 0;
+      color:rgba(151,115,58,.58);
+      font:.62rem var(--serif);
+      letter-spacing:.12em;
+    }
+    .book-page-paper {
+      background:
+        radial-gradient(ellipse at 12% 9%,rgba(255,255,255,.44),transparent 35%),
+        radial-gradient(ellipse at 94% 91%,rgba(137,101,54,.10),transparent 40%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.026) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#f1e7d2,#e4d6b9 58%,#eee3cd) !important;
+    }
+    .book-page-paper::before {
+      content:"✧";
+      position:absolute;
+      z-index:0;
+      right:22px;
+      bottom:15px;
+      color:rgba(147,114,64,.28);
+      font:1rem var(--serif);
+      pointer-events:none;
+    }
+    .book-page-topline {
+      border-bottom-color:rgba(139,105,58,.34) !important;
+    }
+    .book-page .memory-detail {
+      border-top-color:rgba(139,105,58,.28) !important;
+    }
+
+    /* Reading progress: a quiet gold line, not a distracting control. */
+    .book-reading-progress {
+      display:none;
+      position:relative;
+      width:min(240px,52vw);
+      height:3px;
+      margin:10px auto 0;
+      overflow:hidden;
+      border-radius:99px;
+      background:rgba(218,204,157,.15);
+      box-shadow:inset 0 1px 2px rgba(0,0,0,.24);
+    }
+    .book-stage.is-open .book-reading-progress { display:block; }
+    .book-reading-progress span {
+      display:block;
+      width:0;
+      height:100%;
+      border-radius:inherit;
+      background:linear-gradient(90deg,#9b7846,#e2c98e);
+      box-shadow:0 0 7px rgba(218,188,119,.30);
+      transition:width .38s ease;
+    }
+
+    /* The main chapters now share the same restrained paper-and-gold language. */
+    .letter-section,
+    .winter {
+      position:relative;
+      isolation:isolate;
+    }
+    .letter-section::before,
+    .winter::before {
+      content:"✧  ✦  ✧";
+      display:block;
+      width:max-content;
+      margin:0 auto 17px;
+      color:rgba(204,166,91,.58);
+      font: .78rem var(--serif);
+      letter-spacing:.42em;
+      pointer-events:none;
+    }
+    .book-stage::before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:10% 4%;
+      border-radius:50%;
+      background:radial-gradient(ellipse,rgba(170,128,65,.105),transparent 68%);
+      pointer-events:none;
+    }
+    .book-hint {
+      color:rgba(218,204,157,.72) !important;
+      letter-spacing:.11em !important;
+    }
+
   </style>
 </head>
 <body>
@@ -4374,6 +4608,9 @@
           <span class="book-page-count" id="book-page-count">01 / 21</span>
           <button class="book-nav-button" id="book-next" type="button" aria-label="Следующие страницы">→</button>
           <button class="book-close-button" id="book-close" type="button">Закрыть книгу ×</button>
+        </div>
+        <div class="book-reading-progress" id="book-reading-progress" role="progressbar" aria-label="Прогресс чтения книги" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="book-reading-progress-fill"></span>
         </div>
         <p class="book-hint" id="book-hint">Листай страницы стрелками или нажимай на края книги</p>
       </div>
@@ -4515,6 +4752,8 @@
     const bookCover = document.getElementById('book-open');
     const bookControls = document.getElementById('book-controls');
     const bookPageCount = document.getElementById('book-page-count');
+    const bookReadingProgress = document.getElementById('book-reading-progress');
+    const bookReadingProgressFill = document.getElementById('book-reading-progress-fill');
     const bookPrev = document.getElementById('book-prev');
     const bookNext = document.getElementById('book-next');
     const bookClose = document.getElementById('book-close');
@@ -4637,6 +4876,12 @@
       bookPageCount.textContent = String(firstNumber).padStart(2,'0') +
         (lastNumber !== firstNumber ? '–' + String(lastNumber).padStart(2,'0') : '') +
         ' / ' + String(bookPageElements.length).padStart(2,'0');
+      const readingPercent = Math.round(((bookSpreadIndex + 1) / total) * 100);
+      if (bookReadingProgressFill) bookReadingProgressFill.style.width = readingPercent + '%';
+      if (bookReadingProgress) {
+        bookReadingProgress.setAttribute('aria-valuenow', String(readingPercent));
+        bookReadingProgress.setAttribute('aria-valuetext', readingPercent + '% прочитано');
+      }
       bookPrev.disabled = bookSpreadIndex === 0;
       bookNext.disabled = bookSpreadIndex >= total - 1;
       bookStage.classList.toggle('book-at-start', bookSpreadIndex === 0);
@@ -4938,38 +5183,48 @@
     }
 
     let lightboxScrollY = 0;
+    let lightboxScrollX = 0;
     let lightboxReturnFocus = null;
+    let lightboxBodyStyle = null;
 
     function openLightbox(index) {
-      if (!photoItems[index]) return;
+      if (!photoItems[index] || lightbox.classList.contains('open')) return;
       lightboxScrollY = window.scrollY || window.pageYOffset || 0;
+      lightboxScrollX = window.scrollX || window.pageXOffset || 0;
       lightboxReturnFocus = document.activeElement;
+      lightboxBodyStyle = document.body.getAttribute('style');
       renderLightbox(index);
+      document.body.classList.add('lightbox-open');
+      document.body.style.position = 'fixed';
+      document.body.style.top = '-' + lightboxScrollY + 'px';
+      document.body.style.left = '-' + lightboxScrollX + 'px';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('lightbox-open');
-      document.body.style.top = '-' + lightboxScrollY + 'px';
-      document.body.style.left = '0';
-      document.body.style.right = '0';
       document.getElementById('lightbox-close').focus({ preventScroll: true });
     }
 
     function closeLightbox() {
       if (!lightbox.classList.contains('open')) return;
+      const restoreX = lightboxScrollX;
+      const restoreY = lightboxScrollY;
       lightbox.classList.remove('open');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('lightbox-open');
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
+      if (lightboxBodyStyle === null) document.body.removeAttribute('style');
+      else document.body.setAttribute('style', lightboxBodyStyle);
       lightboxImage.removeAttribute('src');
-      window.scrollTo(0, lightboxScrollY);
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo({ left: restoreX, top: restoreY, behavior: 'instant' });
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
       if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') {
         lightboxReturnFocus.focus({ preventScroll: true });
       }
       lightboxReturnFocus = null;
+      lightboxBodyStyle = null;
     }
 
     function stepLightbox(direction) {
