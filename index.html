@@ -5428,6 +5428,279 @@
       }
     }
 
+  
+    /* FINAL VISUAL POLISH — consistent editorial typography without external font downloads. */
+    :root {
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .hero h1,
+    .section-head h2,
+    .winter h2,
+    .final-letter-card h2 {
+      font-family: var(--serif);
+      font-kerning: normal;
+      text-wrap: balance;
+    }
+    .hero h1 { letter-spacing: .065em; }
+    .hero h1 span { letter-spacing: .085em; }
+    .section-kicker,
+    .letter-paper-top,
+    .final-letter-card .final-kicker,
+    .final-archive-stamp {
+      font-variant: small-caps;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+    .section-desc,
+    .hero-copy,
+    .winter-copy,
+    .final-letter-card p {
+      text-wrap: pretty;
+    }
+    .nav a { font-weight: 500; letter-spacing: .105em; }
+    .section-kicker { letter-spacing: .25em; }
+    .memory-date,
+    .book-page-date,
+    .book-page-folio { font-variant-numeric: tabular-nums; }
+
+    /* Section transitions: reveal only section introductions and the winter scene.
+       The live ASCII heart and all page-turn elements remain untouched. */
+    .site-reveal {
+      opacity: 0;
+      transform: translate3d(0,18px,0);
+      transition:
+        opacity .72s ease var(--reveal-delay, 0ms),
+        transform .78s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms);
+    }
+    .site-reveal.is-in-view {
+      opacity: 1;
+      transform: translate3d(0,0,0);
+    }
+
+    /* Letter paper: deckled-looking layers, pressed border and a light fold. */
+    .letter-paper {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(164,135,91,.58);
+      border-radius: 3px 5px 4px 3px;
+      background:
+        radial-gradient(ellipse at 9% 7%, rgba(255,255,255,.62), transparent 36%),
+        radial-gradient(ellipse at 92% 91%, rgba(145,111,65,.11), transparent 43%),
+        repeating-linear-gradient(0deg, rgba(112,86,54,.025) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(90deg, rgba(112,86,54,.014) 0 1px, transparent 1px 7px),
+        repeating-linear-gradient(to bottom, transparent 0 31px, rgba(143,102,120,.075) 31px 32px),
+        linear-gradient(135deg, #fffdf6 0%, #f1e7d4 52%, #e8ddc8 100%);
+      box-shadow:
+        0 26px 58px rgba(0,0,0,.32),
+        0 4px 9px rgba(0,0,0,.16),
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 0 -12px 24px rgba(100,75,43,.07);
+    }
+    .letter-paper:before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 10px;
+      border: 1px solid rgba(150,119,72,.25);
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,.16);
+      pointer-events: none;
+    }
+    .letter-paper:after {
+      content: "✧";
+      position: absolute;
+      z-index: 0;
+      top: 13px;
+      right: 17px;
+      color: rgba(151,119,65,.38);
+      font: 1rem var(--serif);
+      text-shadow: 0 1px 0 rgba(255,255,255,.55);
+      pointer-events: none;
+    }
+    .letter-paper > * { position: relative; z-index: 1; }
+    .letter-paper-top {
+      padding: 2px 20px 11px;
+      border-bottom: 1px solid rgba(149,119,77,.24);
+      color: #8e744d;
+      letter-spacing: .25em;
+    }
+    .letter-paper-heart {
+      margin: 15px 0 14px;
+      color: #9c5550;
+      text-shadow: 0 1px 0 rgba(255,255,255,.68), 0 3px 8px rgba(125,68,58,.14);
+    }
+    .letter-paper p {
+      color: #493c2e;
+      letter-spacing: .005em;
+      line-height: 1.86;
+    }
+    .letter-paper .letter-signature {
+      color: #86633d;
+      text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    }
+    .letter-close {
+      border-color: rgba(147,114,67,.38);
+      color: #79603d;
+      background: rgba(255,255,255,.34);
+    }
+
+    /* Each photo bauble gets its own glass shape and metallic rim. */
+    .tree-ornament {
+      overflow: visible;
+      border: 2px solid rgba(230,211,160,.92);
+      box-shadow:
+        0 0 0 3px rgba(204,166,91,.12),
+        0 5px 13px rgba(0,0,0,.36),
+        0 0 20px rgba(218,181,104,.16),
+        inset 0 1px 3px rgba(255,255,255,.42);
+      animation-duration: 4.6s;
+    }
+    .tree-ornament img { border-radius: inherit; }
+    .tree-ornament:nth-child(2) {
+      aspect-ratio: .88;
+      border-radius: 47% 47% 44% 44%;
+      border-color: rgba(224,205,151,.95);
+    }
+    .tree-ornament:nth-child(3) {
+      aspect-ratio: 1;
+      border-radius: 13px;
+      border-color: rgba(192,139,112,.95);
+      background: linear-gradient(145deg, #e1b78d, #6e3537 58%, #351f24);
+    }
+    .tree-ornament:nth-child(4) {
+      aspect-ratio: .92;
+      border-radius: 48% 48% 17% 17%;
+      border-color: rgba(230,211,160,.96);
+    }
+    .tree-ornament:nth-child(5) {
+      aspect-ratio: 1;
+      border-radius: 50% 42% 50% 42%;
+      border-color: rgba(190,205,161,.92);
+      background: linear-gradient(145deg, #d5dfbe, #52684b 55%, #263c2d);
+    }
+    .tree-ornament:nth-child(6) {
+      border-style: double;
+      border-width: 4px;
+      border-color: rgba(222,194,127,.95);
+    }
+    .tree-ornament:nth-child(7) {
+      aspect-ratio: .9;
+      border-radius: 42% 42% 48% 48%;
+      border-color: rgba(210,176,184,.94);
+      background: linear-gradient(145deg, #e3c2c2, #89505b 55%, #402638);
+    }
+    .tree-ornament:after {
+      top: 8px;
+      left: 10px;
+      width: 10px;
+      height: 18px;
+      background: linear-gradient(90deg, rgba(255,255,255,.42), rgba(255,255,255,0));
+      filter: blur(.2px);
+    }
+
+    /* The keepsake box gets a deeper leather/wood finish and dimensional brass hardware. */
+    .keepsake-box {
+      border-color: rgba(224,194,128,.78);
+      background:
+        radial-gradient(ellipse at 9% 13%, rgba(236,215,164,.12), transparent 25%),
+        radial-gradient(ellipse at 92% 16%, rgba(0,0,0,.22), transparent 28%),
+        radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.24), transparent 55%),
+        repeating-linear-gradient(8deg, rgba(255,255,255,.022) 0 1px, transparent 1px 6px),
+        repeating-linear-gradient(92deg, rgba(0,0,0,.025) 0 1px, transparent 1px 9px),
+        linear-gradient(115deg,#18251b 0%,#2b3d2e 46%,#101a14 100%);
+      box-shadow:
+        0 42px 96px rgba(0,0,0,.58),
+        0 7px 20px rgba(0,0,0,.28),
+        inset 0 0 0 2px rgba(235,207,147,.14),
+        inset 0 0 0 8px rgba(216,184,119,.045),
+        inset 0 0 0 9px rgba(216,184,119,.24),
+        inset 0 18px 34px rgba(255,255,255,.035),
+        inset 0 -22px 35px rgba(0,0,0,.25);
+    }
+    .keepsake-box:before {
+      border-color: rgba(237,207,143,.78);
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.3),transparent 16%,rgba(255,231,173,.14) 50%,transparent 84%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px),
+        linear-gradient(180deg,#41553d 0%,#253827 54%,#17251b 100%);
+      box-shadow:
+        0 11px 22px rgba(0,0,0,.3),
+        inset 0 2px 0 rgba(255,255,255,.18),
+        inset 0 -4px 7px rgba(0,0,0,.2);
+    }
+    .keepsake-box-tag {
+      border-color: rgba(231,202,140,.52);
+      color: #f0d7a1;
+      text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 12px rgba(225,193,122,.22);
+      box-shadow: 0 4px 12px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    .keepsake-box-clasp {
+      width: 42px;
+      height: 42px;
+      border: 2px solid rgba(238,211,153,.82);
+      background:
+        radial-gradient(circle at 30% 23%, rgba(255,255,255,.26), transparent 30%),
+        radial-gradient(circle at 38% 30%, #5b694b, #1a2a1e 74%);
+      box-shadow:
+        0 7px 18px rgba(0,0,0,.38),
+        inset 0 1px 3px rgba(255,255,255,.24),
+        inset 0 -4px 8px rgba(0,0,0,.32),
+        0 0 0 3px rgba(208,177,111,.09);
+      text-shadow: 0 0 8px rgba(242,211,146,.4);
+    }
+    .keepsake-box-clasp:before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(240,215,168,.36);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .final-letter-card {
+      filter: drop-shadow(0 22px 30px rgba(0,0,0,.38));
+    }
+    .final-letter-card:before {
+      background:
+        radial-gradient(ellipse at 15% 13%, rgba(255,255,255,.58), transparent 34%),
+        radial-gradient(ellipse at 83% 86%, rgba(135,99,48,.13), transparent 42%),
+        repeating-linear-gradient(0deg, rgba(105,79,43,.03) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #f1e8d4 0%, #e3d6b8 48%, #eee3ce 100%);
+    }
+    .final-scene.is-revealed .final-letter-card {
+      animation: finalLetterSettle .9s cubic-bezier(.2,.72,.18,1) .48s both;
+    }
+    @keyframes finalLetterSettle {
+      from { opacity: 0; transform: translateY(12px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 760px) {
+      .hero h1 { letter-spacing: .045em; }
+      .section-head h2, .winter h2 { letter-spacing: -.012em; }
+      .letter-paper { padding: 29px 25px 24px; }
+      .keepsake-box { border-radius: 7px 7px 12px 12px; }
+      .tree-ornament:nth-child(3) { border-radius: 11px; }
+    }
+    @media (max-width: 390px) {
+      .letter-paper { padding: 25px 20px 21px; }
+      .letter-paper-top { padding-right: 22px; padding-left: 12px; font-size: .48rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-reveal,
+      .final-scene.is-revealed .final-letter-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -6578,6 +6851,37 @@
       setLetterOpen(false);
       letterToggle.focus();
     });
+
+
+    // Lightweight section reveals. The book, its page-turn engine and ASCII heart are excluded.
+    const siteRevealSelectors = [
+      '.letter-section .section-head',
+      '.letter-section .letter-stage',
+      '.memory-section > .section-head',
+      '.winter > .section-kicker',
+      '.winter > h2',
+      '.winter-tree-stage',
+      '.winter-copy'
+    ];
+    const siteRevealTargets = document.querySelectorAll(siteRevealSelectors.join(','));
+    const reduceSiteMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceSiteMotion || !('IntersectionObserver' in window)) {
+      siteRevealTargets.forEach(function (node) { node.classList.add('is-in-view'); });
+    } else {
+      const siteRevealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in-view');
+          siteRevealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -5% 0px' });
+      siteRevealTargets.forEach(function (node, index) {
+        node.classList.add('site-reveal');
+        node.style.setProperty('--reveal-delay', String((index % 3) * 90) + 'ms');
+        siteRevealObserver.observe(node);
+      });
+    }
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', function () {
