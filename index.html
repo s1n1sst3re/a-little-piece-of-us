@@ -533,7 +533,7 @@
     }
     .gallery-grid {
       display: grid; grid-template-columns: repeat(12, minmax(0,1fr));
-      grid-auto-rows: clamp(10px, 1.15vw, 15px); grid-auto-flow: dense; gap: 13px;
+      grid-auto-rows: 8px; grid-auto-flow: dense; gap: 14px;
       align-items: stretch;
     }
     .photo-card {
@@ -752,7 +752,7 @@
 
         <div class="video-wrap">
           <video id="birthday-video" controls playsinline preload="metadata">
-            <source src="assets/video/%D0%A7%D0%BB%D1%8F%D1%8F%20%D0%92%D0%BB%D0%B2%D1%8B%D0%BB%20-%20IMG_2909.MP4" type="video/mp4">
+            <source src="assets/video/23august2026bday.MP4" type="video/mp4">
           </video>
           <p class="video-note" id="video-note">Видео из одного из летних дней.</p>
         </div>
@@ -903,7 +903,7 @@
       }
     }
 
-    const photoFiles = ["Чляя Влвыл - загруженное (13).jpg","Чляя Влвыл - Ми💗.jpg","Чляя Влвыл - photo_1_2026-12-20_17-20-18.jpg","Чляя Влвыл - photo_1_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_1_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_1_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_2_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_2_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_2_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_2_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_3_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_3_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_3_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_3_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_4_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_4_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_4_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_4_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_5_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_5_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_5_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_5_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_6_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_6_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_6_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_6_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_7_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_7_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_7_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_7_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_8_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_8_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_8_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_8_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_9_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_9_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_9_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_9_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_10_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_10_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_10_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_10_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_11_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_12_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_13_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_14_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_15_2026-12-20_17-25-03.jpg"];
+    const photoFiles = ["photo_1_2026-12-20_17-20-18.jpg","photo_2_2026-12-20_17-20-19.jpg","photo_3_2026-12-20_17-20-19.jpg","photo_4_2026-12-20_17-20-19.jpg","photo_5_2026-12-20_17-20-19.jpg","photo_6_2026-12-20_17-20-19.jpg","photo_7_2026-12-20_17-20-19.jpg","photo_8_2026-12-20_17-20-19.jpg","photo_9_2026-12-20_17-20-19.jpg","photo_10_2026-12-20_17-20-19.jpg","photo_1_2026-12-20_17-21-36.jpg","photo_2_2026-12-20_17-21-36.jpg","photo_3_2026-12-20_17-21-36.jpg","photo_4_2026-12-20_17-21-36.jpg","photo_7_2026-12-20_17-21-36.jpg","photo_8_2026-12-20_17-21-36.jpg","photo_9_2026-12-20_17-21-36.jpg","photo_10_2026-12-20_17-21-36.jpg","photo_1_2026-12-20_17-23-01.jpg","photo_2_2026-12-20_17-23-01.jpg","photo_3_2026-12-20_17-23-01.jpg","photo_4_2026-12-20_17-23-01.jpg","photo_5_2026-12-20_17-23-01.jpg","photo_6_2026-12-20_17-23-01.jpg","photo_7_2026-12-20_17-23-01.jpg","photo_8_2026-12-20_17-23-01.jpg","photo_9_2026-12-20_17-23-01.jpg","photo_10_2026-12-20_17-23-01.jpg","photo_3_2026-12-20_17-25-03.jpg","photo_4_2026-12-20_17-25-03.jpg","photo_5_2026-12-20_17-25-03.jpg","photo_6_2026-12-20_17-25-03.jpg","photo_7_2026-12-20_17-25-03.jpg","photo_8_2026-12-20_17-25-03.jpg","photo_9_2026-12-20_17-25-03.jpg","photo_10_2026-12-20_17-25-03.jpg","photo_11_2026-12-20_17-25-03.jpg","photo_12_2026-12-20_17-25-03.jpg","photo_13_2026-12-20_17-25-03.jpg","photo_14_2026-12-20_17-25-03.jpg","photo_15_2026-12-20_17-25-03.jpg","23august2026bday2.jpg","random.jpg","random2.jpg","random3.jpg","random4.jpg","random5.jpg"];
     const photoGrid = document.getElementById('photo-grid');
     const galleryEmpty = document.getElementById('gallery-empty');
     const lightbox = document.getElementById('photo-lightbox');
@@ -1011,6 +1011,11 @@
             alt: image.alt,
             label: 'Кадр ' + String(index + 1).padStart(2, '0')
           };
+          const styles = window.getComputedStyle(photoGrid);
+          const row = parseFloat(styles.getPropertyValue('grid-auto-rows')) || 8;
+          const gap = parseFloat(styles.getPropertyValue('row-gap')) || 14;
+          const naturalHeight = card.clientWidth * image.naturalHeight / image.naturalWidth;
+          card.style.gridRowEnd = 'span ' + Math.max(12, Math.ceil((naturalHeight + gap) / (row + gap)));
           card.addEventListener('click', function () { openLightbox(index); });
           if (galleryObserver) galleryObserver.observe(card);
           else card.classList.add('is-visible');
@@ -1038,7 +1043,7 @@
     const birthdayVideo = document.getElementById('birthday-video');
     const videoNote = document.getElementById('video-note');
     birthdayVideo.addEventListener('error', function () {
-      videoNote.textContent = 'Видео появится после добавления файла в assets/video/.';
+      videoNote.textContent = 'Видео появится после повторной загрузки оригинального MP4 в assets/video/.';
     });
     birthdayVideo.addEventListener('loadedmetadata', function () {
       videoNote.textContent = '23 августа 2026 · день рождения';
