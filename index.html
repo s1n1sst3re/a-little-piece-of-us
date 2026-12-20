@@ -2421,6 +2421,120 @@
       }
     }
 
+
+    /* AGED ALBUM PAPER — shared patina for the chronology and closing keepsake. */
+    .tree-root {
+      border: 1px solid rgba(112,82,43,.38);
+      border-radius: 4px 7px 3px 5px;
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(121,82,39,.14) 0 1%, transparent 19%),
+        radial-gradient(ellipse at 88% 78%, rgba(133,91,43,.13) 0 1%, transparent 20%),
+        radial-gradient(ellipse at 48% 6%, rgba(255,255,255,.5), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(96,70,37,.025) 0 1px, transparent 1px 4px),
+        linear-gradient(135deg, #e8ddc1 0%, #d9c9a7 54%, #e5d8ba 100%);
+      box-shadow:
+        0 12px 30px rgba(0,0,0,.22),
+        inset 0 0 0 1px rgba(255,255,255,.28),
+        inset 0 -12px 24px rgba(102,68,31,.08);
+    }
+    .tree-root-mark {
+      border-color: rgba(130,87,44,.48);
+      color: #986e39;
+      text-shadow: 0 1px 0 rgba(255,255,255,.45);
+      background: rgba(255,248,226,.18);
+    }
+    .tree-root-kicker { color: #92733d; }
+    .tree-root-copy strong { color: #403526; }
+    .tree-root-copy small { color: #75664c; }
+
+    .branch-heading {
+      margin-bottom: 10px;
+      border: 1px solid rgba(112,82,43,.28);
+      border-radius: 3px 6px 4px 5px;
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(132,91,43,.12) 0 1%, transparent 18%),
+        radial-gradient(ellipse at 92% 84%, rgba(132,91,43,.10) 0 1%, transparent 18%),
+        repeating-linear-gradient(0deg, rgba(96,70,37,.022) 0 1px, transparent 1px 4px),
+        linear-gradient(135deg, #e9dfc6, #ddcda9 58%, #e7dbbd);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 4px 13px rgba(0,0,0,.12);
+    }
+    .branch-number { color: #967343; }
+    .branch-title { color: #473b2a; }
+    .branch-range { color: #75664e; }
+    .branch-leaf { color: #a17d47; }
+
+    .memory-toggle {
+      color: #453a2b;
+      border: 1px solid rgba(112,82,43,.34);
+      border-radius: 5px 3px 6px 4px;
+      background:
+        radial-gradient(ellipse at 8% 18%, rgba(128,85,40,.13) 0 1%, transparent 18%),
+        radial-gradient(ellipse at 91% 82%, rgba(128,85,40,.12) 0 1%, transparent 19%),
+        radial-gradient(ellipse at 60% 4%, rgba(255,255,255,.46), transparent 40%),
+        repeating-linear-gradient(0deg, rgba(96,70,37,.026) 0 1px, transparent 1px 4px),
+        linear-gradient(135deg, #e9dfc6 0%, #d9c9a7 56%, #e7dbbd 100%);
+      box-shadow:
+        0 5px 15px rgba(0,0,0,.18),
+        inset 0 0 0 1px rgba(255,255,255,.24),
+        inset 0 -10px 20px rgba(102,68,31,.075);
+    }
+    .memory-toggle:hover,
+    .tree-memory.open .memory-toggle {
+      color: #3f3324;
+      border-color: rgba(125,91,45,.55);
+      background:
+        radial-gradient(ellipse at 8% 18%, rgba(128,85,40,.15) 0 1%, transparent 18%),
+        radial-gradient(ellipse at 91% 82%, rgba(128,85,40,.13) 0 1%, transparent 19%),
+        radial-gradient(ellipse at 60% 4%, rgba(255,255,255,.52), transparent 40%),
+        repeating-linear-gradient(0deg, rgba(96,70,37,.026) 0 1px, transparent 1px 4px),
+        linear-gradient(135deg, #eee4cc 0%, #dfcfad 56%, #eaddc0 100%);
+      box-shadow:
+        0 8px 19px rgba(0,0,0,.22),
+        inset 0 0 0 1px rgba(255,255,255,.3),
+        inset 0 -10px 20px rgba(102,68,31,.08);
+    }
+    .memory-date { color: #8d6338; }
+    .memory-title { color: #403526; }
+    .memory-sub { color: #74664d; }
+    .memory-plus { color: #9a7040; }
+    .memory-toggle:before {
+      border-color: #9b7141;
+      background: #e4d5b5;
+      box-shadow: 0 0 0 2px rgba(228,213,181,.18), 0 0 9px rgba(149,105,51,.24);
+    }
+    .tree-memory.open .memory-detail {
+      display: block;
+      margin: 0 5px;
+      padding: 14px 13px 10px;
+      border: 1px solid rgba(112,82,43,.32);
+      border-top: 0;
+      border-radius: 0 0 5px 5px;
+      color: #514532;
+      background:
+        radial-gradient(ellipse at 8% 18%, rgba(128,85,40,.10) 0 1%, transparent 18%),
+        radial-gradient(ellipse at 90% 86%, rgba(128,85,40,.10) 0 1%, transparent 20%),
+        repeating-linear-gradient(0deg, rgba(96,70,37,.022) 0 1px, transparent 1px 4px),
+        linear-gradient(135deg, #e6dbc0, #d9c9a8 62%, #e3d6b8);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 5px 13px rgba(0,0,0,.12);
+    }
+
+    /* The final torn insert gets the same old-paper patina, slightly more pronounced. */
+    .final-letter-card:before {
+      background:
+        radial-gradient(ellipse at 8% 22%, rgba(126,79,35,.18) 0 1%, transparent 18%),
+        radial-gradient(ellipse at 92% 70%, rgba(126,79,35,.16) 0 .9%, transparent 16%),
+        radial-gradient(ellipse at 18% 88%, rgba(143,102,50,.12) 0 .8%, transparent 15%),
+        radial-gradient(ellipse at 82% 12%, rgba(255,255,255,.45), transparent 32%),
+        radial-gradient(circle at 39% 57%, rgba(111,75,39,.10) 0 1px, transparent 2px),
+        radial-gradient(circle at 73% 33%, rgba(111,75,39,.09) 0 1px, transparent 2px),
+        repeating-linear-gradient(0deg, rgba(105,79,43,.035) 0 1px, transparent 1px 4px),
+        linear-gradient(145deg, #e5d8b8 0%, #d2bf98 48%, #e2d3b1 100%);
+    }
+    .final-letter-card:after {
+      border-color: rgba(117,83,39,.52);
+      box-shadow: inset 0 0 12px rgba(117,83,39,.09);
+    }
+
   </style>
 </head>
 <body>
