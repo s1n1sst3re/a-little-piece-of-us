@@ -3175,6 +3175,128 @@
       }
     }
 
+
+
+    /* ALBUM LAYOUTS: each memory gets a composition suited to its photo count. */
+    .book-page .memory-photo-shelf.photo-layout-single {
+      grid-template-columns:minmax(0, .88fr);
+      justify-content:center;
+      max-width:88%;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button img {
+      height:clamp(205px,24vw,275px);
+    }
+    .book-page .memory-photo-shelf.photo-layout-pair {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+    .book-page .memory-photo-shelf.photo-layout-pair .memory-photo-button img {
+      height:clamp(126px,15vw,165px);
+    }
+    .book-page .memory-photo-shelf.photo-layout-triptych {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px 12px;
+      align-items:start;
+    }
+    .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:first-child {
+      grid-column:1 / -1;
+      max-width:84%;
+      margin:0 auto 2px;
+      transform:rotate(-.7deg);
+    }
+    .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:first-child img {
+      height:clamp(170px,20vw,220px);
+    }
+    .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:not(:first-child) img {
+      height:clamp(92px,11vw,120px);
+    }
+    .book-page .memory-photo-shelf.photo-layout-grid {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .book-page .memory-photo-shelf.photo-layout-grid .memory-photo-button img {
+      height:clamp(122px,14vw,156px);
+    }
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact {
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:8px;
+    }
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button {
+      padding:5px 5px 4px;
+    }
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button img {
+      height:clamp(86px,9vw,112px);
+    }
+
+    /* Aged paper: restrained foxing, warm patina and subtly worn edges. */
+    .book-page-paper {
+      border-color:rgba(125,94,52,.38);
+      border-radius:2px 3px 2px 1px;
+      background:
+        radial-gradient(ellipse at 4% 5%,rgba(154,111,55,.16),transparent 18%),
+        radial-gradient(ellipse at 96% 8%,rgba(130,87,42,.12),transparent 22%),
+        radial-gradient(ellipse at 92% 96%,rgba(139,91,43,.16),transparent 24%),
+        radial-gradient(ellipse at 8% 91%,rgba(155,113,63,.10),transparent 20%),
+        radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.18),transparent 62%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.035) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#eee2c8 0%,#e0d0ae 54%,#e9ddc3 100%);
+      box-shadow:
+        inset 0 0 30px rgba(104,71,34,.15),
+        inset 0 0 5px rgba(87,58,27,.16),
+        0 3px 8px rgba(0,0,0,.18),
+        1px 0 0 rgba(255,255,255,.38),
+        2px 1px 0 rgba(139,109,66,.25),
+        3px 3px 5px rgba(65,46,24,.14);
+    }
+    .book-page-paper::before {
+      content:"";
+      position:absolute;
+      z-index:0;
+      inset:0;
+      pointer-events:none;
+      opacity:.58;
+      background:
+        radial-gradient(ellipse at 0% 0%,rgba(112,74,34,.15),transparent 19%),
+        radial-gradient(ellipse at 100% 0%,rgba(112,74,34,.12),transparent 16%),
+        radial-gradient(ellipse at 100% 100%,rgba(112,74,34,.15),transparent 20%),
+        radial-gradient(ellipse at 0% 100%,rgba(112,74,34,.10),transparent 16%),
+        repeating-linear-gradient(97deg,transparent 0 17px,rgba(106,81,48,.018) 18px,transparent 19px 31px);
+      mix-blend-mode:multiply;
+    }
+    .book-page-paper::after {
+      z-index:5;
+      border-color:rgba(129,94,51,.34);
+      box-shadow:inset 0 0 0 1px rgba(255,248,225,.2);
+    }
+    .book-page-topline,
+    .book-page-heading,
+    .book-page .memory-detail,
+    .book-archive-stamp { position:relative; z-index:1; }
+
+    @media (max-width:760px) {
+      .book-page .memory-photo-shelf.photo-layout-single { max-width:94%; }
+      .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button img { height:clamp(188px,54vw,235px); }
+      .book-page .memory-photo-shelf.photo-layout-pair { gap:8px; }
+      .book-page .memory-photo-shelf.photo-layout-pair .memory-photo-button img { height:clamp(108px,31vw,138px); }
+      .book-page .memory-photo-shelf.photo-layout-triptych { gap:8px; }
+      .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:first-child { max-width:96%; }
+      .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:first-child img { height:clamp(158px,47vw,198px); }
+      .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:not(:first-child) img { height:clamp(88px,25vw,108px); }
+      .book-page .memory-photo-shelf.photo-layout-grid { gap:8px; }
+      .book-page .memory-photo-shelf.photo-layout-grid .memory-photo-button img { height:clamp(112px,33vw,145px); }
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button img { height:clamp(112px,32vw,145px); }
+    }
+    @media (max-width:390px) {
+      .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button img { height:185px; }
+      .book-page .memory-photo-shelf.photo-layout-pair .memory-photo-button img { height:112px; }
+      .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:first-child img { height:158px; }
+      .book-page .memory-photo-shelf.photo-layout-triptych .memory-photo-button:not(:first-child) img { height:88px; }
+      .book-page .memory-photo-shelf.photo-layout-grid .memory-photo-button img { height:112px; }
+    }
+
 </style>
 </head>
 <body>
@@ -3951,7 +4073,11 @@
           if (detail) {
             if (photos.length > 4) detail.classList.add('has-many-photos');
             const shelf = document.createElement('div');
-            shelf.className = 'memory-photo-shelf';
+            const photoLayout = photos.length === 1 ? 'single' :
+              photos.length === 2 ? 'pair' :
+              photos.length === 3 ? 'triptych' :
+              photos.length === 4 ? 'grid' : 'contact';
+            shelf.className = 'memory-photo-shelf photo-layout-' + photoLayout;
             shelf.setAttribute('aria-label', 'Фотографии: ' + memory.title);
             photos.forEach(function (photo) { addPhotoButton(shelf, photo, 'memory-photo-button'); });
             detail.appendChild(shelf);
