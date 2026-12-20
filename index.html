@@ -3873,7 +3873,100 @@
       transform:none !important;
     }
 
-</style>
+
+    
+    /* MOBILE ALBUM GRID: keep several photos in neat rows and reduce their footprint. */
+    .book-page .memory-photo-shelf,
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+      display:grid !important;
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      grid-auto-flow:row !important;
+      align-items:start !important;
+      gap:10px !important;
+    }
+    .book-page .memory-photo-button img {
+      height:166px !important;
+      min-height:0 !important;
+      max-height:166px !important;
+      object-fit:contain !important;
+    }
+    .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+      width:84% !important;
+      max-width:84% !important;
+    }
+    @media (max-width:760px) {
+      .book-page .memory-photo-shelf,
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+        gap:9px !important;
+      }
+      .book-page .memory-photo-button img {
+        height:132px !important;
+        min-height:0 !important;
+        max-height:132px !important;
+      }
+      .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
+        width:88% !important;
+        max-width:88% !important;
+      }
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      }
+    }
+    @media (max-width:390px) {
+      .book-page .memory-photo-button img {
+        height:120px !important;
+        max-height:120px !important;
+      }
+    }
+
+    /* FLIP PERFORMANCE: animate only the GPU-composited 3D transform, not shadows. */
+    .book-flip-sheet {
+      will-change:transform;
+      transform:translateZ(0);
+      box-shadow:0 6px 13px rgba(42,27,15,.20);
+    }
+    .book-flip-sheet.flip-forward,
+    .book-flip-sheet.flip-backward {
+      animation-duration:.64s !important;
+      animation-timing-function:cubic-bezier(.42,.02,.24,1) !important;
+    }
+    .book-flip-face {
+      backface-visibility:hidden !important;
+      -webkit-backface-visibility:hidden !important;
+    }
+    @keyframes bookLeafForward {
+      0% { transform:translateZ(0) rotateY(0deg); }
+      100% { transform:translateZ(0) rotateY(-180deg); }
+    }
+    @keyframes bookLeafBackward {
+      0% { transform:translateZ(0) rotateY(0deg); }
+      100% { transform:translateZ(0) rotateY(180deg); }
+    }
+
+    /* FOOTER BREATHING: subtle scale only, so the characters never drift vertically. */
+    @keyframes footerElfBreath {
+      0%,100% { transform:scale(1); }
+      50% { transform:scale(1.014); }
+    }
+    @keyframes footerPupBreath {
+      0%,100% { transform:scale(1); }
+      50% { transform:scale(1.018); }
+    }
+    .footer-elf {
+      transform-origin:50% 100%;
+      animation:footerElfBreath 5.2s ease-in-out infinite;
+      will-change:transform;
+      backface-visibility:hidden;
+    }
+    .footer-pup {
+      transform-origin:50% 100%;
+      animation:footerPupBreath 4.7s ease-in-out -2.1s infinite;
+      will-change:transform;
+      backface-visibility:hidden;
+    }
+
+  </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -4370,7 +4463,7 @@
         bookClose.disabled = false;
       }
       sheet.addEventListener('animationend', finishFlip);
-      fallbackTimer = window.setTimeout(function () { finishFlip(); }, 1050);
+      fallbackTimer = window.setTimeout(function () { finishFlip(); }, 900);
     }
     function closeBook() {
       if (!bookOpened || bookIsTurning) return;
