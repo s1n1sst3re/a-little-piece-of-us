@@ -1,4 +1,4 @@
-const CACHE = 'little-piece-v17';
+const CACHE = 'little-piece-v18';
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.svg'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
