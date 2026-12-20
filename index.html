@@ -1886,42 +1886,130 @@
       .together-counter, .tree-ornament { animation: none !important; }
     }
 
-    /* Compact globe sits below the message and cannot overlap the text. */
-    .final-scene { min-height: 780px; overflow: hidden; }
-    .final-snowfall { z-index: 1; }
-    .final-scene-inner { position: relative; z-index: 3; }
-    .final-star { z-index: 3; }
-    .final-snow-globe {
-      width: min(42vw, 148px);
-      height: 132px;
-      margin: 18px auto 0;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      position: relative;
+    /* Final scene: robust CSS snowfall, brighter bulbs and an uncropped globe. */
+    .final-scene {
+      min-height: 0 !important;
+      overflow: visible !important;
+      display: block;
+      padding: 104px 22px 72px;
       isolation: isolate;
+    }
+    .final-scene:after {
+      z-index: 0;
+      opacity: .9;
+      background:
+        radial-gradient(circle at 8% 56%, rgba(255,222,145,.32) 0 11px, transparent 17px),
+        radial-gradient(circle at 20% 27%, rgba(255,120,112,.25) 0 11px, transparent 17px),
+        radial-gradient(circle at 32% 57%, rgba(255,245,206,.3) 0 11px, transparent 17px),
+        radial-gradient(circle at 45% 25%, rgba(134,211,142,.25) 0 11px, transparent 17px),
+        radial-gradient(circle at 58% 56%, rgba(255,222,145,.32) 0 11px, transparent 17px),
+        radial-gradient(circle at 70% 25%, rgba(255,120,112,.25) 0 11px, transparent 17px),
+        radial-gradient(circle at 82% 56%, rgba(255,245,206,.3) 0 11px, transparent 17px),
+        radial-gradient(circle at 94% 28%, rgba(134,211,142,.25) 0 11px, transparent 17px),
+        radial-gradient(circle at 8% 56%, #ffe1a0 0 3px, transparent 4px),
+        radial-gradient(circle at 20% 27%, #ff8e88 0 3px, transparent 4px),
+        radial-gradient(circle at 32% 57%, #fff1c8 0 3px, transparent 4px),
+        radial-gradient(circle at 45% 25%, #a5d6a2 0 3px, transparent 4px),
+        radial-gradient(circle at 58% 56%, #ffe1a0 0 3px, transparent 4px),
+        radial-gradient(circle at 70% 25%, #ff8e88 0 3px, transparent 4px),
+        radial-gradient(circle at 82% 56%, #fff1c8 0 3px, transparent 4px),
+        radial-gradient(circle at 94% 28%, #a5d6a2 0 3px, transparent 4px);
+      filter: drop-shadow(0 0 18px rgba(255,218,145,.72));
+      animation: finalGlow 2.8s ease-in-out infinite alternate;
+    }
+    .final-garland {
+      z-index: 2;
+      height: 66px;
+      opacity: 1;
+      filter: drop-shadow(0 0 14px rgba(255,218,145,.95)) drop-shadow(0 0 26px rgba(255,218,145,.42));
+      animation: garlandPulse 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes garlandPulse {
+      from { opacity: .82; filter: drop-shadow(0 0 9px rgba(255,218,145,.7)); }
+      to { opacity: 1; filter: drop-shadow(0 0 20px rgba(255,218,145,1)) drop-shadow(0 0 32px rgba(255,218,145,.6)); }
+    }
+    .final-snowfall {
+      z-index: 2;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .final-snowfall:before,
+    .final-snowfall:after {
+      content: "";
+      position: absolute;
+      inset: -120% -8% 0;
+      pointer-events: none;
+      background-repeat: repeat;
+      opacity: .82;
+      will-change: transform;
+    }
+    .final-snowfall:before {
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.95) 0 1.4px, transparent 2px),
+        radial-gradient(circle, rgba(255,250,231,.8) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255,255,255,.75) 0 2px, transparent 2.8px);
+      background-size: 83px 97px, 131px 149px, 191px 173px;
+      background-position: 0 0, 34px 62px, 72px 18px;
+      animation: snowfallLayer 13s linear infinite;
+    }
+    .final-snowfall:after {
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.85) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(255,247,222,.78) 0 1px, transparent 2px);
+      background-size: 157px 137px, 109px 113px;
+      background-position: 54px 27px, 12px 78px;
+      animation: snowfallLayer 19s linear infinite reverse;
+      opacity: .65;
+    }
+    @keyframes snowfallLayer {
+      from { transform: translate3d(0,0,0); }
+      to { transform: translate3d(28px,120%,0); }
+    }
+    .final-flake { z-index: 3; color: rgba(255,255,255,.94); text-shadow: 0 0 9px rgba(255,255,255,.75); }
+    .final-scene-inner {
+      position: relative;
+      z-index: 4;
+      width: min(100%, 650px);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .final-star { z-index: 4; }
+    .final-snow-globe {
+      display: block;
+      position: relative;
+      isolation: auto;
+      width: min(68vw, 250px);
+      height: 230px;
+      margin: 22px auto 12px;
+      padding: 0;
+      overflow: visible !important;
+      color: #e7d8ac;
+      filter: drop-shadow(0 0 24px rgba(215,184,111,.35));
     }
     .final-snow-globe ascii-art {
       display: block;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      overflow: hidden;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      overflow: visible !important;
+      font-size: 1em;
     }
-    .final-flake { z-index: 1; }
-    @media (prefers-reduced-motion: reduce) {
-      .final-flake { animation: none !important; top: var(--static-y); opacity: var(--opacity); }
-      .final-scene:after { animation: none !important; }
-      .final-star { animation: none !important; }
-    }
+    .final-date { display: block; position: relative; z-index: 4; margin-top: 10px; }
     @media (max-width: 760px) {
-      .final-scene { min-height: 700px; padding: 92px 20px 76px; }
-      .final-snow-globe { width: 122px; height: 108px; margin-top: 16px; }
+      .final-scene { padding: 94px 20px 68px; }
+      .final-snow-globe { width: min(72vw, 220px); height: 205px; margin-top: 18px; }
     }
     @media (max-width: 390px) {
-      .final-scene { min-height: 660px; }
-      .final-snow-globe { width: 108px; height: 96px; }
+      .final-scene { padding: 88px 18px 62px; }
+      .final-snow-globe { width: min(76vw, 205px); height: 190px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .final-snowfall:before, .final-snowfall:after,
+      .final-garland, .final-scene:after { animation: none !important; }
+      .final-flake { animation: none !important; }
     }
 
   </style>
