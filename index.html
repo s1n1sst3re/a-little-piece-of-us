@@ -44,11 +44,7 @@
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
-    #ambient-static {
-      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-      opacity: .045; mix-blend-mode: screen; color: var(--pink);
-    }
-    #ambient-static ascii-art { display: block; width: 100%; height: 100%; }
+
     #snowfall { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
     main, footer { position: relative; z-index: 2; }
     .entry-gate {
@@ -443,6 +439,229 @@
       .photo-placeholder { min-height: 150px; }
       .winter-tree { height: 275px; }
     }
+
+    /* MEMORY TREE — connected branches instead of a linear timeline */
+    .memory-section { width: min(100% - 48px, 1180px); }
+    .memory-tree-wrap { position: relative; padding: 8px 0 0; }
+    .tree-root {
+      position: relative; z-index: 2; width: min(100%, 390px); min-height: 100px;
+      margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: center; gap: 18px;
+      border: 1px solid rgba(248,199,220,.34); border-radius: 18px;
+      background: linear-gradient(135deg, rgba(242,138,185,.15), rgba(25,17,27,.94));
+      box-shadow: 0 18px 60px rgba(0,0,0,.2), inset 0 0 30px rgba(242,138,185,.035);
+      text-align: left;
+    }
+    .tree-root-mark {
+      display: grid; place-items: center; flex: 0 0 52px; width: 52px; height: 52px;
+      border: 1px solid rgba(255,111,170,.45); border-radius: 50%; color: var(--hot);
+      font: 2rem var(--serif); text-shadow: 0 0 20px rgba(255,79,154,.55);
+      animation: rootPulse 3.8s ease-in-out infinite;
+    }
+    @keyframes rootPulse { 0%,100% { box-shadow: 0 0 0 rgba(255,79,154,0); } 50% { box-shadow: 0 0 24px rgba(255,79,154,.14); } }
+    .tree-root-copy { display: grid; gap: 5px; }
+    .tree-root-kicker { color: var(--pink); font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; }
+    .tree-root-copy strong { font: 1.3rem var(--serif); letter-spacing: .12em; }
+    .tree-root-copy small { color: var(--muted); font: .73rem var(--sans); }
+    .tree-connector { width: 100%; height: 88px; max-width: 1180px; margin: 0 auto; color: rgba(242,138,185,.52); }
+    .tree-connector svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .tree-connector path {
+      fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 4 7; opacity: .8; vector-effect: non-scaling-stroke;
+    }
+    .tree-branches { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; align-items: start; }
+    .tree-branch {
+      position: relative; min-width: 0; padding: 0 12px 20px;
+      border-top: 1px solid rgba(248,199,220,.15);
+    }
+    .tree-branch:before {
+      content: ""; position: absolute; width: 1px; height: 27px; top: -27px; left: 50%;
+      background: linear-gradient(transparent, rgba(242,138,185,.55));
+    }
+    .branch-heading {
+      position: relative; display: grid; justify-items: center; gap: 5px;
+      min-height: 76px; padding: 13px 5px 14px; text-align: center;
+    }
+    .branch-number { color: rgba(242,138,185,.65); font-size: .57rem; letter-spacing: .2em; }
+    .branch-title { color: var(--soft); font: 1.28rem var(--serif); }
+    .branch-range { color: var(--muted); font-size: .62rem; letter-spacing: .07em; }
+    .branch-leaf {
+      position: absolute; top: 17px; right: 12%; color: rgba(242,138,185,.55);
+      font: 1.1rem var(--serif); transform: rotate(-28deg);
+    }
+    .branch-moments { display: grid; gap: 11px; position: relative; padding: 3px 0 0 16px; }
+    .branch-moments:before {
+      content: ""; position: absolute; left: 4px; top: 17px; bottom: 17px; width: 1px;
+      background: linear-gradient(rgba(242,138,185,.55), rgba(242,138,185,.08));
+    }
+    .tree-memory { position: relative; min-width: 0; }
+    .tree-memory:before {
+      content: ""; position: absolute; z-index: 2; left: -16px; top: 20px; width: 7px; height: 7px;
+      border: 1px solid var(--pink); border-radius: 50%; background: var(--bg);
+      box-shadow: 0 0 11px rgba(255,79,154,.35);
+    }
+    .memory-toggle {
+      width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center;
+      padding: 14px 14px 13px; border: 1px solid rgba(248,199,220,.13); border-radius: 12px;
+      color: var(--text); text-align: left; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      cursor: pointer; transition: transform .28s ease, border-color .28s ease, background .28s ease, box-shadow .28s ease;
+    }
+    .memory-toggle:hover, .tree-memory.open .memory-toggle {
+      border-color: rgba(242,138,185,.46); background: linear-gradient(145deg, rgba(242,138,185,.12), rgba(255,255,255,.025));
+      box-shadow: 0 9px 28px rgba(0,0,0,.14); transform: translateY(-2px);
+    }
+    .memory-date { grid-column: 1 / -1; color: var(--pink); font-size: .61rem; letter-spacing: .14em; }
+    .memory-title { display: block; min-width: 0; font: 1.06rem/1.2 var(--serif); }
+    .memory-sub { display: block; grid-column: 1 / -1; color: var(--muted); font-size: .68rem; line-height: 1.4; }
+    .memory-plus { color: var(--pink); font: 1.25rem var(--sans); transition: transform .28s ease; }
+    .tree-memory.open .memory-plus { transform: rotate(45deg); }
+    .memory-detail {
+      display: none; margin: 0 5px; padding: 12px 10px 3px; border-top: 1px solid rgba(248,199,220,.1);
+      color: #cbbec9; font: .9rem/1.65 var(--serif);
+    }
+    .tree-memory.open .memory-detail { display: block; animation: branchReveal .3s ease both; }
+    @keyframes branchReveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    .tree-tail {
+      display: flex; justify-content: center; align-items: center; gap: 10px; margin: 30px 0 0;
+      color: rgba(169,155,168,.62); font: .82rem var(--serif); letter-spacing: .04em;
+    }
+    .tree-tail span { color: var(--pink); font-size: 1rem; }
+
+    /* PHOTO JOURNAL — editorial collage, full-bleed images and lightbox */
+    .gallery-section {
+      background: linear-gradient(180deg, transparent, rgba(111,47,83,.10) 43%, transparent);
+      overflow: hidden;
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0,1fr));
+      grid-auto-rows: clamp(10px, 1.15vw, 15px); grid-auto-flow: dense; gap: 13px;
+      align-items: stretch;
+    }
+    .photo-card {
+      appearance: none; position: relative; display: block; width: 100%; min-width: 0; min-height: 0;
+      grid-column: span 4; grid-row: span 23; overflow: hidden; padding: 0;
+      border: 1px solid rgba(248,199,220,.18); border-radius: 9px;
+      background: radial-gradient(ellipse at 50% 42%, rgba(242,138,185,.16), transparent 62%), #171019;
+      cursor: zoom-in; isolation: isolate; opacity: 0; transform: translateY(22px) scale(.99);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1), border-color .3s ease, box-shadow .3s ease;
+    }
+    .photo-card.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .photo-card:nth-child(10n+1) { grid-column: span 6; grid-row: span 32; }
+    .photo-card:nth-child(10n+2) { grid-column: span 3; grid-row: span 20; }
+    .photo-card:nth-child(10n+3) { grid-column: span 3; grid-row: span 20; }
+    .photo-card:nth-child(10n+4) { grid-column: span 4; grid-row: span 25; }
+    .photo-card:nth-child(10n+5) { grid-column: span 4; grid-row: span 20; }
+    .photo-card:nth-child(10n+6) { grid-column: span 4; grid-row: span 20; }
+    .photo-card:nth-child(10n+7) { grid-column: span 4; grid-row: span 25; }
+    .photo-card:nth-child(10n+8) { grid-column: span 4; grid-row: span 19; }
+    .photo-card:nth-child(10n+9) { grid-column: span 4; grid-row: span 19; }
+    .photo-card:nth-child(10n+10) { grid-column: span 4; grid-row: span 21; }
+    .photo-card img {
+      display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; transform: scale(1.015);
+      transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+    }
+    .photo-card:hover { z-index: 2; border-color: rgba(255,190,218,.7); box-shadow: 0 18px 48px rgba(0,0,0,.32); }
+    .photo-card:hover img { transform: scale(1.075); filter: saturate(1.06); }
+    .photo-card:after {
+      content: ""; position: absolute; inset: 48% 0 0; z-index: 0;
+      background: linear-gradient(transparent, rgba(8,6,10,.66)); pointer-events: none;
+    }
+    .photo-label {
+      position: absolute; z-index: 1; bottom: 14px; left: 15px; right: 15px;
+      color: #fff3f8; font: 1rem var(--serif); text-align: left; text-shadow: 0 1px 14px rgba(0,0,0,.45);
+    }
+    .gallery-empty {
+      display: grid; justify-items: center; text-align: center; gap: 12px; max-width: 620px;
+      margin: 10px auto 26px; padding: 48px 28px; border: 1px solid var(--line); border-radius: 14px;
+      background: radial-gradient(ellipse at 50% 20%, rgba(242,138,185,.12), transparent 65%), rgba(255,255,255,.018);
+    }
+    .gallery-empty[hidden] { display: none; }
+    .gallery-empty-mark { color: var(--hot); font: 2.2rem var(--serif); text-shadow: 0 0 20px rgba(255,79,154,.36); }
+    .gallery-empty strong { font: 1.45rem var(--serif); }
+    .gallery-empty p { max-width: 450px; margin: 0; color: var(--muted); font: .92rem/1.7 var(--serif); }
+    .gallery-empty code { color: var(--soft); font-size: .8em; }
+    .gallery-empty-count { margin-top: 5px; color: var(--pink); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+      padding: 60px 78px 54px; background: rgba(6,4,8,.95); backdrop-filter: blur(18px);
+      opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox-figure { display: grid; justify-items: center; gap: 13px; width: min(100%, 1100px); height: 100%; margin: 0; }
+    .lightbox-figure img {
+      display: block; width: 100%; height: calc(100% - 34px); min-height: 0; object-fit: contain;
+      filter: drop-shadow(0 14px 48px rgba(0,0,0,.35));
+    }
+    .lightbox-figure figcaption { color: var(--soft); font: .88rem var(--serif); letter-spacing: .08em; }
+    .lightbox-close, .lightbox-arrow {
+      appearance: none; position: absolute; z-index: 2; display: grid; place-items: center;
+      width: 48px; height: 48px; border: 1px solid rgba(248,199,220,.25); border-radius: 50%;
+      color: var(--text); background: rgba(255,255,255,.06); cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .lightbox-close:hover, .lightbox-arrow:hover { border-color: var(--pink); background: rgba(242,138,185,.15); transform: scale(1.04); }
+    .lightbox-close { top: 22px; right: 24px; font-size: 1.7rem; }
+    .lightbox-arrow { top: 50%; font: 2rem var(--serif); transform: translateY(-50%); }
+    .lightbox-arrow:hover { transform: translateY(-50%) scale(1.04); }
+    .lightbox-prev { left: 20px; } .lightbox-next { right: 20px; }
+    .lightbox-counter { position: absolute; bottom: 17px; color: rgba(248,199,220,.65); font-size: .62rem; letter-spacing: .18em; }
+    body.lightbox-open { overflow: hidden; }
+
+    /* Larger ASCII artwork: give the canvas real room instead of a tiny square */
+    .heart-stage { width: min(92vw, 560px); height: 305px; margin: 24px auto 18px; }
+    .heart-stage:before { width: 260px; height: 210px; filter: blur(58px); }
+    .ascii-heart {
+      display: block; position: relative; width: 100%; max-width: 560px; height: 300px; margin: auto;
+      overflow: visible; color: var(--hot); filter: drop-shadow(0 0 24px rgba(255,79,154,.52));
+    }
+    .hero-inner { width: min(100%, 900px); }
+    .winter { padding: 95px 24px 120px; }
+    .winter-tree {
+      display: block; width: min(100%, 820px); height: 550px; min-height: 420px; margin: 12px auto 26px;
+      overflow: visible; color: var(--soft); filter: drop-shadow(0 0 25px rgba(242,138,185,.30));
+    }
+    #ambient-static { display: none !important; }
+
+    @media (max-width: 900px) {
+      .tree-connector { display: none; }
+      .tree-branches { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px 14px; }
+      .tree-branch:before { display: none; }
+      .tree-branch { border-top-color: rgba(248,199,220,.2); }
+      .gallery-grid { grid-template-columns: repeat(6,minmax(0,1fr)); grid-auto-rows: 12px; gap: 10px; }
+      .photo-card, .photo-card:nth-child(n) { grid-column: span 3; grid-row: span 20; }
+      .photo-card:nth-child(10n+1) { grid-column: span 6; grid-row: span 28; }
+      .winter-tree { width: min(100%, 700px); height: 470px; min-height: 360px; }
+    }
+    @media (max-width: 560px) {
+      .memory-section { width: min(100% - 32px, 500px); }
+      .tree-root { min-height: 88px; padding: 15px 16px; gap: 13px; }
+      .tree-root-mark { flex-basis: 44px; width: 44px; height: 44px; font-size: 1.7rem; }
+      .tree-root-copy strong { font-size: 1.08rem; }
+      .tree-root-copy small { font-size: .66rem; }
+      .tree-branches { grid-template-columns: 1fr; gap: 17px; }
+      .tree-branch { padding: 0 5px 12px; }
+      .branch-heading { min-height: 68px; justify-items: start; text-align: left; padding-left: 14px; }
+      .branch-leaf { right: 14px; }
+      .branch-moments { grid-template-columns: 1fr; gap: 9px; }
+      .memory-toggle { padding: 13px 14px; }
+      .memory-title { font-size: 1.08rem; }
+      .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 13px; gap: 8px; }
+      .photo-card, .photo-card:nth-child(n) { grid-column: span 1; grid-row: span 20; }
+      .photo-card:nth-child(10n+1) { grid-column: span 2; grid-row: span 25; }
+      .photo-card:nth-child(10n+4), .photo-card:nth-child(10n+7) { grid-row: span 24; }
+      .photo-label { left: 11px; bottom: 11px; font-size: .9rem; }
+      .lightbox { padding: 58px 12px 48px; }
+      .lightbox-arrow { width: 38px; height: 38px; top: auto; bottom: 12px; transform: none; }
+      .lightbox-arrow:hover { transform: scale(1.04); }
+      .lightbox-prev { left: calc(50% - 48px); } .lightbox-next { right: calc(50% - 48px); }
+      .lightbox-close { top: 12px; right: 12px; }
+      .winter { padding: 76px 15px 88px; }
+      .winter-tree { width: 100%; height: 390px; min-height: 320px; }
+      .heart-stage { width: min(94vw, 440px); height: 245px; margin: 18px auto 15px; }
+      .ascii-heart { height: 240px; }
+      .hero { min-height: 94svh; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
       .snowflake { animation: none !important; opacity: .14; }
@@ -451,7 +670,7 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-  <div id="ambient-static" aria-hidden="true"><ascii-art piece="tv-static" look="dots" size="7" speed="0.55" mono></ascii-art></div>
+
   <div id="snowfall" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="На главную">A little piece of us</a>
@@ -470,7 +689,7 @@
       <span class="star" style="top:74%;right:19%;font-size:14px;animation-delay:-.5s">✧</span>
       <div class="hero-inner">
         <div class="eyebrow">a collection of little moments</div>
-        <div class="heart-stage"><ascii-art class="ascii-heart" piece="valentine-hearts" look="dots" size="8" speed="1"></ascii-art></div>
+        <div class="heart-stage"><ascii-art class="ascii-heart" piece="valentine-hearts" look="dots" size="16" dot-size="62" density="118" speed="0.78"></ascii-art></div>
         <h1 id="main-title">A LITTLE <span>PIECE OF US</span></h1>
         <p class="hero-copy">Здесь собраны маленькие моменты, которые однажды стали важными. Без громких обещаний. Просто память о хороших днях.</p>
         <div class="hero-actions">
@@ -480,25 +699,31 @@
       <div class="hero-foot">some moments deserve to stay</div>
     </section>
 
-    <section class="section" id="memories">
+    <section class="section memory-section" id="memories">
       <div class="section-head">
-        <div class="section-kicker">chapter one · our timeline</div>
+        <div class="section-kicker">chapter one · the memory tree</div>
         <h2>Дерево воспоминаний</h2>
-        <p class="section-desc">У каждого маленького момента своя веточка. Нажми на дату, чтобы открыть историю.</p>
+        <p class="section-desc">Не список дат, а ветви одной истории. Выбирай любую — и открывай маленькие моменты.</p>
       </div>
-      <div class="memory-layout">
-        <aside class="memory-aside">
-          <div class="small-title">little things, kept close</div>
-          <pre class="tree-mini" aria-hidden="true">       *
-      /♡\
-     /♡ ♡\
-    /♡   ♡\
-   /♡ ♡ ♡ ♡\
-       ||</pre>
-          <p>Не все важные вещи выглядят большими. Иногда это прогулка, случайный кадр или вечер на кухне.</p>
-          <span class="memory-count">18<small>дат в этой истории</small></span>
-        </aside>
-        <div class="timeline" id="timeline" aria-label="Хронология воспоминаний"></div>
+
+      <div class="memory-tree-wrap">
+        <div class="tree-root">
+          <span class="tree-root-mark" aria-hidden="true">♡</span>
+          <div class="tree-root-copy">
+            <span class="tree-root-kicker">a little piece of us</span>
+            <strong>НАША ИСТОРИЯ</strong>
+            <small>18 моментов, которые захотелось сохранить</small>
+          </div>
+        </div>
+
+        <div class="tree-connector" aria-hidden="true">
+          <svg viewBox="0 0 1000 88" preserveAspectRatio="none">
+            <path d="M500 0 V25 M125 25 H875 M125 25 V88 M375 25 V88 M625 25 V88 M875 25 V88"/>
+          </svg>
+        </div>
+
+        <div class="tree-branches" id="memory-tree" aria-label="Ветви воспоминаний"></div>
+        <div class="tree-tail"><span>♡</span> у каждой веточки — своя история</div>
       </div>
     </section>
 
@@ -507,23 +732,42 @@
         <div class="section-head">
           <div class="section-kicker">chapter two · little frames</div>
           <h2>Галерея мгновений</h2>
-          <p class="section-desc">Небольшие кадры из разных дней — прогулки, поездки, подарки и просто моменты.</p>
+          <p class="section-desc">Фотографии разного размера, как страницы настоящего альбома. Нажми на кадр, чтобы рассмотреть его ближе.</p>
         </div>
+
         <div class="gallery-grid" id="photo-grid" aria-live="polite"></div>
+
+        <div class="gallery-empty" id="gallery-empty" hidden>
+          <span class="gallery-empty-mark">♡</span>
+          <strong>Место для ваших кадров</strong>
+          <p>Фотографии уже собраны в архиве. Их осталось добавить в папку сайта <code>assets/photos</code>, чтобы они появились в этой галерее.</p>
+          <span class="gallery-empty-count">47 фотографий · 1 видео</span>
+        </div>
+
         <div class="video-wrap">
           <video id="birthday-video" controls playsinline preload="metadata">
             <source src="assets/video/%D0%A7%D0%BB%D1%8F%D1%8F%20%D0%92%D0%BB%D0%B2%D1%8B%D0%BB%20-%20IMG_2909.MP4" type="video/mp4">
           </video>
           <p class="video-note" id="video-note">Видео из одного из летних дней.</p>
         </div>
-        <p class="gallery-note">Кадры показываются в порядке имён файлов, а не по дате съёмки. Когда исходные фотографии будут добавлены в папку сайта, они появятся здесь автоматически.</p>Эта галерея станет фотоколлекцией, когда кадры будут разложены по местам. Пока здесь оставлены аккуратные места для них.</p>
       </div>
     </section>
 
+    <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">×</button>
+      <button class="lightbox-arrow lightbox-prev" id="lightbox-prev" type="button" aria-label="Предыдущая фотография">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-image" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-arrow lightbox-next" id="lightbox-next" type="button" aria-label="Следующая фотография">›</button>
+      <span class="lightbox-counter" id="lightbox-counter"></span>
+    </div>
+
     <section class="winter" id="winter">
       <div class="section-kicker">chapter three · winter memories</div>
-      <h2>Тихая зимняя сказка</h2>
-      <ascii-art class="winter-tree" piece="christmas-tree" look="dots" size="9" speed="1"></ascii-art>
+      <h2>Зимняя веточка</h2>
+      <ascii-art class="winter-tree" piece="christmas-tree" look="dots" size="17" dot-size="64" density="128" speed="0.72"></ascii-art>
       <p class="winter-copy">Пусть здесь останутся снег, огоньки и несколько тёплых воспоминаний среди холодных дней.</p>
     </section>
   </main>
@@ -539,48 +783,102 @@
       document.body.innerHTML = '<main class="entry-gate"><div><div class="mark">♡</div><div class="kicker">a quiet little place</div><h1>Этот архив ждёт приглашения.</h1><p>Открой его по персональной ссылке.</p></div></main>';
     } else {
     const memories = [
-      { date: '10.05.2025', title: 'Первая прогулка', subtitle: 'самое начало', text: 'Первая прогулка вместе. Один из тех дней, с которых хочется начинать эту историю.' },
-      { date: '31.05.2026', title: 'Снова знакомы', subtitle: 'повторное знакомство', text: 'День, когда мы снова начали узнавать друг друга и наше общение началось заново.' },
-      { date: '17.06.2026', title: 'Первые найденные кадры', subtitle: 'прогулка после знакомства', text: 'Фотографии с одной из первых прогулок после того, как мы снова стали общаться.' },
-      { date: '11.07.2026', title: 'Начало отношений', subtitle: 'особенная дата', text: 'День, который мы запомнили как начало наших отношений.' },
-      { date: '20.07.2026', title: 'Поездка в Краснодар', subtitle: 'маленькое путешествие', text: 'Наша поездка в Краснодар и впечатления, которые хочется сохранить.' },
-      { date: '23.08.2026', title: 'День рождения', subtitle: 'видео на память', text: 'Мой день рождения. Здесь будет тот самый видеомомент из этого дня.' },
-      { date: '25.08.2026', title: 'Редкий Фуглер', subtitle: 'неожиданная находка', text: 'Та прогулка, на которой нам попался суперредкий брелок Фуглер.' },
-      { date: '01.09.2026', title: 'Сентябрьская веточка', subtitle: 'отдельное воспоминание', text: 'Пусть эта дата тоже останется здесь — отдельным маленьким моментом.' },
-      { date: '08.09.2026', title: 'Школьный день', subtitle: 'тату и фотографии', text: 'Ты сделала мне тату, мы ходили вокруг школы и фотографировались.' },
-      { date: '12.09.2026', title: 'Фуглер-наггетс', subtitle: 'маленький подарок', text: 'День, когда я купил тебе Фуглер-наггетс. Два кадра с этой маленькой историей.' },
-      { date: '13.09.2026', title: 'Гепард с датой', subtitle: 'подарок на память', text: 'Гепард с твоей датой рождения — на одном кадре он у тебя в руках, на другом в пакете.' },
-      { date: '12.10.2026', title: 'Один октябрьский кадр', subtitle: 'маленькая деталь дня', text: 'Фото с баночкой энергетика — простая деталь, которая тоже осталась в архиве.' },
-      { date: '17.10.2026', title: 'Готовим онигири', subtitle: 'вечер на кухне', text: 'Готовили онигири вместе. Иногда обычный вечер становится отдельным воспоминанием.' },
-      { date: '25.10.2026', title: 'Хачапури и магниты', subtitle: 'творческий вечер', text: 'Готовили хачапури и рисовали одинаковые магниты.' },
-      { date: '22.11.2026', title: 'Тихий вечер', subtitle: 'рисунок на двоих', text: 'Ты уснула, а ещё мы вместе нарисовали одинаковую картинку.' },
-      { date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместное фото', text: 'Наше совместное фото и ты в новогодней шапочке.' },
-      { date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя.' },
-      { date: '11.12.2026', title: 'Снежное сердце', subtitle: 'маленький зимний подарок', text: 'Сделал сердце из снега и подарил его тебе.' }
+      { group: 'beginning', date: '10.05.2025', title: 'Первая прогулка', subtitle: 'самое начало', text: 'Первая прогулка вместе. Один из тех дней, с которых хочется начинать эту историю.' },
+      { group: 'beginning', date: '31.05.2026', title: 'Снова встретились', subtitle: 'спустя время', text: 'Мы снова пересеклись и постепенно начали общаться. Без громких слов — просто новая встреча.' },
+      { group: 'beginning', date: '17.06.2026', title: 'Первые найденные кадры', subtitle: 'прогулка после знакомства', text: 'Фотографии с одной из первых прогулок после того, как мы снова стали общаться.' },
+      { group: 'summer', date: '11.07.2026', title: 'Начало отношений', subtitle: 'особенная дата', text: 'День, который мы запомнили как начало наших отношений.' },
+      { group: 'summer', date: '20.07.2026', title: 'Поездка в Краснодар', subtitle: 'маленькое путешествие', text: 'Наша поездка в Краснодар и впечатления, которые хочется сохранить.' },
+      { group: 'summer', date: '23.08.2026', title: 'День рождения', subtitle: 'видео на память', text: 'Мой день рождения. Здесь будет тот самый видеомомент из этого дня.' },
+      { group: 'summer', date: '25.08.2026', title: 'Редкий Фуглер', subtitle: 'неожиданная находка', text: 'Та прогулка, на которой нам попался суперредкий брелок Фуглер.' },
+      { group: 'autumn', date: '01.09.2026', title: 'Сентябрьская веточка', subtitle: 'отдельное воспоминание', text: 'Пусть эта дата тоже останется здесь — отдельным маленьким моментом.' },
+      { group: 'autumn', date: '08.09.2026', title: 'Школьный день', subtitle: 'тату и фотографии', text: 'Ты сделала мне тату, мы ходили вокруг школы и фотографировались.' },
+      { group: 'autumn', date: '12.09.2026', title: 'Фуглер-наггетс', subtitle: 'маленький подарок', text: 'День, когда я купил тебе Фуглер-наггетс. Два кадра с этой маленькой историей.' },
+      { group: 'autumn', date: '13.09.2026', title: 'Гепард с датой', subtitle: 'подарок на память', text: 'Гепард с твоей датой рождения — на одном кадре он у тебя в руках, на другом в пакете.' },
+      { group: 'autumn', date: '12.10.2026', title: 'Один октябрьский кадр', subtitle: 'маленькая деталь дня', text: 'Фото с баночкой энергетика — простая деталь, которая тоже осталась в архиве.' },
+      { group: 'autumn', date: '17.10.2026', title: 'Готовим онигири', subtitle: 'вечер на кухне', text: 'Готовили онигири вместе. Иногда обычный вечер становится отдельным воспоминанием.' },
+      { group: 'autumn', date: '25.10.2026', title: 'Хачапури и магниты', subtitle: 'творческий вечер', text: 'Готовили хачапури и рисовали одинаковые магниты.' },
+      { group: 'winter', date: '22.11.2026', title: 'Тихий вечер', subtitle: 'рисунок на двоих', text: 'Ты уснула, а ещё мы вместе нарисовали одинаковую картинку.' },
+      { group: 'winter', date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместное фото', text: 'Наше совместное фото и ты в новогодней шапочке.' },
+      { group: 'winter', date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя.' },
+      { group: 'winter', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'маленький зимний подарок', text: 'Сделал сердце из снега и подарил его тебе.' }
     ];
 
-    const timeline = document.getElementById('timeline');
-    memories.forEach(function (item, index) {
-      const article = document.createElement('article');
-      article.className = 'memory';
-      const button = document.createElement('button');
-      button.className = 'memory-toggle';
-      button.type = 'button';
-      button.setAttribute('aria-expanded', 'false');
-      button.innerHTML =
-        '<span class="memory-date">' + item.date + '</span>' +
-        '<span><span class="memory-title">' + item.title + '</span><span class="memory-sub">' + item.subtitle + '</span></span>' +
-        '<span class="memory-plus" aria-hidden="true">＋</span>';
-      const detail = document.createElement('div');
-      detail.className = 'memory-detail';
-      detail.textContent = item.text;
-      button.addEventListener('click', function () {
-        const isOpen = article.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(isOpen));
+    const tree = document.getElementById('memory-tree');
+    const branchInfo = [
+      { id: 'beginning', title: 'Первые встречи', range: 'май 2025 — июнь 2026', number: '01', leaf: '✧' },
+      { id: 'summer', title: 'Лето', range: 'июль — август 2026', number: '02', leaf: '♡' },
+      { id: 'autumn', title: 'Осень', range: 'сентябрь — октябрь 2026', number: '03', leaf: '✦' },
+      { id: 'winter', title: 'Зима', range: 'ноябрь — декабрь 2026', number: '04', leaf: '❄' }
+    ];
+
+    branchInfo.forEach(function (branch) {
+      const section = document.createElement('section');
+      section.className = 'tree-branch';
+      section.setAttribute('aria-label', branch.title);
+
+      const heading = document.createElement('div');
+      heading.className = 'branch-heading';
+      const number = document.createElement('span');
+      number.className = 'branch-number';
+      number.textContent = branch.number + ' / 04';
+      const title = document.createElement('strong');
+      title.className = 'branch-title';
+      title.textContent = branch.title;
+      const range = document.createElement('span');
+      range.className = 'branch-range';
+      range.textContent = branch.range;
+      const leaf = document.createElement('span');
+      leaf.className = 'branch-leaf';
+      leaf.setAttribute('aria-hidden', 'true');
+      leaf.textContent = branch.leaf;
+      heading.append(number, title, range, leaf);
+
+      const moments = document.createElement('div');
+      moments.className = 'branch-moments';
+
+      memories.filter(function (item) { return item.group === branch.id; }).forEach(function (item, index) {
+        const article = document.createElement('article');
+        article.className = 'tree-memory';
+
+        const button = document.createElement('button');
+        button.className = 'memory-toggle';
+        button.type = 'button';
+        button.setAttribute('aria-expanded', 'false');
+
+        const date = document.createElement('span');
+        date.className = 'memory-date';
+        date.textContent = item.date;
+
+        const title = document.createElement('span');
+        title.className = 'memory-title';
+        title.textContent = item.title;
+
+        const sub = document.createElement('span');
+        sub.className = 'memory-sub';
+        sub.textContent = item.subtitle;
+
+        const plus = document.createElement('span');
+        plus.className = 'memory-plus';
+        plus.setAttribute('aria-hidden', 'true');
+        plus.textContent = '+';
+
+        button.append(date, title, plus, sub);
+
+        const detail = document.createElement('div');
+        detail.className = 'memory-detail';
+        detail.textContent = item.text;
+
+        button.addEventListener('click', function () {
+          const isOpen = article.classList.toggle('open');
+          button.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        article.append(button, detail);
+        moments.appendChild(article);
       });
-      article.appendChild(button);
-      article.appendChild(detail);
-      timeline.appendChild(article);
+
+      section.append(heading, moments);
+      tree.appendChild(section);
     });
 
     const snowLayer = document.getElementById('snowfall');
@@ -601,35 +899,133 @@
 
     const photoFiles = ["Чляя Влвыл - загруженное (13).jpg","Чляя Влвыл - Ми💗.jpg","Чляя Влвыл - photo_1_2026-12-20_17-20-18.jpg","Чляя Влвыл - photo_1_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_1_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_1_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_2_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_2_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_2_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_2_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_3_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_3_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_3_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_3_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_4_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_4_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_4_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_4_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_5_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_5_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_5_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_5_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_6_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_6_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_6_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_6_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_7_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_7_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_7_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_7_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_8_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_8_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_8_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_8_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_9_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_9_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_9_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_9_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_10_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_10_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_10_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_10_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_11_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_12_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_13_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_14_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_15_2026-12-20_17-25-03.jpg"];
     const photoGrid = document.getElementById('photo-grid');
+    const galleryEmpty = document.getElementById('gallery-empty');
+    const lightbox = document.getElementById('photo-lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const photoItems = [];
+    let activePhotoIndex = 0;
+    let galleryObserver = null;
+
+    function showGalleryEmpty() {
+      galleryEmpty.hidden = false;
+    }
+
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      galleryObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px 70px 0px' });
+    }
+
+    function readyPhotos() {
+      return photoItems.filter(Boolean);
+    }
+
+    function renderLightbox(index) {
+      const ready = readyPhotos();
+      if (!ready.length) return;
+      activePhotoIndex = (index + ready.length) % ready.length;
+      const item = ready[activePhotoIndex];
+      lightboxImage.src = item.src;
+      lightboxImage.alt = item.alt;
+      lightboxCaption.textContent = item.label;
+      lightboxCounter.textContent = String(activePhotoIndex + 1).padStart(2, '0') + ' / ' + String(ready.length).padStart(2, '0');
+    }
+
+    function openLightbox(index) {
+      const ready = readyPhotos();
+      const item = photoItems[index];
+      const readyIndex = ready.indexOf(item);
+      if (readyIndex < 0) return;
+      renderLightbox(readyIndex);
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+      document.getElementById('lightbox-close').focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      lightboxImage.removeAttribute('src');
+    }
+
+    function stepLightbox(direction) {
+      renderLightbox(activePhotoIndex + direction);
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', function () { stepLightbox(-1); });
+    document.getElementById('lightbox-next').addEventListener('click', function () { stepLightbox(1); });
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (!lightbox.classList.contains('open')) return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') stepLightbox(-1);
+      if (event.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    let pendingPhotos = photoFiles.length;
+    let loadedPhotos = 0;
     photoFiles.forEach(function (name, index) {
-      const card = document.createElement('a');
-      card.className = 'photo-card missing';
-      card.href = 'assets/photos/' + encodeURIComponent(name);
-      card.target = '_blank';
-      card.rel = 'noopener noreferrer';
+      const card = document.createElement('button');
+      card.className = 'photo-card';
+      card.type = 'button';
+      card.disabled = true;
+      card.setAttribute('aria-label', 'Открыть фотографию ' + String(index + 1).padStart(2, '0'));
+
       const image = document.createElement('img');
       image.loading = 'lazy';
+      image.decoding = 'async';
       image.alt = 'Фотография из архива, кадр ' + String(index + 1).padStart(2, '0');
       image.src = 'assets/photos/' + encodeURIComponent(name);
-      image.addEventListener('load', function () { card.classList.remove('missing'); });
-      image.addEventListener('error', function () {
-        image.remove();
-        const fallback = document.createElement('span');
-        fallback.className = 'photo-missing';
-        fallback.textContent = 'Кадр ' + String(index + 1).padStart(2, '0') + ' — добавим из архива';
-        card.appendChild(fallback);
-      });
+
       const label = document.createElement('span');
       label.className = 'photo-label';
       label.textContent = 'Кадр ' + String(index + 1).padStart(2, '0');
-      card.appendChild(image);
-      card.appendChild(label);
-      photoGrid.appendChild(card);
+
+      image.addEventListener('load', function () {
+        loadedPhotos += 1;
+        card.disabled = false;
+        card.appendChild(image);
+        card.appendChild(label);
+        photoGrid.appendChild(card);
+        photoItems[index] = {
+          src: image.src,
+          alt: image.alt,
+          label: 'Кадр ' + String(index + 1).padStart(2, '0')
+        };
+        card.addEventListener('click', function () { openLightbox(index); });
+        if (galleryObserver) galleryObserver.observe(card);
+        else card.classList.add('is-visible');
+        pendingPhotos -= 1;
+        if (pendingPhotos === 0 && loadedPhotos === 0) showGalleryEmpty();
+        galleryEmpty.hidden = true;
+      });
+
+      image.addEventListener('error', function () {
+        pendingPhotos -= 1;
+        if (pendingPhotos === 0 && loadedPhotos === 0) showGalleryEmpty();
+      });
     });
+
     const birthdayVideo = document.getElementById('birthday-video');
     const videoNote = document.getElementById('video-note');
-    birthdayVideo.addEventListener('error', function () { videoNote.textContent = 'Видео появится после добавления файла в assets/video/.'; });
-    birthdayVideo.addEventListener('loadedmetadata', function () { videoNote.textContent = '23 августа 2026 · день рождения'; });
+    birthdayVideo.addEventListener('error', function () {
+      videoNote.textContent = 'Видео появится после добавления файла в assets/video/.';
+    });
+    birthdayVideo.addEventListener('loadedmetadata', function () {
+      videoNote.textContent = '23 августа 2026 · день рождения';
+    });
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', function () {
