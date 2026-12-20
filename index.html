@@ -3456,7 +3456,7 @@
       overflow:hidden !important; box-sizing:border-box; border:1px solid rgba(111,83,48,.26);
       border-radius:2px; background:linear-gradient(145deg,#fffaf0,#eee3cd);
       box-shadow:0 3px 9px rgba(65,46,24,.18),inset 0 0 0 1px rgba(255,255,255,.55);
-      transform:none !important; rotate:none !important;
+      grid-column:auto !important; transform:none !important; rotate:none !important;
     }
     .book-page .memory-photo-button img {
       display:block; flex:0 0 auto; width:100% !important; max-width:100% !important;
@@ -3479,7 +3479,7 @@
     }
     /* A single photo occupies one normal grid cell and is centered, not enlarged. */
     .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
-      grid-column:1 / -1; width:calc((100% - 12px) / 2) !important;
+      grid-column:1 / -1 !important; width:calc((100% - 12px) / 2) !important;
       max-width:calc((100% - 12px) / 2) !important; justify-self:center;
     }
     .book-page .memory-photo-button .film-stamp,
