@@ -695,14 +695,21 @@
       margin: 0 auto;
       filter: drop-shadow(0 0 15px rgba(255,79,154,.4));
     }
-    .tree-memory:before {
-      top: 50%;
+    .tree-memory:before { display: none; }
+    .memory-toggle { position: relative; }
+    .memory-toggle:before {
+      content: "";
+      position: absolute;
       left: -17px;
+      top: 50%;
       width: 9px;
       height: 9px;
       transform: translateY(-50%);
-      border-width: 1.5px;
+      border: 1.5px solid var(--pink);
+      border-radius: 50%;
+      background: var(--bg);
       box-shadow: 0 0 13px rgba(255,79,154,.42);
+      pointer-events: none;
     }
     .branch-moments { gap: 13px; padding-left: 18px; }
     .branch-moments:before { left: 4px; }
