@@ -1417,6 +1417,36 @@
     .final-star-two { top: 34%; right: 17%; font-size: 11px; animation-delay: -1.2s; }
     .final-star-three { bottom: 23%; left: 27%; font-size: 9px; animation-delay: -.6s; }
 
+    .final-scene:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(255,224,164,.18) 0 1px, transparent 3px),
+        radial-gradient(circle at 82% 31%, rgba(255,224,164,.16) 0 1px, transparent 3px),
+        radial-gradient(circle at 72% 78%, rgba(255,224,164,.15) 0 1px, transparent 3px);
+      transition: opacity 1.8s ease;
+    }
+    .final-scene.is-revealed:after { opacity: 1; animation: finalGlow 4.8s ease-in-out infinite alternate; }
+    @keyframes finalGlow { from { filter: brightness(.8); } to { filter: brightness(1.5); } }
+    .final-snowfall { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    .final-flake {
+      position: absolute; top: -18px; left: var(--x); color: rgba(255,250,235,.78);
+      font-size: var(--size); opacity: var(--opacity); text-shadow: 0 0 8px rgba(255,255,255,.35);
+      animation: finalSnowFall var(--duration) linear var(--delay) infinite;
+    }
+    @keyframes finalSnowFall {
+      0% { transform: translate3d(0,-20px,0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--opacity); }
+      88% { opacity: var(--opacity); }
+      100% { transform: translate3d(var(--drift), calc(100% + 45px), 0) rotate(210deg); opacity: 0; }
+    }
+    .final-scene-inner { position: relative; z-index: 2; }
+    .final-star { z-index: 2; }
+
     @media (max-width: 900px) {
       .tree-branches { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 13px; }
     }
@@ -2034,6 +2064,7 @@
 
 
     <section class="final-scene" aria-label="Последняя страница">
+      <div class="final-snowfall" id="final-snowfall" aria-hidden="true"></div>
       <span class="final-star final-star-one" aria-hidden="true">✦</span>
       <span class="final-star final-star-two" aria-hidden="true">✧</span>
       <span class="final-star final-star-three" aria-hidden="true">✦</span>
@@ -2227,6 +2258,33 @@
 
     const snowLayer = document.getElementById('snowfall');
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const finalScene = document.querySelector('.final-scene');
+    const finalSnowLayer = document.getElementById('final-snowfall');
+    if (finalScene && finalSnowLayer && !reducedMotion) {
+      let finalSnowCreated = false;
+      const finalObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          finalScene.classList.add('is-revealed');
+          if (!finalSnowCreated) {
+            finalSnowCreated = true;
+            for (let i = 0; i < 34; i++) {
+              const flake = document.createElement('span');
+              flake.className = 'final-flake';
+              flake.textContent = i % 9 === 0 ? '✧' : (i % 6 === 0 ? '❄' : '·');
+              flake.style.setProperty('--x', (Math.random() * 100) + '%');
+              flake.style.setProperty('--size', (7 + Math.random() * 9) + 'px');
+              flake.style.setProperty('--opacity', (0.28 + Math.random() * 0.48).toFixed(2));
+              flake.style.setProperty('--duration', (8 + Math.random() * 9) + 's');
+              flake.style.setProperty('--delay', (-Math.random() * 15) + 's');
+              flake.style.setProperty('--drift', (-35 + Math.random() * 70) + 'px');
+              finalSnowLayer.appendChild(flake);
+            }
+          }
+        }
+      }, { threshold: 0.22 });
+      finalObserver.observe(finalScene);
+    }
     if (snowLayer && !reducedMotion) {
       for (let i = 0; i < 38; i++) {
         const flake = document.createElement('span');
