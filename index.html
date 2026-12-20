@@ -7017,7 +7017,348 @@
       .book-flip-sheet.flip-mobile.flip-forward { transform-origin: left center; }
       .book-flip-sheet.flip-mobile.flip-backward { transform-origin: right center; }
     }
-</style>
+
+    /* THE PHOTO ARCHIVE — an editorial, film-inspired gallery */
+    .book-gallery {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(52,87,59,.34), transparent 48rem),
+        radial-gradient(ellipse at 100% 72%, rgba(177,134,68,.08), transparent 34rem),
+        rgba(5,10,7,.965);
+      backdrop-filter: blur(18px) saturate(.82);
+      -webkit-backdrop-filter: blur(18px) saturate(.82);
+    }
+    .book-gallery-panel {
+      width: min(100%, 1160px);
+      padding: 22px 4px 54px;
+    }
+    .book-gallery-header {
+      position: relative;
+      padding: 14px 72px 28px;
+      text-align: center;
+      border-bottom: 1px solid rgba(218,204,157,.15);
+    }
+    .book-gallery-overline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #c9ad72;
+      font-size: .58rem;
+      letter-spacing: .34em;
+    }
+    .book-gallery-overline span { color: #e7d6a5; font-size: .78rem; }
+    .book-gallery-close {
+      position: absolute;
+      top: 0;
+      right: 0;
+      float: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(218,204,157,.28);
+      border-radius: 50%;
+      background: rgba(20,32,25,.86);
+      color: #eadbb8;
+      font-size: 1.65rem;
+      line-height: 1;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    .book-gallery-close:hover {
+      background: rgba(204,166,91,.18);
+      border-color: rgba(218,204,157,.58);
+      transform: rotate(90deg);
+    }
+    .book-gallery-heading { padding-top: 37px; }
+    .book-gallery-eyebrow {
+      color: rgba(215,189,125,.78);
+      font-size: .53rem;
+      letter-spacing: .25em;
+    }
+    .book-gallery-panel h2 {
+      margin: 12px 0 8px;
+      color: #f0e5c9;
+      font: 400 clamp(2.15rem, 5vw, 3.55rem)/1.08 var(--serif);
+      letter-spacing: .015em;
+    }
+    .book-gallery-panel .book-gallery-heading p {
+      margin: 0;
+      color: rgba(211,204,181,.7);
+      font: italic 1rem/1.6 var(--serif);
+    }
+    .book-gallery-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 24px;
+      color: rgba(207,187,145,.65);
+      font-size: .57rem;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .book-gallery-total { color: #e2c98f; }
+    .book-gallery-meta-line { width: 34px; height: 1px; background: rgba(218,204,157,.35); }
+    .book-gallery-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 0 23px;
+      padding: 16px 3px 14px;
+      background: linear-gradient(180deg, rgba(7,14,9,.97), rgba(7,14,9,.88));
+      border-bottom: 1px solid rgba(218,204,157,.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .book-gallery-filters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+    }
+    .book-gallery-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 35px;
+      padding: 0 12px;
+      border: 1px solid rgba(218,204,157,.17);
+      border-radius: 999px;
+      background: rgba(255,255,255,.025);
+      color: rgba(225,216,190,.72);
+      font: .62rem var(--sans);
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background .22s ease, border-color .22s ease, color .22s ease;
+    }
+    .book-gallery-filter small {
+      color: rgba(217,189,125,.57);
+      font-size: .52rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .book-gallery-filter:hover { border-color: rgba(218,204,157,.42); color: #f0e5c9; }
+    .book-gallery-filter.is-active {
+      border-color: rgba(218,190,126,.56);
+      background: rgba(204,166,91,.12);
+      color: #f0dfb6;
+    }
+    .book-gallery-filter.is-active small { color: #e2c98f; }
+    .book-gallery-search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 0 1 270px;
+      min-width: 190px;
+      height: 39px;
+      padding: 0 12px;
+      border: 1px solid rgba(218,204,157,.17);
+      border-radius: 999px;
+      background: rgba(255,255,255,.035);
+      color: #d7bd7d;
+    }
+    .book-gallery-search > span { font: 1.35rem var(--serif); line-height: 1; }
+    .book-gallery-search input {
+      min-width: 0;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: #eee5ce;
+      background: transparent;
+      font: .68rem var(--sans);
+    }
+    .book-gallery-search input::placeholder { color: rgba(195,188,166,.48); }
+    .book-gallery-search:focus-within { border-color: rgba(218,190,126,.55); box-shadow: 0 0 0 3px rgba(204,166,91,.07); }
+    .book-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: 25px 19px;
+      clear: both;
+    }
+    .book-gallery-item {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      text-align: left;
+      cursor: zoom-in;
+      transform: none;
+      opacity: 0;
+      animation: galleryTileAppear .58s cubic-bezier(.2,.7,.2,1) var(--gallery-delay, 0ms) both;
+    }
+    .book-gallery-item[hidden] { display: none !important; }
+    .book-gallery-item:nth-child(11n + 1) { grid-column: span 2; }
+    .book-gallery-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      padding: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(218,204,157,.2);
+      border-radius: 3px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.055), transparent 45%),
+        #e7dfce;
+      box-shadow: 0 12px 28px rgba(0,0,0,.24), inset 0 0 0 1px rgba(255,255,255,.35);
+      transition: border-color .35s ease, box-shadow .35s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+    }
+    .book-gallery-item:nth-child(11n + 1) .book-gallery-frame { aspect-ratio: 16 / 9; }
+    .book-gallery-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #e7dfce;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+    }
+    .book-gallery-number {
+      position: absolute;
+      top: 17px;
+      left: 17px;
+      display: grid;
+      place-items: center;
+      min-width: 27px;
+      height: 23px;
+      padding: 0 6px;
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 2px;
+      background: rgba(14,24,17,.74);
+      color: #f0dfb6;
+      font: .54rem var(--sans);
+      letter-spacing: .08em;
+      backdrop-filter: blur(6px);
+    }
+    .book-gallery-view {
+      position: absolute;
+      right: 16px;
+      bottom: 15px;
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      background: rgba(14,24,17,.7);
+      color: #f4e6c6;
+      font: 1rem var(--sans);
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .book-gallery-caption {
+      display: block;
+      padding: 11px 3px 0;
+    }
+    .book-gallery-date {
+      display: block;
+      margin-bottom: 4px;
+      color: #c5a96f;
+      font: .53rem var(--sans);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .book-gallery-title {
+      display: -webkit-box;
+      overflow: hidden;
+      color: rgba(241,234,216,.9);
+      font: .92rem/1.35 var(--serif);
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .book-gallery-item:hover .book-gallery-frame {
+      transform: translateY(-4px);
+      border-color: rgba(218,190,126,.56);
+      box-shadow: 0 18px 34px rgba(0,0,0,.32), 0 0 0 1px rgba(218,190,126,.1);
+    }
+    .book-gallery-item:hover .book-gallery-frame img { transform: scale(1.025); filter: saturate(1.04); }
+    .book-gallery-item:hover .book-gallery-view { opacity: 1; transform: translate(0,0); }
+    .book-gallery-empty {
+      padding: 55px 15px;
+      color: rgba(220,207,174,.7);
+      font: italic 1rem var(--serif);
+      text-align: center;
+    }
+    .book-gallery-empty[hidden] { display: none; }
+    .book-gallery-footnote {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 13px;
+      margin-top: 48px;
+      color: rgba(196,174,124,.52);
+      font-size: .52rem;
+      letter-spacing: .25em;
+    }
+    .book-gallery-footnote span { color: #d5b879; }
+    @keyframes galleryTileAppear {
+      from { opacity: 0; transform: translateY(13px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 900px) {
+      .book-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; }
+      .book-gallery-item:nth-child(11n + 1) { grid-column: span 2; }
+    }
+    @media (max-width: 620px) {
+      .book-gallery { padding: 8px 13px 15px; }
+      .book-gallery-panel { padding: 13px 0 35px; }
+      .book-gallery-header { padding: 13px 48px 23px; }
+      .book-gallery-overline { font-size: .49rem; letter-spacing: .23em; gap: 8px; }
+      .book-gallery-close { width: 39px; height: 39px; font-size: 1.4rem; }
+      .book-gallery-heading { padding-top: 29px; }
+      .book-gallery-eyebrow { font-size: .44rem; letter-spacing: .16em; }
+      .book-gallery-panel h2 { margin-top: 10px; font-size: clamp(2rem, 9vw, 2.7rem); }
+      .book-gallery-panel .book-gallery-heading p { font-size: .88rem; }
+      .book-gallery-meta { margin-top: 18px; font-size: .49rem; gap: 10px; }
+      .book-gallery-toolbar {
+        display: grid;
+        gap: 11px;
+        margin-bottom: 17px;
+        padding: 12px 0 11px;
+      }
+      .book-gallery-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 1px 0 3px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .book-gallery-filters::-webkit-scrollbar { display: none; }
+      .book-gallery-filter { flex: 0 0 auto; min-height: 33px; padding: 0 11px; }
+      .book-gallery-search { flex: none; width: 100%; height: 41px; }
+      .book-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 11px; }
+      .book-gallery-item:nth-child(11n + 1) { grid-column: span 2; }
+      .book-gallery-item:nth-child(11n + 1) .book-gallery-frame { aspect-ratio: 16 / 9; }
+      .book-gallery-frame { padding: 5px; aspect-ratio: 4 / 5; }
+      .book-gallery-number { top: 10px; left: 10px; min-width: 23px; height: 20px; font-size: .48rem; }
+      .book-gallery-view { right: 10px; bottom: 10px; width: 27px; height: 27px; opacity: .9; transform: none; }
+      .book-gallery-caption { padding: 8px 2px 0; }
+      .book-gallery-date { font-size: .45rem; letter-spacing: .08em; }
+      .book-gallery-title { font-size: .8rem; }
+      .book-gallery-footnote { margin-top: 35px; font-size: .45rem; letter-spacing: .16em; }
+    }
+    @media (max-width: 370px) {
+      .book-gallery-grid { gap: 16px 8px; }
+      .book-gallery-header { padding-right: 43px; padding-left: 43px; }
+      .book-gallery-overline { font-size: .44rem; }
+      .book-gallery-title { font-size: .75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-gallery-item, .book-gallery-frame, .book-gallery-frame img,
+      .book-gallery-view, .book-gallery-close {
+        animation: none !important;
+        transition: none !important;
+      }
+      .book-gallery-item { opacity: 1; }
+    }
+
+  </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -7177,13 +7518,32 @@
       </div>
     </section>
 
-    <div class="book-gallery" id="book-gallery" role="dialog" aria-modal="true" aria-label="Все фотографии из воспоминаний" aria-hidden="true">
+    <div class="book-gallery" id="book-gallery" role="dialog" aria-modal="true" aria-label="Архив всех фотографий" aria-hidden="true">
       <div class="book-gallery-panel">
-        <button class="book-gallery-close" id="book-gallery-close" type="button" aria-label="Закрыть галерею">×</button>
-        <div class="book-gallery-kicker">A LITTLE PIECE OF US</div>
-        <h2>Все фотографии</h2>
-        <p>Кадры из страниц этой книги</p>
-        <div class="book-gallery-grid" id="book-gallery-grid"></div>
+        <header class="book-gallery-header">
+          <div class="book-gallery-overline"><span aria-hidden="true">✦</span> THE MEMORY ARCHIVE <span aria-hidden="true">✦</span></div>
+          <button class="book-gallery-close" id="book-gallery-close" type="button" aria-label="Закрыть галерею">×</button>
+          <div class="book-gallery-heading">
+            <div class="book-gallery-eyebrow">A LITTLE PIECE OF US · PHOTO COLLECTION</div>
+            <h2>Альбом воспоминаний</h2>
+            <p>Маленькие моменты, сохранённые в кадрах</p>
+          </div>
+          <div class="book-gallery-meta">
+            <span class="book-gallery-total" id="book-gallery-total">— фотографий</span>
+            <span class="book-gallery-meta-line" aria-hidden="true"></span>
+            <span>2025 — 2027</span>
+          </div>
+        </header>
+        <div class="book-gallery-toolbar">
+          <div class="book-gallery-filters" id="book-gallery-filters" aria-label="Фильтр по годам"></div>
+          <label class="book-gallery-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="book-gallery-search" type="search" placeholder="Найти момент или дату" autocomplete="off" aria-label="Поиск фотографий">
+          </label>
+        </div>
+        <div class="book-gallery-grid" id="book-gallery-grid" aria-live="polite"></div>
+        <p class="book-gallery-empty" id="book-gallery-empty" hidden>Таких кадров пока нет. Попробуй изменить поиск.</p>
+        <div class="book-gallery-footnote"><span aria-hidden="true">✧</span> EVERY LITTLE MOMENT MATTERS <span aria-hidden="true">✧</span></div>
       </div>
     </div>
     <div class="book-contents" id="book-contents" role="dialog" aria-modal="true" aria-label="Содержание книги" aria-hidden="true">
@@ -8015,6 +8375,7 @@
         src: './assets/photos/' + encodeURIComponent(photo.file),
         alt: photo.caption || 'Фотография из архива',
         label: photo.caption || photo.file,
+        date: photo.date || '',
         isMemory: className === 'memory-photo-button'
       };
       photoItems.push(photoItem);
@@ -8125,34 +8486,120 @@
     mountTreeOrnaments();
 
     function buildBookGallery() {
+      const memoryItems = photoItems.filter(function (item) { return item.isMemory; });
+      const filters = document.getElementById('book-gallery-filters');
+      const search = document.getElementById('book-gallery-search');
+      const total = document.getElementById('book-gallery-total');
+      const empty = document.getElementById('book-gallery-empty');
       bookGalleryGrid.replaceChildren();
-      photoItems.filter(function (item) { return item.isMemory; }).forEach(function (item) {
+      filters.replaceChildren();
+      bookGallery.dataset.activeYear = 'all';
+      search.value = '';
+
+      const years = Array.from(new Set(memoryItems.map(function (item) {
+        return item.date ? item.date.split('.').pop() : '';
+      }).filter(Boolean))).sort();
+      const yearCounts = {};
+      years.forEach(function (year) {
+        yearCounts[year] = memoryItems.filter(function (item) {
+          return item.date && item.date.endsWith(year);
+        }).length;
+      });
+
+      function makeYearFilter(value, label, count) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'book-gallery-filter' + (value === 'all' ? ' is-active' : '');
+        button.dataset.year = value;
+        button.setAttribute('aria-pressed', String(value === 'all'));
+        const title = document.createElement('span');
+        title.textContent = label;
+        const amount = document.createElement('small');
+        amount.textContent = String(count).padStart(2, '0');
+        button.append(title, amount);
+        button.addEventListener('click', function () {
+          bookGallery.dataset.activeYear = value;
+          filters.querySelectorAll('.book-gallery-filter').forEach(function (filter) {
+            const active = filter.dataset.year === value;
+            filter.classList.toggle('is-active', active);
+            filter.setAttribute('aria-pressed', String(active));
+          });
+          filterGalleryItems();
+        });
+        filters.appendChild(button);
+      }
+
+      makeYearFilter('all', 'Все', memoryItems.length);
+      years.forEach(function (year) {
+        makeYearFilter(year, year, yearCounts[year]);
+      });
+
+      memoryItems.forEach(function (item, index) {
         const tile = document.createElement('button');
         tile.type = 'button';
         tile.className = 'book-gallery-item';
-        tile.style.setProperty('--tilt', (Math.random() * 1.8 - .9).toFixed(2) + 'deg');
+        tile.style.setProperty('--gallery-index', String(Math.min(index, 12)));
+        tile.dataset.year = item.date ? item.date.split('.').pop() : '';
+        tile.dataset.search = (item.label + ' ' + item.date).toLocaleLowerCase('ru');
+
+        const frame = document.createElement('span');
+        frame.className = 'book-gallery-frame';
         const image = document.createElement('img');
-        // The gallery is built while its overlay is hidden; eager avoids Safari's
-        // lazy-loading stall when the overlay becomes visible.
+        // Eager loading avoids Safari's lazy-loading stall inside the hidden overlay.
         image.loading = 'eager';
         image.decoding = 'async';
         image.fetchPriority = 'auto';
         image.src = item.src;
         image.alt = item.alt;
+        const number = document.createElement('span');
+        number.className = 'book-gallery-number';
+        number.textContent = String(index + 1).padStart(2, '0');
+        number.setAttribute('aria-hidden', 'true');
+        const view = document.createElement('span');
+        view.className = 'book-gallery-view';
+        view.textContent = '↗';
+        view.setAttribute('aria-hidden', 'true');
+        frame.append(image, number, view);
+
         const caption = document.createElement('span');
-        caption.textContent = item.label;
-        tile.append(image, caption);
+        caption.className = 'book-gallery-caption';
+        const date = document.createElement('small');
+        date.className = 'book-gallery-date';
+        date.textContent = formatPhotoDate(item.date) || 'без даты';
+        const title = document.createElement('span');
+        title.className = 'book-gallery-title';
+        const labelParts = (item.label || '').split(' · ');
+        title.textContent = labelParts.length > 1 ? labelParts.slice(1).join(' · ') : (item.label || 'Момент из архива');
+        caption.append(date, title);
+        tile.append(frame, caption);
+        tile.setAttribute('aria-label', 'Открыть фотографию: ' + date.textContent + ', ' + title.textContent);
         tile.addEventListener('click', function () {
-          const memoryItems = photoItems.filter(function (photo) { return photo.isMemory; });
-          const index = memoryItems.indexOf(item);
-          if (index >= 0) {
+          const indexInArchive = memoryItems.indexOf(item);
+          if (indexInArchive >= 0) {
             bookGallery.classList.remove('open');
             bookGallery.setAttribute('aria-hidden', 'true');
-            openLightbox(index, memoryItems);
+            openLightbox(indexInArchive, memoryItems);
           }
         });
         bookGalleryGrid.appendChild(tile);
       });
+
+      function filterGalleryItems() {
+        const selectedYear = bookGallery.dataset.activeYear || 'all';
+        const query = search.value.trim().toLocaleLowerCase('ru');
+        let visible = 0;
+        bookGalleryGrid.querySelectorAll('.book-gallery-item').forEach(function (tile) {
+          const matchesYear = selectedYear === 'all' || tile.dataset.year === selectedYear;
+          const matchesQuery = !query || tile.dataset.search.includes(query);
+          const show = matchesYear && matchesQuery;
+          tile.hidden = !show;
+          if (show) visible += 1;
+        });
+        total.textContent = visible + (visible === 1 ? ' фотография' : visible >= 2 && visible <= 4 ? ' фотографии' : ' фотографий');
+        empty.hidden = visible !== 0;
+      }
+      search.addEventListener('input', filterGalleryItems);
+      filterGalleryItems();
     }
     buildBookGallery();
     document.getElementById('book-gallery-open').addEventListener('click', function () {
