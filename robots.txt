@@ -1,0 +1,3 @@
+User-agent: *
+# The page carries a noindex meta directive. Crawlers may read it, but should not list it in search results.
+Allow: /
