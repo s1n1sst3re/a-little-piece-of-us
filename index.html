@@ -7811,7 +7811,7 @@
       position: absolute;
       z-index: 22;
       top: 0;
-      bottom: 0;
+      bottom: auto;
       left: 50%;
       width: min(100%, 760px);
       margin: 0;
@@ -8614,12 +8614,18 @@
       bookPrev.disabled = true;
       bookNext.disabled = true;
       bookClose.disabled = true;
+      const bookCoverWrap = bookStage.querySelector('.book-cover-wrap');
+      const closingHeight = Math.ceil(bookSpread.getBoundingClientRect().height);
+      bookCoverWrap.style.height = closingHeight + 'px';
+      bookCover.style.height = closingHeight + 'px';
       bookStage.classList.add('is-closing');
 
       window.setTimeout(function () {
         bookStage.classList.remove('is-open', 'is-closing', 'is-opening-spread', 'turning-forward', 'turning-back');
         bookBackCover.classList.remove('is-visible');
         bookSpread.style.display = '';
+        bookCoverWrap.style.height = '';
+        bookCover.style.height = '';
         bookControls.hidden = true;
         bookCover.disabled = false;
         bookOpened = false;
