@@ -7597,6 +7597,96 @@
       .envelope-art.open .envelope-seal, .envelope-art.open .envelope-hint { display: none; }
     }
 
+
+    /* FINAL ENVELOPE DETAILS + PUTTING THE LETTER AWAY */
+    .envelope-art {
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 26px 30px rgba(0,0,0,.36)) drop-shadow(0 7px 9px rgba(0,0,0,.2));
+    }
+    .envelope-back {
+      border-radius: 9px 9px 12px 12px;
+      background:
+        repeating-linear-gradient(2deg, rgba(91,70,43,.035) 0 1px, transparent 1px 5px),
+        radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.7), transparent 43%),
+        linear-gradient(145deg,#eee5d0 0%,#d9cba9 55%,#c2b18a 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -16px 24px rgba(74,54,30,.13), inset 0 0 24px rgba(255,255,255,.18);
+    }
+    .envelope-back:before {
+      content:""; position:absolute; inset:5px; border:1px solid rgba(133,105,64,.18);
+      border-radius:6px; pointer-events:none;
+    }
+    .envelope-front {
+      background:
+        linear-gradient(32deg,transparent 49.35%,rgba(112,88,53,.28) 49.8%,rgba(255,255,255,.55) 50.12%,transparent 50.7%),
+        linear-gradient(-32deg,transparent 49.35%,rgba(112,88,53,.25) 49.8%,rgba(255,255,255,.5) 50.12%,transparent 50.7%),
+        linear-gradient(145deg,#e9dfc8 0%,#d5c49e 56%,#c3b087 100%);
+      filter: drop-shadow(0 -1px 1px rgba(255,255,255,.4));
+    }
+    .envelope-fold-left { background:linear-gradient(112deg,#eee5d0,#d6c6a2 76%,#c6b48c); }
+    .envelope-fold-right { background:linear-gradient(248deg,#eee5d0,#d5c49f 76%,#c3b087); }
+    .envelope-fold-bottom { background:linear-gradient(180deg,#d9c9a6,#c6b48c 78%,#b5a27a); }
+    .envelope-flap {
+      background:
+        repeating-linear-gradient(2deg,rgba(91,70,43,.028) 0 1px,transparent 1px 5px),
+        linear-gradient(180deg,rgba(255,255,255,.68),transparent 45%),
+        linear-gradient(150deg,#f3ead7 0%,#dfd0ac 60%,#c4b087 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+      transition: transform .92s cubic-bezier(.2,.72,.18,1), z-index .01s linear .46s;
+    }
+    .envelope-art.open .envelope-flap { transform:rotateX(180deg); }
+    .envelope-art.closing .envelope-flap { z-index:4; transform:rotateX(0deg); }
+    .envelope-letter-peek {
+      background:
+        repeating-linear-gradient(to bottom,transparent 0 18px,rgba(149,119,78,.10) 18px 19px),
+        linear-gradient(135deg,#fffdf5,#eee4cf);
+      border:1px solid rgba(145,117,75,.25);
+      box-shadow:0 6px 14px rgba(62,46,26,.22), inset 0 0 14px rgba(255,255,255,.8);
+      transition:transform .9s cubic-bezier(.2,.72,.18,1),opacity .5s ease;
+    }
+    .envelope-art.closing .envelope-letter-peek { transform:translateY(0) scale(.96); }
+    .envelope-art.open .envelope-front { transition:clip-path .75s ease; }
+    .envelope-art.closing .envelope-front { clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+    .envelope-seal {
+      border-color:rgba(255,239,205,.8);
+      background:radial-gradient(circle at 32% 24%,#ead8a8 0%,#b68b4e 34%,#865c35 76%,#68452e 100%);
+      box-shadow:0 4px 11px rgba(52,35,20,.34),inset 0 0 0 3px rgba(255,244,211,.2),inset 0 -5px 8px rgba(65,37,22,.24);
+      transition:transform .55s ease,opacity .32s ease,filter .4s ease;
+    }
+    .envelope-art.closing .envelope-seal { opacity:1; filter:none; transform:translateY(0) scale(1) rotate(0); }
+    .letter-paper {
+      position:relative;
+      background:
+        radial-gradient(ellipse at 0 0,rgba(255,255,255,.88),transparent 45%),
+        repeating-linear-gradient(to bottom,transparent 0 31px,rgba(143,102,120,.075) 31px 32px),
+        linear-gradient(135deg,#fffdf6 0%,#f5eddb 52%,#eee2ca 100%);
+      box-shadow:0 24px 60px rgba(0,0,0,.34),0 4px 12px rgba(0,0,0,.16),inset 0 0 24px rgba(170,139,91,.08);
+      transform-origin:top center;
+    }
+    .letter-paper:after {
+      content:""; position:absolute; inset:9px; border:1px solid rgba(155,126,82,.16); pointer-events:none;
+    }
+    .letter-paper.is-open { animation:letterLiftUnfold .98s cubic-bezier(.2,.72,.18,1) .48s both; }
+    .letter-paper.is-closing { animation:letterFoldAway .78s cubic-bezier(.55,.05,.35,1) both; pointer-events:none; }
+    @keyframes letterFoldAway {
+      0% { opacity:1; transform:translateY(0) rotateX(0) scaleY(1); filter:blur(0); }
+      42% { opacity:1; transform:translateY(9px) rotateX(7deg) scaleY(.94); filter:blur(.2px); }
+      100% { opacity:0; transform:translateY(-28px) rotateX(-15deg) scaleY(.12); filter:blur(3px); }
+    }
+    @keyframes envelopeLetterRise {
+      0% { transform:translateY(0); }
+      100% { transform:translateY(-76px); }
+    }
+    @media (max-width:760px) {
+      .envelope-art { width:min(86vw,350px); height:214px; }
+      .letter-paper.is-open { animation-duration:.9s; animation-delay:.42s; }
+      .letter-paper.is-closing { animation-duration:.72s; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .letter-paper.is-open,.letter-paper.is-closing,.envelope-art,.envelope-flap,.envelope-letter-peek,.envelope-seal {
+        animation:none !important; transition:none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -8132,7 +8222,8 @@
         bookHint.textContent = 'Последняя сторона книги. Нажми на обложку, чтобы закрыть её.';
         return;
       }
-      if (next < 0 || next >= bookSpreadTotal()) return;
+      if (next < 0) { closeBook(); return; }
+      if (next >= bookSpreadTotal()) return;
 
       bookIsTurning = true;
       const spreadSize = bookSpreadSize();
@@ -8955,22 +9046,41 @@
       }
     }, true);
 
+    let letterIsClosing = false;
     function setLetterOpen(open) {
+      if (letterIsClosing) return;
       if (open) letterHasBeenOpened = true;
 
-      envelopeArt.classList.toggle('open', open);
-      letterToggle.setAttribute('aria-expanded', String(open));
-      letterToggle.disabled = open;
-      letterPaper.hidden = !open;
       const continueButton = document.getElementById('letter-continue');
-      if (continueButton) continueButton.hidden = !open;
       if (open) {
+        envelopeArt.classList.remove('closing');
+        envelopeArt.classList.add('open');
+        letterToggle.setAttribute('aria-expanded', 'true');
+        letterToggle.disabled = true;
+        letterPaper.hidden = false;
+        if (continueButton) continueButton.hidden = false;
+        letterPaper.classList.remove('is-closing');
         letterPaper.classList.remove('is-open');
         requestAnimationFrame(function () { letterPaper.classList.add('is-open'); });
         letterToggle.querySelector('.envelope-hint').textContent = 'письмо открыто';
       } else {
+        letterIsClosing = true;
+        letterToggle.disabled = true;
+        letterToggle.setAttribute('aria-expanded', 'false');
+        if (continueButton) continueButton.hidden = true;
         letterPaper.classList.remove('is-open');
-        letterToggle.querySelector('.envelope-hint').textContent = 'нажми, чтобы открыть';
+        letterPaper.classList.add('is-closing');
+        envelopeArt.classList.add('closing');
+        envelopeArt.classList.remove('open');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.setTimeout(function () {
+          letterPaper.hidden = true;
+          letterPaper.classList.remove('is-closing');
+          envelopeArt.classList.remove('closing');
+          letterToggle.disabled = false;
+          letterIsClosing = false;
+          letterToggle.querySelector('.envelope-hint').textContent = 'нажми, чтобы открыть';
+        }, reducedMotion ? 0 : 920);
       }
     }
 
@@ -8979,7 +9089,7 @@
     });
     letterClose.addEventListener('click', function () {
       setLetterOpen(false);
-      letterToggle.focus();
+      window.setTimeout(function () { letterToggle.focus(); }, 950);
     });
 
 
