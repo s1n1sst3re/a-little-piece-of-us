@@ -2701,7 +2701,8 @@
       background: linear-gradient(90deg, rgba(246,237,211,.87), rgba(215,201,168,.72) 52%, rgba(244,234,207,.86));
       box-shadow: 0 2px 5px rgba(61,43,23,.16);
       opacity: .82;
-      transform: rotate(3deg);
+      transform: rotate(-.5deg);
+      transform-origin: center;
       pointer-events: none;
     }
     .final-archive-stamp {
@@ -3297,6 +3298,159 @@
       .book-page .memory-photo-shelf.photo-layout-grid .memory-photo-button img { height:112px; }
     }
 
+
+
+    /* STABILITY FIX: preserve the entire photo and keep the open book visible during turns. */
+    .book-page .memory-photo-button {
+      height:auto !important;
+      min-height:0 !important;
+      align-self:start;
+      overflow:visible !important;
+      padding-bottom:6px !important;
+    }
+    .book-page .memory-photo-button img {
+      display:block;
+      width:100% !important;
+      height:auto !important;
+      max-height:340px;
+      object-fit:contain !important;
+      object-position:center;
+      background:rgba(110,88,57,.08);
+    }
+    .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button img { max-height:390px; }
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button img { max-height:180px; }
+    .book-flip-sheet { overflow:visible; }
+    .book-flip-face {
+      overflow:visible !important;
+      background:transparent;
+      transform-style:preserve-3d;
+    }
+    .book-flip-face > .book-page {
+      height:auto !important;
+      min-height:100%;
+      overflow:visible !important;
+    }
+    .book-flip-face .book-page-paper {
+      height:auto !important;
+      min-height:100%;
+      overflow:visible !important;
+    }
+
+    /* Four nearby shades of old album paper, not identical repeated sheets. */
+    .book-page-paper.paper-tone-0 {
+      background:
+        radial-gradient(ellipse at 4% 5%,rgba(154,111,55,.16),transparent 18%),
+        radial-gradient(ellipse at 96% 8%,rgba(130,87,42,.12),transparent 22%),
+        radial-gradient(ellipse at 92% 96%,rgba(139,91,43,.16),transparent 24%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.035) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#eee2c8,#e0d0ae 54%,#e9ddc3);
+    }
+    .book-page-paper.paper-tone-1 {
+      background:
+        radial-gradient(ellipse at 8% 12%,rgba(154,111,55,.18),transparent 23%),
+        radial-gradient(ellipse at 88% 92%,rgba(129,84,38,.13),transparent 25%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.03) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#f0e2c2,#e6d4ad 56%,#eadfc5);
+    }
+    .book-page-paper.paper-tone-2 {
+      background:
+        radial-gradient(ellipse at 0% 85%,rgba(138,103,71,.12),transparent 24%),
+        radial-gradient(ellipse at 100% 6%,rgba(147,114,82,.10),transparent 25%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.03) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#ece2d0,#dfd2bd 58%,#e8ddca);
+    }
+    .book-page-paper.paper-tone-3 {
+      background:
+        radial-gradient(ellipse at 5% 7%,rgba(128,115,77,.13),transparent 20%),
+        radial-gradient(ellipse at 95% 94%,rgba(121,87,52,.12),transparent 25%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.03) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#e9e2ca,#ded8bd 58%,#e9e1c9);
+    }
+
+    /* Pressed flowers, postage marks, paper slips and tiny envelopes. */
+    .book-ephemera {
+      position:absolute;
+      z-index:0;
+      pointer-events:none;
+      opacity:.55;
+    }
+    .book-ephemera.ephemera-0 {
+      left:19px; bottom:18px; width:54px; height:58px;
+      transform:rotate(-13deg);
+    }
+    .book-ephemera.ephemera-0::before {
+      content:"✿"; position:absolute; left:3px; top:0;
+      color:rgba(143,91,63,.58); font:2rem/1 var(--serif);
+      text-shadow:1px 1px 0 rgba(248,239,214,.55);
+    }
+    .book-ephemera.ephemera-0::after {
+      content:""; position:absolute; left:22px; top:22px; width:1px; height:38px;
+      background:rgba(105,119,76,.58); transform:rotate(-17deg);
+      box-shadow:6px 12px 0 -0.2px rgba(105,119,76,.42);
+    }
+    .book-ephemera.ephemera-1 {
+      right:22px; top:77px; width:43px; height:48px;
+      border:1px solid rgba(147,69,57,.55);
+      background:
+        radial-gradient(circle at 50% 50%,transparent 0 8px,rgba(147,69,57,.23) 8.5px 9px,transparent 9.5px),
+        repeating-linear-gradient(135deg,rgba(147,69,57,.10) 0 2px,transparent 2px 5px),
+        rgba(193,156,111,.10);
+      outline:1px dashed rgba(147,69,57,.37); outline-offset:3px;
+      transform:rotate(5deg);
+    }
+    .book-ephemera.ephemera-1::after {
+      content:"POST"; position:absolute; left:0; right:0; bottom:4px;
+      color:rgba(132,70,53,.78); text-align:center;
+      font:600 .43rem ui-monospace,monospace; letter-spacing:.12em;
+    }
+    .book-ephemera.ephemera-2 {
+      right:18px; bottom:20px; width:78px; height:43px;
+      background:linear-gradient(145deg,rgba(248,237,210,.75),rgba(213,195,160,.52));
+      border:1px solid rgba(142,111,68,.22);
+      box-shadow:1px 2px 3px rgba(69,49,26,.10);
+      clip-path:polygon(0 3%,96% 0,100% 92%,5% 100%);
+      transform:rotate(3deg);
+    }
+    .book-ephemera.ephemera-2::after {
+      content:"A LITTLE NOTE"; position:absolute; left:5px; top:13px;
+      color:rgba(125,94,58,.68); font:italic .43rem var(--serif);
+      letter-spacing:.04em;
+    }
+    .book-ephemera.ephemera-3 {
+      left:17px; bottom:19px; width:58px; height:39px;
+      border:1px solid rgba(132,101,64,.38);
+      background:linear-gradient(145deg,rgba(248,238,215,.78),rgba(208,187,148,.46));
+      box-shadow:1px 2px 4px rgba(69,49,26,.12);
+      transform:rotate(-4deg);
+    }
+    .book-ephemera.ephemera-3::before {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(145deg,transparent 49%,rgba(142,111,72,.25) 50%,transparent 52%),
+        linear-gradient(35deg,transparent 49%,rgba(142,111,72,.24) 50%,transparent 52%);
+    }
+    .book-ephemera.ephemera-3::after {
+      content:""; position:absolute; left:0; right:0; top:0; height:50%;
+      background:linear-gradient(155deg,rgba(241,228,199,.88),rgba(199,175,134,.40));
+      clip-path:polygon(0 0,100% 0,50% 100%);
+    }
+
+    /* The tape is deliberately almost level, like a small real paper strip. */
+    .final-paper-tape {
+      transform:rotate(-.5deg) !important;
+      width:68px;
+      opacity:.9;
+    }
+
+    @media (max-width:760px) {
+      .book-page .memory-photo-button img { max-height:300px; }
+      .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button img { max-height:340px; }
+      .book-page .memory-detail.has-many-photos .memory-photo-shelf.photo-layout-contact .memory-photo-button img { max-height:160px; }
+      .book-ephemera.ephemera-0 { left:12px; bottom:14px; transform:scale(.88) rotate(-13deg); }
+      .book-ephemera.ephemera-1 { right:15px; top:70px; transform:scale(.88) rotate(5deg); }
+      .book-ephemera.ephemera-2 { right:12px; bottom:15px; transform:scale(.88) rotate(3deg); }
+      .book-ephemera.ephemera-3 { left:12px; bottom:14px; transform:scale(.88) rotate(-4deg); }
+    }
+
 </style>
 </head>
 <body>
@@ -3553,8 +3707,8 @@
 
     function formatBookDate(value) {
       const parts = value.split('.');
-      const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      return parts[0] + ' ' + months[Number(parts[1]) - 1] + ' ' + parts[2];
+      const months = ['ЯНВАРЯ','ФЕВРАЛЯ','МАРТА','АПРЕЛЯ','МАЯ','ИЮНЯ','ИЮЛЯ','АВГУСТА','СЕНТЯБРЯ','ОКТЯБРЯ','НОЯБРЯ','ДЕКАБРЯ'];
+      return String(Number(parts[0])) + ' ' + months[Number(parts[1]) - 1] + ' ' + parts[2];
     }
 
     memories.forEach(function (item, index) {
@@ -3564,7 +3718,7 @@
       page.setAttribute('aria-label', 'Страница ' + String(index + 1) + ': ' + item.title);
 
       const paper = document.createElement('div');
-      paper.className = 'book-page-paper';
+      paper.className = 'book-page-paper paper-tone-' + (index % 4);
 
       const top = document.createElement('div');
       top.className = 'book-page-topline';
@@ -3592,11 +3746,15 @@
       detail.className = 'memory-detail';
       detail.textContent = item.text;
 
+      const ephemera = document.createElement('span');
+      ephemera.className = 'book-ephemera ephemera-' + (index % 4);
+      ephemera.setAttribute('aria-hidden', 'true');
+
       const ribbon = document.createElement('span');
       ribbon.className = 'book-bookmark-ribbon';
       ribbon.setAttribute('aria-hidden', 'true');
 
-      paper.append(top, heading);
+      paper.append(top, heading, ephemera);
       if (index % 4 === 0) {
         const archiveStamp = document.createElement('span');
         archiveStamp.className = 'book-archive-stamp stamp-' + (index % 3);
@@ -3687,6 +3845,40 @@
       return face;
     }
 
+    function showBookTurnUnderlay(direction, next, isEndingPage) {
+      const currentFirst = bookSpreadIndex * bookSpreadSize();
+      const nextFirst = next * bookSpreadSize();
+      let leftIndex = -1;
+      let rightIndex = -1;
+
+      if (bookIsMobile) {
+        leftIndex = nextFirst;
+      } else if (direction > 0) {
+        leftIndex = currentFirst;
+        rightIndex = bookPageElements[nextFirst] &&
+          bookPageElements[nextFirst].classList.contains('book-ending-page')
+          ? nextFirst
+          : Math.min(nextFirst + 1, bookPageElements.length - 1);
+      } else if (isEndingPage) {
+        leftIndex = nextFirst;
+        rightIndex = Math.min(nextFirst + 1, bookPageElements.length - 1);
+      } else {
+        leftIndex = nextFirst;
+        rightIndex = Math.min(currentFirst + 1, bookPageElements.length - 1);
+      }
+
+      bookPageElements.forEach(function (page, index) {
+        const isLeft = index === leftIndex && !bookIsMobile;
+        const isRight = index === rightIndex && !bookIsMobile;
+        const visible = bookIsMobile ? index === leftIndex : (isLeft || isRight);
+        page.classList.toggle('is-visible', visible);
+        page.classList.toggle('book-left-page', isLeft);
+        page.classList.toggle('book-right-page', isRight);
+        page.classList.toggle('has-bookmark', index === bookLastReadPage);
+        page.setAttribute('aria-hidden', String(!visible));
+      });
+    }
+
     function turnBook(direction) {
       if (!bookOpened || bookIsTurning) return;
       const next = bookSpreadIndex + direction;
@@ -3710,7 +3902,6 @@
         flipSide = bookIsMobile ? 'flip-mobile' : 'flip-right';
         flipDirection = 'flip-forward';
       } else if (isEndingPage) {
-        // The closing page sits on the outer-right side of the final desktop spread.
         frontIndex = firstPage;
         backIndex = Math.min(nextFirstPage + 1, bookPageElements.length - 1);
         flipSide = 'flip-right';
@@ -3724,45 +3915,45 @@
         flipDirection = 'flip-backward';
       }
 
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        bookSpreadIndex = next;
+        showBookSpread(direction, true);
+        bookIsTurning = false;
+        return;
+      }
+
       const sheet = document.createElement('div');
       sheet.className = 'book-flip-sheet ' + flipSide + ' ' + flipDirection;
       sheet.append(
         makeFlipFace(bookPageElements[frontIndex], 'book-flip-front'),
         makeFlipFace(bookPageElements[backIndex], 'book-flip-back')
       );
+
+      // Keep the turning leaf visible while the next pages are already waiting underneath it.
+      showBookTurnUnderlay(direction, next, isEndingPage);
       bookSpread.appendChild(sheet);
       bookStage.classList.add(direction > 0 ? 'turning-forward' : 'turning-back');
       bookPrev.disabled = true;
       bookNext.disabled = true;
       bookClose.disabled = true;
 
-      let spreadUpdated = false;
       let flipFinished = false;
       let fallbackTimer = 0;
-      const updateAtMiddle = window.setTimeout(function () {
-        bookSpreadIndex = next;
-        showBookSpread(direction, true);
-        spreadUpdated = true;
-      }, 360);
-
       function finishFlip(event) {
         if ((event && event.target !== sheet) || flipFinished) return;
         flipFinished = true;
-        window.clearTimeout(updateAtMiddle);
         window.clearTimeout(fallbackTimer);
-        if (!spreadUpdated) {
-          bookSpreadIndex = next;
-          showBookSpread(direction, true);
-        }
+        bookSpreadIndex = next;
+        showBookSpread(direction, true);
         sheet.remove();
         bookStage.classList.remove('turning-forward', 'turning-back');
         bookIsTurning = false;
         bookClose.disabled = false;
       }
       sheet.addEventListener('animationend', finishFlip);
-      fallbackTimer = window.setTimeout(function () { finishFlip(); }, 820);
+      fallbackTimer = window.setTimeout(function () { finishFlip(); }, 900);
     }
-
     function closeBook() {
       if (!bookOpened || bookIsTurning) return;
       bookIsTurning = true;
