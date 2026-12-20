@@ -6860,10 +6860,175 @@
       }
     }
 
+  
+    /* WINTER ATMOSPHERE — soft gold, layered snowfall and warm light */
+    #ambient-atmosphere {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      contain: strict;
+    }
+    .ambient-bokeh {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      mix-blend-mode: screen;
+      opacity: .78;
+    }
+    .ambient-bokeh i {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,202,126,.19) 0%, rgba(212,166,91,.095) 30%, rgba(212,166,91,0) 72%);
+      filter: blur(9px);
+      opacity: .34;
+      animation: goldenBokehDrift var(--duration) ease-in-out var(--delay) infinite alternate;
+      will-change: transform, opacity;
+    }
+    @keyframes goldenBokehDrift {
+      0% { transform: translate3d(0, 0, 0) scale(.84); opacity: .18; }
+      48% { opacity: .48; }
+      100% { transform: translate3d(var(--drift), -24px, 0) scale(1.12); opacity: .27; }
+    }
+    .ambient-snow-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .ambient-snow-far { opacity: .42; }
+    .ambient-snow-mid { opacity: .58; }
+    .ambient-snow-near { opacity: .36; filter: blur(.65px); }
+    .ambient-snow-layer span {
+      position: absolute;
+      top: -9vh;
+      left: var(--x);
+      color: rgba(255,250,231,.82);
+      line-height: 1;
+      white-space: nowrap;
+      text-shadow: 0 0 8px rgba(255,249,226,.36);
+      animation: layeredSnowFall var(--duration) linear var(--delay) infinite;
+      will-change: transform;
+    }
+    .ambient-snow-far span {
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(255,250,231,.86);
+      box-shadow: 0 0 5px rgba(255,249,226,.45);
+    }
+    .ambient-snow-mid span { font-size: var(--size); }
+    .ambient-snow-near span { font-size: var(--size); opacity: .82; }
+    @keyframes layeredSnowFall {
+      from { transform: translate3d(0, -8vh, 0) rotate(0); }
+      to { transform: translate3d(var(--drift), 112vh, 0) rotate(210deg); }
+    }
+    .hero-fairy-lights {
+      position: absolute;
+      z-index: 0;
+      top: 72px;
+      left: 50%;
+      width: min(100%, 1120px);
+      height: 62px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: .72;
+    }
+    .hero-fairy-lights svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .hero-fairy-lights path {
+      fill: none;
+      stroke: rgba(213,195,148,.42);
+      stroke-width: 1.2;
+      vector-effect: non-scaling-stroke;
+    }
+    .hero-fairy-lights i {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 7px;
+      height: 9px;
+      border-radius: 45% 45% 55% 55%;
+      background: var(--bulb);
+      box-shadow: 0 0 5px 1px var(--bulb), 0 0 14px 3px var(--bulb);
+      transform: translate(-50%, -50%);
+      animation: quietFairyTwinkle var(--duration) ease-in-out var(--delay) infinite;
+    }
+    @keyframes quietFairyTwinkle {
+      0%, 100% { opacity: .42; filter: brightness(.78); }
+      48% { opacity: .96; filter: brightness(1.28); }
+      62% { opacity: .68; filter: brightness(.96); }
+    }
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: -35% -55%;
+      pointer-events: none;
+      opacity: .8;
+      mix-blend-mode: screen;
+      background: linear-gradient(112deg, transparent 42%, rgba(255,239,195,0) 46%, rgba(255,229,169,.12) 50%, rgba(255,239,195,.035) 54%, transparent 59%);
+      transform: translateX(-72%) rotate(8deg);
+      animation: bookCoverGoldenSheen 15s ease-in-out 2.5s infinite;
+    }
+    @keyframes bookCoverGoldenSheen {
+      0%, 73% { transform: translateX(-72%) rotate(8deg); }
+      91%, 100% { transform: translateX(72%) rotate(8deg); }
+    }
+    .letter-paper.is-open {
+      animation: letterUnfold .55s cubic-bezier(.2,.7,.2,1) both, letterWarmGlow 8.5s ease-in-out .55s infinite;
+      filter: drop-shadow(0 0 17px rgba(225,183,105,.17));
+    }
+    @keyframes letterWarmGlow {
+      0%, 100% {
+        box-shadow: 0 20px 55px rgba(0,0,0,.28), 0 0 24px 3px rgba(225,183,105,.12);
+      }
+      50% {
+        box-shadow: 0 23px 60px rgba(0,0,0,.3), 0 0 45px 8px rgba(225,183,105,.2), 0 0 86px 15px rgba(225,183,105,.07);
+      }
+    }
+    @media (max-width: 760px) {
+      .hero-fairy-lights { top: 77px; height: 49px; opacity: .62; }
+      .hero-fairy-lights i { width: 6px; height: 8px; }
+      .ambient-bokeh i { filter: blur(12px); }
+      .ambient-snow-near { opacity: .24; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-bokeh i, .ambient-snow-layer span, .hero-fairy-lights i,
+      .book-cover::after, .letter-paper.is-open {
+        animation: none !important;
+      }
+      .ambient-snow-layer { display: none; }
+      .ambient-bokeh i { opacity: .28; }
+    }
+
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="ambient-atmosphere" id="ambient-atmosphere" aria-hidden="true">
+    <div class="ambient-bokeh">
+      <i style="--x:7%;--y:24%;--size:170px;--duration:34s;--delay:-8s;--drift:22px"></i>
+      <i style="--x:24%;--y:68%;--size:125px;--duration:39s;--delay:-21s;--drift:-18px"></i>
+      <i style="--x:47%;--y:18%;--size:190px;--duration:37s;--delay:-15s;--drift:16px"></i>
+      <i style="--x:70%;--y:76%;--size:150px;--duration:42s;--delay:-29s;--drift:-24px"></i>
+      <i style="--x:91%;--y:34%;--size:180px;--duration:36s;--delay:-12s;--drift:19px"></i>
+      <i style="--x:14%;--y:91%;--size:105px;--duration:45s;--delay:-33s;--drift:14px"></i>
+      <i style="--x:82%;--y:9%;--size:115px;--duration:40s;--delay:-25s;--drift:-17px"></i>
+    </div>
+    <div class="ambient-snow-layer ambient-snow-far"></div>
+    <div class="ambient-snow-layer ambient-snow-mid"></div>
+    <div class="ambient-snow-layer ambient-snow-near"></div>
+  </div>
 
   <header class="topbar">
     <a class="brand" href="#" aria-label="На главную">A little piece of us</a>
@@ -8132,5 +8297,70 @@
     }
     }
   </script>
+
+<script>
+(function mountWinterAtmosphere() {
+  const root = document.getElementById('ambient-atmosphere');
+  if (!root || root.dataset.mounted === 'true') return;
+  root.dataset.mounted = 'true';
+
+  const layers = [
+    { selector: '.ambient-snow-far', count: 22, minDuration: 28, maxDuration: 43, minSize: 1, maxSize: 2, symbols: [''] },
+    { selector: '.ambient-snow-mid', count: 15, minDuration: 21, maxDuration: 34, minSize: 7, maxSize: 11, symbols: ['·', '✧', '❄'] },
+    { selector: '.ambient-snow-near', count: 7, minDuration: 17, maxDuration: 25, minSize: 12, maxSize: 18, symbols: ['❄', '✧'] }
+  ];
+  layers.forEach(function (layer) {
+    const target = root.querySelector(layer.selector);
+    if (!target) return;
+    for (let index = 0; index < layer.count; index += 1) {
+      const flake = document.createElement('span');
+      flake.textContent = layer.symbols[index % layer.symbols.length];
+      flake.style.setProperty('--x', (Math.random() * 100).toFixed(2) + '%');
+      flake.style.setProperty('--size', (layer.minSize + Math.random() * (layer.maxSize - layer.minSize)).toFixed(1) + 'px');
+      flake.style.setProperty('--duration', (layer.minDuration + Math.random() * (layer.maxDuration - layer.minDuration)).toFixed(1) + 's');
+      flake.style.setProperty('--delay', (-Math.random() * layer.maxDuration).toFixed(1) + 's');
+      flake.style.setProperty('--drift', ((Math.random() - .5) * 100).toFixed(1) + 'px');
+      target.appendChild(flake);
+    }
+  });
+
+  const hero = document.querySelector('.hero');
+  if (hero && !hero.querySelector('.hero-fairy-lights')) {
+    const string = document.createElement('div');
+    string.className = 'hero-fairy-lights';
+    string.setAttribute('aria-hidden', 'true');
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 1000 62');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    const wire = document.createElementNS(svgNS, 'path');
+    wire.setAttribute('d', 'M0 8 Q250 54 500 31 T1000 8');
+    svg.appendChild(wire);
+    string.appendChild(svg);
+
+    const bulbs = [
+      { x: 8, y: 13, color: '#e8d39b', delay: '-1.1s', duration: '4.4s' },
+      { x: 20, y: 25, color: '#c56b5c', delay: '-3.2s', duration: '5.1s' },
+      { x: 32, y: 34, color: '#e9dfbd', delay: '-2s', duration: '4.8s' },
+      { x: 44, y: 37, color: '#c8a15c', delay: '-4.1s', duration: '5.5s' },
+      { x: 56, y: 34, color: '#e5d4a0', delay: '-.7s', duration: '4.6s' },
+      { x: 68, y: 25, color: '#bd695d', delay: '-2.7s', duration: '5.2s' },
+      { x: 80, y: 15, color: '#e8dfbc', delay: '-1.8s', duration: '4.9s' },
+      { x: 92, y: 8, color: '#c6a05d', delay: '-3.7s', duration: '5.4s' }
+    ];
+    bulbs.forEach(function (bulb) {
+      const light = document.createElement('i');
+      light.style.setProperty('--x', bulb.x + '%');
+      light.style.setProperty('--y', bulb.y + 'px');
+      light.style.setProperty('--bulb', bulb.color);
+      light.style.setProperty('--delay', bulb.delay);
+      light.style.setProperty('--duration', bulb.duration);
+      string.appendChild(light);
+    });
+    hero.appendChild(string);
+  }
+})();
+</script>
+
 </body>
 </html>
