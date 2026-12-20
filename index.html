@@ -7687,7 +7687,303 @@
       }
     }
 
-</style>
+
+    /* THE BOOK — one consistent hinge, paper weight and a proper closing motion. */
+    .book-stage {
+      perspective: 2200px;
+      perspective-origin: 50% 42%;
+      transform-style: preserve-3d;
+    }
+    .book-cover-wrap { transform-style: preserve-3d; }
+    .book-cover {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 1.04s cubic-bezier(.42,.02,.2,1), opacity .8s ease;
+      will-change: transform;
+    }
+    .book-stage.is-opening .book-cover {
+      transform: rotateY(-108deg);
+      opacity: 1;
+    }
+    .book-spread {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      box-shadow:
+        0 34px 86px rgba(0,0,0,.54),
+        0 5px 0 rgba(202,180,139,.14),
+        0 10px 0 rgba(67,48,31,.64),
+        inset 0 0 40px rgba(0,0,0,.42);
+    }
+    .book-spread::before {
+      top: 7px; right: -8px; bottom: -8px; left: 8px; opacity: .94;
+    }
+    .book-spread::after {
+      z-index: 9;
+      filter: drop-shadow(-4px 5px 5px rgba(45,31,18,.34));
+    }
+    .book-pages { transform-style: preserve-3d; }
+    .book-page {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .book-page.is-visible { animation: bookPageSettle .58s cubic-bezier(.2,.72,.2,1) both; }
+    @keyframes bookPageSettle {
+      0% { opacity: .58; transform: translateY(7px) scale(.994); }
+      68% { opacity: 1; transform: translateY(-1px) scale(1.001); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* The turning leaf carries its own moving shadow and a narrow paper highlight. */
+    .book-flip-sheet {
+      z-index: 14;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      will-change: transform;
+      box-shadow: none;
+    }
+    .book-flip-sheet.flip-forward { animation: bookLeafForward 1s cubic-bezier(.48,.02,.22,1) both; }
+    .book-flip-sheet.flip-backward { animation: bookLeafBackward 1s cubic-bezier(.48,.02,.22,1) both; }
+    .book-flip-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg,
+        rgba(34,22,12,.34) 0%,
+        rgba(34,22,12,.12) 23%,
+        transparent 55%,
+        rgba(255,249,230,.12) 100%);
+      backface-visibility: hidden;
+    }
+    .book-flip-sheet.flip-forward::before,
+    .book-flip-sheet.flip-backward::before { animation: bookLeafShadow 1s ease both; }
+    .book-flip-face {
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.52), transparent 38%),
+        linear-gradient(145deg,#f3ead7,#e2d4b8 58%,#eadfc9);
+      box-shadow: inset 0 0 22px rgba(121,87,42,.12), 0 0 7px rgba(42,27,15,.10);
+      transform-style: preserve-3d;
+    }
+    .book-flip-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(105deg, transparent 28%, rgba(255,255,255,.34) 48%, transparent 66%);
+      backface-visibility: hidden;
+      animation: bookLeafGlint 1s ease both;
+    }
+    @keyframes bookLeafShadow {
+      0%,100% { opacity: 0; }
+      28% { opacity: .2; }
+      55% { opacity: .62; }
+      78% { opacity: .18; }
+    }
+    @keyframes bookLeafGlint {
+      0%,100% { opacity: 0; transform: translateX(-8%); }
+      42% { opacity: .7; }
+      75% { opacity: .12; transform: translateX(8%); }
+    }
+    @keyframes bookLeafForward {
+      0% { transform: rotateY(0deg) translateZ(0) scaleY(1); }
+      18% { transform: rotateY(-17deg) translateZ(3px) scaleY(.998); }
+      48% { transform: rotateY(-91deg) translateZ(5px) scaleY(.994); }
+      76% { transform: rotateY(-151deg) translateZ(2px) scaleY(.998); }
+      100% { transform: rotateY(-180deg) translateZ(0) scaleY(1); }
+    }
+    @keyframes bookLeafBackward {
+      0% { transform: rotateY(0deg) translateZ(0) scaleY(1); }
+      18% { transform: rotateY(17deg) translateZ(3px) scaleY(.998); }
+      48% { transform: rotateY(91deg) translateZ(5px) scaleY(.994); }
+      76% { transform: rotateY(151deg) translateZ(2px) scaleY(.998); }
+      100% { transform: rotateY(180deg) translateZ(0) scaleY(1); }
+    }
+
+    /* Closing from the first page: the pages fold in first, then the cover settles over them. */
+    .book-stage.is-closing .book-cover-wrap {
+      display: block !important;
+      position: absolute;
+      z-index: 22;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(100%, 760px);
+      margin: 0;
+      transform: translateX(-50%);
+      perspective: 2200px;
+      pointer-events: none;
+    }
+    .book-stage.is-closing .book-cover {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 570px;
+      transform-origin: left center;
+      animation: bookCoverClose 1.04s cubic-bezier(.38,.02,.2,1) .06s both;
+      opacity: 1;
+    }
+    .book-stage.is-closing .book-spread {
+      animation: bookCloseDesktop .88s cubic-bezier(.48,.02,.22,1) both;
+      transform-origin: 50% 50%;
+      pointer-events: none;
+    }
+    @keyframes bookCoverClose {
+      0% { transform: rotateY(-108deg) translateZ(-5px); filter: brightness(.76); }
+      58% { transform: rotateY(5deg) translateZ(4px); filter: brightness(1.04); }
+      78% { transform: rotateY(-2deg) translateZ(2px); filter: brightness(1); }
+      100% { transform: rotateY(0deg) translateZ(0); filter: brightness(1); }
+    }
+    @keyframes bookCloseDesktop {
+      0% { transform: rotateY(0deg) scaleX(1); opacity: 1; }
+      48% { transform: rotateY(-31deg) scaleX(.82); opacity: .96; }
+      100% { transform: rotateY(-86deg) scaleX(.08); opacity: .18; }
+    }
+    .book-stage.is-closing .book-controls,
+    .book-stage.is-closing .book-reading-progress,
+    .book-stage.is-closing .book-hint {
+      opacity: 0;
+      transform: translateY(7px);
+      transition: opacity .24s ease, transform .24s ease;
+      pointer-events: none;
+    }
+
+    /* Editorial finish: quieter typography, clearer reading rhythm and page-specific notes. */
+    .book-page-paper {
+      background:
+        radial-gradient(ellipse at 13% 10%,rgba(255,255,255,.68),transparent 36%),
+        radial-gradient(ellipse at 86% 88%,rgba(129,91,42,.12),transparent 44%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.022) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#f4ead5 0%,#e6d8bc 58%,#efe4ce 100%);
+      box-shadow:
+        inset 0 0 28px rgba(121,87,42,.085),
+        0 3px 8px rgba(0,0,0,.16),
+        1px 0 0 rgba(255,255,255,.58),
+        2px 1px 0 rgba(139,109,66,.22),
+        4px 4px 7px rgba(65,46,24,.13);
+    }
+    .book-page-topline {
+      align-items: center;
+      color: #806b4e;
+      letter-spacing: .16em;
+      font-size: .55rem;
+    }
+    .book-page-heading { padding-top: 23px; padding-bottom: 15px; }
+    .book-page-heading h3 {
+      max-width: 100%;
+      text-wrap: balance;
+      letter-spacing: .006em;
+    }
+    .book-page-subtitle { color: #8d7450; letter-spacing: .035em; }
+    .book-handwritten-note {
+      margin: -4px auto 17px;
+      color: #85664a;
+      font-size: .74rem;
+      letter-spacing: .025em;
+      border-bottom-color: rgba(147,105,68,.27);
+    }
+    .book-page .memory-detail {
+      color: #574936;
+      font-size: .94rem;
+      line-height: 1.82;
+      letter-spacing: .003em;
+      text-wrap: pretty;
+      hyphens: auto;
+    }
+    .book-page .memory-detail::first-letter {
+      float: left;
+      margin: .09em .12em 0 0;
+      color: #987448;
+      font: 2.45em/.78 Georgia,"Times New Roman",serif;
+    }
+    .book-page .memory-photo-shelf { margin-top: 20px; }
+    .book-page .memory-photo-button {
+      border-color: rgba(111,83,48,.3);
+      box-shadow: 0 4px 12px rgba(65,46,24,.18), inset 0 0 0 1px rgba(255,255,255,.7);
+      transition: transform .32s ease, box-shadow .32s ease;
+    }
+    .book-page .memory-photo-button:hover {
+      transform: translateY(-3px) rotate(0deg);
+      box-shadow: 0 8px 18px rgba(65,46,24,.22), inset 0 0 0 1px rgba(255,255,255,.75);
+    }
+    .book-page.is-visible .book-handwritten-note { animation: bookNoteSettle .7s cubic-bezier(.2,.72,.2,1) .2s both; }
+    .book-page.is-visible .book-pressed-flower { animation: bookFlowerAppear .85s cubic-bezier(.2,.72,.2,1) .32s both; }
+    .book-page.is-visible .book-date-seal { animation: bookSealInk .55s ease .42s both; }
+    @keyframes bookNoteSettle {
+      from { opacity: 0; transform: translateY(5px) rotate(-4deg); }
+      to { opacity: 1; transform: translateY(0) rotate(-1.6deg); }
+    }
+    @keyframes bookFlowerAppear {
+      from { opacity: 0; transform: translateY(9px) rotate(22deg) scale(.86); }
+      to { opacity: .34; }
+    }
+    @keyframes bookSealInk {
+      from { opacity: 0; filter: blur(2px); }
+      to { opacity: .82; filter: blur(0); }
+    }
+    .book-controls { transition: opacity .3s ease, transform .3s ease; }
+    .book-stage.is-open .book-controls { animation: bookControlsArrive .5s cubic-bezier(.2,.72,.2,1) .3s both; }
+    @keyframes bookControlsArrive {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width:760px) {
+      .book-spread { width: 100%; transform-origin: left center; }
+      .book-stage.is-closing .book-cover-wrap { width: 100%; }
+      .book-stage.is-closing .book-cover { min-height: 0; }
+      .book-stage.is-closing .book-spread {
+        animation-name: bookCloseMobile;
+        transform-origin: left center;
+      }
+      .book-flip-sheet.flip-mobile,
+      .book-flip-sheet.flip-mobile.flip-forward,
+      .book-flip-sheet.flip-mobile.flip-backward {
+        transform-origin: left center !important;
+      }
+      .book-page-paper {
+        background:
+          radial-gradient(ellipse at 12% 9%,rgba(255,255,255,.7),transparent 38%),
+          radial-gradient(ellipse at 88% 90%,rgba(129,91,42,.12),transparent 44%),
+          repeating-linear-gradient(0deg,rgba(104,78,43,.022) 0 1px,transparent 1px 5px),
+          linear-gradient(145deg,#f4ead5 0%,#e6d8bc 58%,#efe4ce 100%);
+      }
+      .book-page-heading h3 { font-size: clamp(1.55rem,6.2vw,1.9rem); }
+      .book-page .memory-detail { font-size: .96rem; line-height: 1.78; }
+      .book-handwritten-note { font-size: .7rem; }
+      .book-controls { gap: 11px; }
+    }
+    @keyframes bookCloseMobile {
+      0% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
+      56% { transform: rotateY(-48deg) translateZ(3px); opacity: .88; }
+      100% { transform: rotateY(-88deg) translateZ(0); opacity: .16; }
+    }
+    @media (max-width:390px) {
+      .book-page .memory-detail { font-size: .92rem; }
+      .book-handwritten-note { font-size: .66rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .book-stage.is-opening .book-cover,
+      .book-stage.is-closing .book-cover,
+      .book-stage.is-closing .book-spread,
+      .book-flip-sheet,
+      .book-flip-sheet::before,
+      .book-flip-face::after,
+      .book-page.is-visible .book-handwritten-note,
+      .book-page.is-visible .book-pressed-flower,
+      .book-page.is-visible .book-date-seal,
+      .book-stage.is-open .book-controls {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+  </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -7801,7 +8097,7 @@
       <div class="section-head">
         <div class="section-kicker">chapter one · months of little moments</div>
         <h2>Книга воспоминаний</h2>
-        <p class="section-desc">Каждая страница — отдельный момент. Листай книгу, чтобы снова увидеть прогулки, поездки и маленькие истории.</p>
+        <p class="section-desc">Листай неспешно: на каждой странице — дата, фотографии и маленькая история, которую захотелось сохранить.</p>
       </div>
 
       <div class="book-stage" id="memory-book-stage">
@@ -7833,7 +8129,7 @@
           <span class="back-cover-hint">нажми, чтобы закрыть книгу</span>
         </button>
         <div class="book-controls" id="book-controls" hidden>
-          <button class="book-nav-button" id="book-prev" type="button" aria-label="Предыдущие страницы">←</button>
+          <button class="book-nav-button" id="book-prev" type="button" aria-label="Предыдущие страницы или закрыть книгу">←</button>
           <span class="book-page-count" id="book-page-count">01 / 21</span>
           <button class="book-nav-button" id="book-next" type="button" aria-label="Следующие страницы">→</button>
           <button class="book-contents-button" id="book-contents-open" type="button">Содержание</button>
@@ -7952,27 +8248,27 @@
       document.body.innerHTML = '<main class="entry-gate"><div><div class="mark">✦</div><div class="kicker">a quiet little place</div><h1>Этот архив ждёт приглашения.</h1><p>Открой его по персональной ссылке.</p></div></main>';
     } else {
     const memories = [
-      { group: 'beginning', date: '10.05.2025', title: 'Первая прогулка', subtitle: 'самое начало', text: 'Первая прогулка вместе. Момент, когда мы впервые пошли вместе гулять.' },
-      { group: 'beginning', date: '31.05.2026', title: 'Снова встретились', subtitle: 'спустя время', text: 'Мы снова пересеклись и постепенно начали общаться.' },
-      { group: 'beginning', date: '17.06.2026', title: 'Первые найденные кадры', subtitle: 'прогулка после знакомства', text: 'Фотографии с одной из первых прогулок после того, как мы снова стали общаться.' },
-      { group: 'beginning', date: '09.07.2026', title: 'Твой день рождения', subtitle: 'мысль, которая появилась чуть раньше', text: 'В твой день рождения я уже думал предложить тебе встречаться, но решил не торопить события. Через два дня, 11 июля, мы начали наши отношения. Фотографий подарка не сохранилось, но сам этот день мне хотелось оставить здесь.' },
-      { group: 'beginning', date: '11.07.2026', title: 'Начало отношений', subtitle: 'особенная дата', text: 'День, который мы запомнили как начало наших отношений.' },
-      { group: 'places', date: '20.07.2026', title: 'Поездка в Краснодар', subtitle: 'маленькое путешествие', text: 'Наша поездка в Краснодар и впечатления, которые хочется сохранить.' },
-      { group: 'dates', date: '23.08.2026', title: 'Мой день рождения', subtitle: 'тот самый день вдвоём', text: 'Мой день рождения. Здесь будет тот самый день, который мы провели с тобой вдвоём.' },
-      { group: 'places', date: '25.08.2026', title: 'Редкий Фуглер', subtitle: 'неожиданная находка', text: 'Та прогулка, на которой нам попался суперредкий брелок Фуглер.' },
-      { group: 'moments', date: '29.08.2026', title: 'Ещё один августовский день', subtitle: 'кадр на память', text: 'Ещё один кадр из августа, который я сделал тебе из своих бычков, с любовью.' },
-      { group: 'moments', date: '01.09.2026', title: 'Сентябрьская веточка', subtitle: 'отдельное воспоминание', text: 'Пусть эта дата тоже останется здесь — отдельным маленьким моментом.' },
-      { group: 'places', date: '08.09.2026', title: 'Школьный день', subtitle: 'тату и фотографии', text: 'Ты набила мне тату, мы ходили по школе и потешно фотографировались.' },
-      { group: 'dates', date: '12.09.2026', title: 'Фуглер-наггетс', subtitle: 'маленький подарок', text: 'День, когда мы купили тебе Фуглера наггетса. Два кадра с этой маленькой историей.' },
-      { group: 'dates', date: '13.09.2026', title: 'Гепард с датой', subtitle: 'подарок на память', text: 'Я подарил тебе Гепарда с твоей датой рождения. На одном кадре он у тебя в руках, на другом в твоей сумке.' },
-      { group: 'moments', date: '12.10.2026', title: 'Фото с банкой энергетика', subtitle: 'маленькая деталь дня', text: 'Фото с баночкой энергетика - простая деталь, которая тоже осталась в архиве.' },
-      { group: 'moments', date: '17.10.2026', title: 'Готовим онигири', subtitle: 'вечер на кухне', text: 'Готовили онигири вместе. Мне очень понравился тот день и я бы хотел оставить его в наших воспоминаниях.' },
-      { group: 'moments', date: '25.10.2026', title: 'Хачапури и магниты', subtitle: 'творческий вечер', text: 'Готовили хачапури и рисовали парные миленькие магниты с хрюшками.' },
-      { group: 'moments', date: '22.11.2026', title: 'Тихий вечер', subtitle: 'рисунок на двоих', text: 'Ты уснула, а ещё мы вместе нарисовали картину, которой менялись каждые 5 минут.' },
-      { group: 'moments', date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместное фото', text: 'Наше совместное фото и ты в новогодней шапочке.' },
-      { group: 'dates', date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя.' },
-      { group: 'dates', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'маленький зимний подарок', text: 'Сделал сердце из снега и хотел подарить его тебе.' },
-      { group: 'ending', date: '31.12.2026', title: 'Продолжение следует…', subtitle: 'новая глава — 2027', text: 'На этом заканчивается только эта глава. Пусть 2027 год принесёт больше светлых дней, маленьких радостей и хороших моментов, которым однажды найдётся место на новых страницах.', isEnding: true }
+      { group: 'beginning', date: '10.05.2025', title: 'Первая прогулка', subtitle: 'первая прогулка', text: 'Здесь начинается наша история — с первой прогулки 10 мая 2025 года. Тогда это был просто день, который со временем стал началом целой цепочки воспоминаний.' },
+      { group: 'beginning', date: '31.05.2026', title: 'Снова встретились', subtitle: 'повторное знакомство', text: '31 мая 2026 года мы снова познакомились. После долгого перерыва общение постепенно вернулось — так началась новая глава.' },
+      { group: 'beginning', date: '17.06.2026', title: 'Первые найденные кадры', subtitle: 'первые кадры после встречи', text: '17 июня сохранились одни из первых фотографий после нашего повторного знакомства. Небольшие кадры, по которым теперь можно вспомнить, как всё постепенно складывалось.' },
+      { group: 'beginning', date: '09.07.2026', title: 'Твой день рождения', subtitle: 'за два дня до новой главы', text: 'В твой день рождения у меня уже была мысль предложить нам быть вместе. Я не стал торопить события — через два дня, 11 июля, мы начали отношения. Самого подарка на фото нет, зато этот день остался в памяти.' },
+      { group: 'beginning', date: '11.07.2026', title: 'Начало отношений', subtitle: 'дата, с которой всё началось', text: '11 июля 2026 года мы начали встречаться. Одна фотография с прогулки — небольшой кадр, который теперь отмечает начало этой главы.' },
+      { group: 'places', date: '20.07.2026', title: 'Поездка в Краснодар', subtitle: 'день в другом городе', text: 'Наша поездка в Краснодар — отдельная маленькая история. Дорога, новые места и впечатления, которые приятно перелистывать снова.' },
+      { group: 'dates', date: '23.08.2026', title: 'Мой день рождения', subtitle: 'мой день рождения', text: '23 августа мы провели мой день рождения вдвоём. Здесь сохранился не только этот день, но и небольшое видео — чтобы можно было вернуться к нему не только по фотографиям.' },
+      { group: 'places', date: '25.08.2026', title: 'Редкий Фуглер', subtitle: 'неожиданная находка', text: 'На одной из прогулок нам попался тот самый редкий Фуглер. Неожиданная находка, которую сложно было не запомнить.' },
+      { group: 'moments', date: '29.08.2026', title: 'Ещё один августовский день', subtitle: 'одна августовская деталь', text: 'Ещё один августовский кадр — маленькая вещь, которую я сделал тебе сам. Такие детали тоже заслуживают отдельной страницы.' },
+      { group: 'moments', date: '01.09.2026', title: 'Сентябрьская веточка', subtitle: 'маленькая деталь сентября', text: '1 сентября — небольшой отдельный момент. Иногда даже одна веточка и дата помогают сохранить настроение целого дня.' },
+      { group: 'places', date: '08.09.2026', title: 'Школьный день', subtitle: 'школьный день и смешные кадры', text: 'В тот день мы ходили по школе, ты набила мне тату, и мы успели сделать несколько забавных фотографий. Обычный день, который теперь узнаётся с первых кадров.' },
+      { group: 'dates', date: '12.09.2026', title: 'Фуглер-наггетс', subtitle: 'маленький подарок', text: 'В этот день мы купили тебе Фуглера-наггетса. Два кадра сохранили небольшую историю этого подарка.' },
+      { group: 'dates', date: '13.09.2026', title: 'Гепард с датой', subtitle: 'подарок с твоей датой', text: 'Гепард с твоей датой рождения — подарок, который остался сразу в двух кадрах: у тебя в руках и потом в сумке. Небольшая вещь, за которой сохранилась своя история.' },
+      { group: 'moments', date: '12.10.2026', title: 'Фото с банкой энергетика', subtitle: 'один октябрьский кадр', text: 'Фото с баночкой энергетика — простая деталь октября. Не каждое воспоминание должно быть большим: иногда достаточно одного кадра, чтобы вспомнить день.' },
+      { group: 'moments', date: '17.10.2026', title: 'Готовим онигири', subtitle: 'вечер на кухне', text: 'В тот вечер мы готовили онигири. Мне запомнился сам процесс и то, как обычный вечер на кухне превратился в отдельную историю.' },
+      { group: 'moments', date: '25.10.2026', title: 'Хачапури и магниты', subtitle: 'хачапури и магниты с хрюшками', text: 'Готовили хачапури, а потом рисовали парные магниты с хрюшками. Получился вечер, в котором нашлось место и еде, и маленькому творчеству.' },
+      { group: 'moments', date: '22.11.2026', title: 'Тихий вечер', subtitle: 'рисунок, который менялся', text: 'Ты уснула, а до этого мы вместе рисовали картину, меняясь ею каждые пять минут. У неё получилось несколько разных настроений — и всё это осталось в одном рисунке.' },
+      { group: 'moments', date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместный зимний кадр', text: 'Совместное фото и твоя новогодняя шапочка. Один из тех кадров, где вся история помещается в одну маленькую деталь.' },
+      { group: 'dates', date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя. Небольшой зимний знак, который захотелось сохранить отдельной страницей.' },
+      { group: 'dates', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'сердце, сделанное из снега', text: 'Сделал сердце из снега и хотел подарить его тебе. Ещё один маленький зимний жест, который теперь остался здесь.' },
+      { group: 'ending', date: '31.12.2026', title: 'Продолжение следует…', subtitle: 'новая глава — 2027', text: 'Эта глава заканчивается здесь, но календарь продолжается. Пусть в 2027 году будет больше спокойных, светлых дней, маленьких радостей и моментов, которые однажды тоже захочется сохранить.', isEnding: true }
     ];
 
     const bookPagesRoot = document.getElementById('book-pages');
@@ -8037,7 +8333,15 @@
       const marginNote = document.createElement('div');
       marginNote.className = 'book-handwritten-note';
       marginNote.setAttribute('aria-hidden', 'true');
-      marginNote.textContent = ['оставить на память','один из наших дней','маленькая история','хочется сохранить'][index % 4];
+      marginNote.textContent = [
+        'с первой страницы', 'снова на одной странице', 'лето в нескольких кадрах',
+        'день перед новой главой', 'дата, с которой всё началось', 'дорога и впечатления',
+        'этот день в деталях', 'неожиданная находка', 'августовская мелочь',
+        'память о сентябре', 'школьная история', 'маленький подарок',
+        'вещь со своей историей', 'деталь одного дня', 'вечер на кухне',
+        'сделано своими руками', 'рисунок на двоих', 'первые зимние детали',
+        'на снегу осталось', 'маленькое зимнее сердце', 'место для продолжения'
+      ][index] || 'на память';
 
       const dateSeal = document.createElement('span');
       dateSeal.className = 'book-date-seal';
@@ -8145,7 +8449,7 @@
         bookReadingProgress.setAttribute('aria-valuenow', String(readingPercent));
         bookReadingProgress.setAttribute('aria-valuetext', readingPercent + '% прочитано');
       }
-      bookPrev.disabled = bookSpreadIndex === 0;
+      bookPrev.disabled = false;
       // At the last page, the forward control opens the back cover instead of being disabled.
       bookNext.disabled = false;
       bookStage.classList.toggle('book-at-start', bookSpreadIndex === 0);
@@ -8293,13 +8597,25 @@
         bookClose.disabled = false;
       }
       sheet.addEventListener('animationend', finishFlip);
-      fallbackTimer = window.setTimeout(function () { finishFlip(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1280);
+      fallbackTimer = window.setTimeout(function () { finishFlip(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1120);
     }
     function closeBook() {
       if (!bookOpened || bookIsTurning) return;
       bookIsTurning = true;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // If the back cover is showing, put the last page back underneath before closing.
+      if (bookBackCover.classList.contains('is-visible')) {
+        bookBackCover.classList.remove('is-visible');
+        bookSpread.style.display = '';
+        showBookSpread(bookSpreadTotal() - 1, false);
+      }
+
+      bookPrev.disabled = true;
+      bookNext.disabled = true;
       bookClose.disabled = true;
       bookStage.classList.add('is-closing');
+
       window.setTimeout(function () {
         bookStage.classList.remove('is-open', 'is-closing', 'is-opening-spread', 'turning-forward', 'turning-back');
         bookBackCover.classList.remove('is-visible');
@@ -8309,8 +8625,10 @@
         bookOpened = false;
         bookIsTurning = false;
         bookClose.disabled = false;
+        bookPrev.disabled = false;
+        bookNext.disabled = false;
         bookHint.textContent = 'Книга закрыта. Нажми на обложку, чтобы продолжить чтение.';
-      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1080);
+      }, reducedMotion ? 0 : 1120);
     }
 
     bookCover.addEventListener('click', function () {
@@ -8334,11 +8652,11 @@
     bookClose.addEventListener('click', closeBook);
 
     const bookGroupTitles = {
-      beginning: 'С самого начала',
-      places: 'Прогулки и поездки',
-      dates: 'Особенные даты',
-      moments: 'Маленькие моменты',
-      ending: 'Последняя страница'
+      beginning: 'Первые страницы',
+      places: 'Дороги и прогулки',
+      dates: 'Даты, которые помним',
+      moments: 'Повседневные истории',
+      ending: 'Новая глава'
     };
     let bookContentsReturnFocus = null;
     function buildBookContents() {
