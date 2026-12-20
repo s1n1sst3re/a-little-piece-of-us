@@ -3418,6 +3418,7 @@
     ];
 
     const bookPagesRoot = document.getElementById('book-pages');
+    const bookSpread = document.getElementById('book-spread');
     const bookStage = document.getElementById('memory-book-stage');
     const bookCover = document.getElementById('book-open');
     const bookControls = document.getElementById('book-controls');
@@ -3614,6 +3615,8 @@
       bookClose.disabled = true;
 
       let spreadUpdated = false;
+      let flipFinished = false;
+      let fallbackTimer = 0;
       const updateAtMiddle = window.setTimeout(function () {
         bookSpreadIndex = next;
         showBookSpread(direction, true);
@@ -3621,8 +3624,10 @@
       }, 360);
 
       function finishFlip(event) {
-        if (event && event.target !== sheet) return;
+        if ((event && event.target !== sheet) || flipFinished) return;
+        flipFinished = true;
         window.clearTimeout(updateAtMiddle);
+        window.clearTimeout(fallbackTimer);
         if (!spreadUpdated) {
           bookSpreadIndex = next;
           showBookSpread(direction, true);
@@ -3633,7 +3638,7 @@
         bookClose.disabled = false;
       }
       sheet.addEventListener('animationend', finishFlip);
-      window.setTimeout(function () { finishFlip(); }, 820);
+      fallbackTimer = window.setTimeout(function () { finishFlip(); }, 820);
     }
 
     function closeBook() {
