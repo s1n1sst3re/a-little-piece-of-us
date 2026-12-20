@@ -2046,6 +2046,118 @@
       .final-elf { width: min(68vw, 220px); }
     }
 
+
+    /* Footer keepsake: the elf sits on the footer edge; the memory is a Polaroid. */
+    .final-scene { padding-bottom: 112px; }
+    .final-elf { display: none !important; }
+    .footer {
+      position: relative;
+      isolation: isolate;
+      min-height: 230px;
+      padding: 145px 24px 24px;
+      display: block;
+      overflow: visible;
+      border-top: 1px solid rgba(218,204,157,.12);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(37,82,52,.16), transparent 44%),
+        linear-gradient(180deg, #100e0d 0%, #0b090d 100%);
+      box-sizing: border-box;
+    }
+    .footer-elf {
+      position: absolute;
+      z-index: 3;
+      left: clamp(12px, 4vw, 48px);
+      top: -146px;
+      display: block;
+      width: clamp(145px, 18vw, 208px);
+      max-width: none;
+      height: auto;
+      margin: 0;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,.42));
+      pointer-events: none;
+    }
+    .footer-polaroid {
+      position: absolute;
+      z-index: 2;
+      top: -104px;
+      right: clamp(16px, 5vw, 62px);
+      width: clamp(138px, 16vw, 184px);
+      margin: 0;
+      padding: 9px 9px 23px;
+      background: #eee6d6;
+      box-shadow: 0 12px 30px rgba(0,0,0,.42), 0 2px 5px rgba(255,255,255,.12);
+      transform: rotate(3deg);
+      box-sizing: border-box;
+    }
+    .footer-polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.5 / 1;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: saturate(.88) sepia(.06);
+    }
+    .footer-polaroid figcaption {
+      margin-top: 9px;
+      color: #514638;
+      font: .68rem/1.2 var(--serif);
+      letter-spacing: .04em;
+      text-align: center;
+    }
+    .footer-copy {
+      position: absolute;
+      left: 50%;
+      bottom: 23px;
+      z-index: 1;
+      width: min(48vw, 450px);
+      transform: translateX(-50%);
+      color: rgba(209,198,178,.57);
+      font-size: .58rem;
+      line-height: 1.7;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .footer-heart {
+      display: block;
+      margin-bottom: 8px;
+      color: #d8bd7d;
+      font-size: .95rem;
+    }
+    @media (max-width: 760px) {
+      .final-scene { padding-bottom: 104px; }
+      .footer {
+        min-height: 190px;
+        padding: 122px 12px 22px;
+      }
+      .footer-elf {
+        left: 8px;
+        top: -103px;
+        width: clamp(116px, 34vw, 148px);
+      }
+      .footer-polaroid {
+        top: -87px;
+        right: 12px;
+        width: clamp(112px, 34vw, 140px);
+        padding: 7px 7px 18px;
+      }
+      .footer-polaroid figcaption { margin-top: 7px; font-size: .59rem; }
+      .footer-copy {
+        bottom: 18px;
+        width: min(58vw, 260px);
+        font-size: .49rem;
+        letter-spacing: .11em;
+      }
+      .footer-heart { margin-bottom: 5px; font-size: .85rem; }
+    }
+    @media (max-width: 390px) {
+      .footer { min-height: 180px; padding-top: 112px; }
+      .footer-elf { top: -96px; width: 120px; left: 5px; }
+      .footer-polaroid { top: -80px; right: 8px; width: 112px; }
+      .footer-copy { width: 58vw; font-size: .45rem; letter-spacing: .08em; }
+    }
+
   </style>
 </head>
 <body>
@@ -2189,15 +2301,21 @@
         <div class="final-kicker">a little christmas keepsake</div>
         <h2>Пусть новый год принесёт чудеса</h2>
         <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний - с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
-        <img class="final-elf" src="./assets/photos/pixelphoto.png" alt="Захар в костюме новогоднего эльфа" loading="lazy" decoding="async">
         <span class="final-date">С теплом, Захар · 2027</span>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span class="footer-heart">✦</span>
-    A LITTLE PIECE OF US · a tiny archive of memories
+    <img class="footer-elf" src="./assets/photos/pixelphoto.png" alt="Захар в костюме новогоднего эльфа" loading="lazy" decoding="async">
+    <figure class="footer-polaroid">
+      <img src="./assets/photos/8september2026 2.jpg" alt="Захар и Арина вместе 8 сентября 2026 года" loading="lazy" decoding="async">
+      <figcaption>8 сентября 2026</figcaption>
+    </figure>
+    <div class="footer-copy">
+      <span class="footer-heart">✦</span>
+      A LITTLE PIECE OF US · a tiny archive of memories
+    </div>
   </footer>
 
   <script>
