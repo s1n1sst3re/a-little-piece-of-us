@@ -3592,6 +3592,16 @@
         height:23px !important;
       }
     }
+    /* MOBILE BOOK: reverse swipes must hinge from the opposite edge. */
+    @media (max-width:760px) {
+      .book-flip-sheet.flip-mobile.flip-backward {
+        transform-origin:right center !important;
+      }
+      .book-flip-sheet.flip-mobile.flip-forward {
+        transform-origin:left center !important;
+      }
+    }
+
     @media (prefers-reduced-motion:reduce) {
       .footer-elf,.footer-pup,.final-letter-card,.footer:before,.footer-heart,
       .book-cover-ornament,.book-archive-stamp {
