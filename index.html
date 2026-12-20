@@ -12,6 +12,7 @@
   <meta name="description" content="Небольшой архив тёплых воспоминаний.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -43,6 +44,13 @@
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
+    #ambient-static {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      opacity: .045; mix-blend-mode: screen; color: var(--pink);
+    }
+    #ambient-static ascii-art { display: block; width: 100%; height: 100%; }
+    #snowfall { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    main, footer { position: relative; z-index: 2; }
     .entry-gate {
       min-height: 100svh; display: grid; place-content: center; text-align: center;
       padding: 28px; background: radial-gradient(ellipse at 50% 42%, rgba(166,56,111,.18), transparent 30rem), var(--bg);
@@ -146,15 +154,9 @@
       filter: blur(36px);
       border-radius: 50%;
     }
-    #ascii-heart {
-      position: relative;
-      margin: 0;
-      color: var(--hot);
-      font: 700 13px/1.05 ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: pre;
-      text-shadow: 0 0 22px rgba(255,79,154,.5);
-      transform-origin: center;
-      transition: transform .42s ease, opacity .42s ease;
+    .ascii-heart {
+      display: block; position: relative; width: min(100%, 340px); height: 175px; margin: auto;
+      color: var(--hot); filter: drop-shadow(0 0 16px rgba(255,79,154,.48));
     }
     h1 {
       margin: 0;
@@ -384,23 +386,15 @@
       background: radial-gradient(ellipse at 50% 65%, rgba(95,55,96,.19), transparent 55%);
     }
     .winter-tree {
-      margin: 28px auto;
-      color: var(--soft);
-      font: 13px/1.16 ui-monospace, monospace;
-      white-space: pre;
-      text-shadow: 0 0 18px rgba(242,138,185,.24);
-      animation: tree-glow 4s ease-in-out infinite alternate;
+      display: block; width: min(100%, 540px); height: 370px; margin: 28px auto;
+      color: var(--soft); filter: drop-shadow(0 0 18px rgba(242,138,185,.25));
     }
-    @keyframes tree-glow { from { opacity: .75; } to { opacity: 1; text-shadow: 0 0 28px rgba(242,138,185,.45); } }
     .winter-copy { max-width: 490px; margin: auto; color: var(--muted); font: 1rem/1.8 var(--serif); }
-    .snow {
-      position: absolute;
-      top: -20px;
-      color: rgba(255,255,255,.55);
-      pointer-events: none;
-      animation: fall linear infinite;
+    .snowflake {
+      position: absolute; top: -16px; color: rgba(255,255,255,.56); pointer-events: none;
+      text-shadow: 0 0 9px rgba(255,255,255,.25); animation: fall linear infinite;
     }
-    @keyframes fall { to { transform: translate3d(35px, 110vh, 0) rotate(180deg); opacity: .05; } }
+    @keyframes fall { to { transform: translate3d(34px, 112vh, 0) rotate(180deg); opacity: .04; } }
     .footer {
       padding: 40px 24px 52px;
       text-align: center;
@@ -416,7 +410,8 @@
       .nav a { font-size: .59rem; letter-spacing: .07em; }
       .brand { font-size: .57rem; letter-spacing: .16em; }
       .hero { min-height: 780px; min-height: 94svh; padding-top: 110px; }
-      .heart-stage { margin-top: 45px; }
+      .heart-stage { margin-top: 45px; width: min(100%, 330px); }
+      .ascii-heart { height: 155px; }
       .hero-copy { font-size: .97rem; }
       .section { width: min(100% - 34px, 600px); padding: 82px 0; }
       .section-head { margin-bottom: 38px; }
@@ -436,7 +431,7 @@
       .photo-placeholder { min-height: 170px; padding: 14px; }
       .photo-name { font-size: 1.08rem; }
       .winter { padding: 86px 15px 95px; }
-      .winter-tree { font-size: 11px; }
+      .winter-tree { height: 305px; }
     }
     @media (max-width: 390px) {
       .nav { gap: 9px; }
@@ -446,14 +441,18 @@
       .memory-detail { margin-left: 90px; }
       .gallery-grid { grid-template-columns: 1fr 1fr; }
       .photo-placeholder { min-height: 150px; }
+      .winter-tree { height: 275px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .snowflake { animation: none !important; opacity: .14; }
     }
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div id="ambient-static" aria-hidden="true"><ascii-art piece="tv-static" look="dots" size="7" speed="0.55" mono></ascii-art></div>
+  <div id="snowfall" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="На главную">A little piece of us</a>
     <nav class="nav" aria-label="Навигация">
@@ -471,13 +470,7 @@
       <span class="star" style="top:74%;right:19%;font-size:14px;animation-delay:-.5s">✧</span>
       <div class="hero-inner">
         <div class="eyebrow">a collection of little moments</div>
-        <div class="heart-stage"><pre id="ascii-heart" aria-label="Анимированное ASCII-сердце">  **   **
- ****** ******
-**************
- ************
-  **********
-    ******
-      **</pre></div>
+        <div class="heart-stage"><ascii-art class="ascii-heart" piece="valentine-hearts" look="dots" size="8" speed="1"></ascii-art></div>
         <h1 id="main-title">A LITTLE <span>PIECE OF US</span></h1>
         <p class="hero-copy">Здесь собраны маленькие моменты, которые однажды стали важными. Без громких обещаний. Просто память о хороших днях.</p>
         <div class="hero-actions">
@@ -530,17 +523,7 @@
     <section class="winter" id="winter">
       <div class="section-kicker">chapter three · winter memories</div>
       <h2>Тихая зимняя сказка</h2>
-      <pre class="winter-tree" aria-label="Рождественская ASCII-ёлка">              ✦
-             /\
-            /♡ \
-           /  ✧ \
-          / ♡   ♡\
-         /   ✦    \
-        / ♡     ♡  \
-       /_____✧______\
-             ||
-             ||
-        *  *  *  *  *</pre>
+      <ascii-art class="winter-tree" piece="christmas-tree" look="dots" size="9" speed="1"></ascii-art>
       <p class="winter-copy">Пусть здесь останутся снег, огоньки и несколько тёплых воспоминаний среди холодных дней.</p>
     </section>
   </main>
@@ -600,29 +583,20 @@
       timeline.appendChild(article);
     });
 
-    const heartFrames = [
-      '  **   **  \n ****** ****** \n***************\n ************* \n  ***********  \n    *******    \n      ***      \n       *       ',
-      '   **     **   \n  ****** ******  \n *****************\n  *************** \n   *************  \n     *********    \n       *****      \n         *        ',
-      '  **   **  \n ****** ****** \n***************\n ************* \n  ***********  \n    *******    \n      ***      \n       *       '
-    ];
-    let frame = 0;
-    const heart = document.getElementById('ascii-heart');
-    setInterval(function () {
-      frame = (frame + 1) % heartFrames.length;
-      heart.style.transform = frame === 1 ? 'scale(1.08)' : 'scale(1)';
-      heart.style.opacity = frame === 1 ? '.88' : '1';
-      heart.textContent = heartFrames[frame];
-    }, 850);
-
-    for (let i = 0; i < 22; i++) {
-      const flake = document.createElement('span');
-      flake.className = 'snow';
-      flake.textContent = i % 4 === 0 ? '✧' : '·';
-      flake.style.left = (Math.random() * 100) + '%';
-      flake.style.animationDuration = (9 + Math.random() * 13) + 's';
-      flake.style.animationDelay = (-Math.random() * 18) + 's';
-      flake.style.fontSize = (8 + Math.random() * 9) + 'px';
-      document.getElementById('winter').appendChild(flake);
+    const snowLayer = document.getElementById('snowfall');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (snowLayer && !reducedMotion) {
+      for (let i = 0; i < 38; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = i % 8 === 0 ? '✧' : (i % 5 === 0 ? '❄' : '·');
+        flake.style.left = (Math.random() * 100) + '%';
+        flake.style.animationDuration = (13 + Math.random() * 15) + 's';
+        flake.style.animationDelay = (-Math.random() * 24) + 's';
+        flake.style.fontSize = (7 + Math.random() * 10) + 'px';
+        flake.style.opacity = (0.25 + Math.random() * 0.55).toFixed(2);
+        snowLayer.appendChild(flake);
+      }
     }
 
     const photoFiles = ["Чляя Влвыл - загруженное (13).jpg","Чляя Влвыл - Ми💗.jpg","Чляя Влвыл - photo_1_2026-12-20_17-20-18.jpg","Чляя Влвыл - photo_1_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_1_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_1_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_2_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_2_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_2_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_2_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_3_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_3_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_3_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_3_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_4_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_4_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_4_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_4_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_5_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_5_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_5_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_5_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_6_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_6_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_6_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_6_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_7_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_7_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_7_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_7_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_8_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_8_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_8_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_8_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_9_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_9_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_9_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_9_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_10_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_10_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_10_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_10_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_11_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_12_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_13_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_14_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_15_2026-12-20_17-25-03.jpg"];
