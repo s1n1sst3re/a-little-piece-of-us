@@ -7011,7 +7011,13 @@
       .ambient-bokeh i { opacity: .28; }
     }
 
-  </style>
+  
+    /* On phones, reverse page turns hinge on the opposite edge so the leaf travels back to the right. */
+    @media (max-width: 760px) {
+      .book-flip-sheet.flip-mobile.flip-forward { transform-origin: left center; }
+      .book-flip-sheet.flip-mobile.flip-backward { transform-origin: right center; }
+    }
+</style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -7707,22 +7713,38 @@
       else if (event.clientX > rect.right - rect.width * .28) turnBook(1);
     });
     let bookTouchStartX = 0;
+    let bookTouchIdentifier = null;
     let bookTouchCanTurn = false;
+    function resetBookTouch() {
+      bookTouchIdentifier = null;
+      bookTouchCanTurn = false;
+    }
     bookStage.addEventListener('touchstart', function (event) {
-      if (event.touches && event.touches.length === 1) {
-        bookTouchStartX = event.touches[0].clientX;
-        bookTouchCanTurn = !event.target.closest('.memory-photo-button, .memory-video, video, .book-controls, button');
+      if (!event.touches || event.touches.length !== 1) {
+        resetBookTouch();
+        return;
       }
+      const touch = event.touches[0];
+      bookTouchStartX = touch.clientX;
+      bookTouchIdentifier = touch.identifier;
+      bookTouchCanTurn = !event.target.closest('.memory-photo-button, .memory-video, video, .book-controls, button');
     }, { passive: true });
     bookStage.addEventListener('touchend', function (event) {
       if (!bookOpened || !bookTouchCanTurn || !event.changedTouches || !event.changedTouches.length) {
-        bookTouchCanTurn = false;
+        resetBookTouch();
         return;
       }
-      bookTouchCanTurn = false;
-      const delta = event.changedTouches[0].clientX - bookTouchStartX;
-      if (Math.abs(delta) > 48) turnBook(delta < 0 ? 1 : -1);
+      const touch = Array.from(event.changedTouches).find(function (item) {
+        return item.identifier === bookTouchIdentifier;
+      });
+      if (!touch) return;
+      const swipeDistance = touch.clientX - bookTouchStartX;
+      resetBookTouch();
+      // Finger moves left: advance to the next page. Finger moves right: return to the previous page.
+      if (swipeDistance < -48) turnBook(1);
+      else if (swipeDistance > 48) turnBook(-1);
     }, { passive: true });
+    bookStage.addEventListener('touchcancel', resetBookTouch, { passive: true });
     document.addEventListener('keydown', function (event) {
       if (!bookOpened || lightbox.classList.contains('open') || bookContents.classList.contains('open')) return;
       if (event.key === 'Escape') closeBook();
