@@ -352,6 +352,21 @@
     .photo-number { color: var(--pink); font-size: .62rem; letter-spacing: .2em; }
     .photo-name { position: relative; z-index: 1; font: 1.25rem var(--serif); }
     .photo-note { position: relative; z-index: 1; margin-top: 6px; color: var(--muted); font-size: .7rem; }
+    .photo-card {
+      min-width: 0; min-height: 230px; aspect-ratio: 4 / 5; position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(145deg, #261823, #100d13);
+      display: block; isolation: isolate;
+    }
+    .photo-card img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .6s ease, opacity .3s ease; }
+    .photo-card:hover img { transform: scale(1.035); }
+    .photo-card:after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(8,6,10,.78)); pointer-events: none; }
+    .photo-label { position: absolute; z-index: 1; bottom: 15px; left: 16px; color: #fff3f8; font: 1rem var(--serif); }
+    .photo-card.missing { display: grid; place-items: center; padding: 18px; }
+    .photo-card.missing:after { display: none; }
+    .photo-missing { color: var(--muted); text-align: center; font: .85rem/1.6 var(--serif); }
+    .video-wrap { margin: 28px auto 0; max-width: 700px; padding: 17px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .video-wrap video { display: block; width: 100%; max-height: 420px; background: #08070a; }
+    .video-note { margin: 11px 0 0; color: var(--muted); text-align: center; font-size: .72rem; }
     .gallery-note {
       margin: 24px auto 0;
       max-width: 600px;
@@ -501,15 +516,14 @@
           <h2>Галерея мгновений</h2>
           <p class="section-desc">Небольшие кадры из разных дней — прогулки, поездки, подарки и просто моменты.</p>
         </div>
-        <div class="gallery-grid">
-          <div class="photo-placeholder"><span class="photo-number">01 / WALKS</span><div><div class="photo-name">Прогулки</div><div class="photo-note">первые кадры и знакомые места</div></div></div>
-          <div class="photo-placeholder"><span class="photo-number">02 / KRASNODAR</span><div><div class="photo-name">Краснодар</div><div class="photo-note">день маленького путешествия</div></div></div>
-          <div class="photo-placeholder"><span class="photo-number">03 / SUMMER</span><div><div class="photo-name">Лето</div><div class="photo-note">августовские воспоминания</div></div></div>
-          <div class="photo-placeholder"><span class="photo-number">04 / DETAILS</span><div><div class="photo-name">Мелочи</div><div class="photo-note">подарки, игрушки и смешные детали</div></div></div>
-          <div class="photo-placeholder"><span class="photo-number">05 / COOKING</span><div><div class="photo-name">На кухне</div><div class="photo-note">онигири, хачапури и магниты</div></div></div>
-          <div class="photo-placeholder"><span class="photo-number">06 / WINTER</span><div><div class="photo-name">Зима</div><div class="photo-note">снег, огоньки и последние кадры года</div></div></div>
+        <div class="gallery-grid" id="photo-grid" aria-live="polite"></div>
+        <div class="video-wrap">
+          <video id="birthday-video" controls playsinline preload="metadata">
+            <source src="assets/video/%D0%A7%D0%BB%D1%8F%D1%8F%20%D0%92%D0%BB%D0%B2%D1%8B%D0%BB%20-%20IMG_2909.MP4" type="video/mp4">
+          </video>
+          <p class="video-note" id="video-note">Видео из одного из летних дней.</p>
         </div>
-        <p class="gallery-note">Эта галерея станет фотоколлекцией, когда кадры будут разложены по местам. Пока здесь оставлены аккуратные места для них.</p>
+        <p class="gallery-note">Кадры показываются в порядке имён файлов, а не по дате съёмки. Когда исходные фотографии будут добавлены в папку сайта, они появятся здесь автоматически.</p>Эта галерея станет фотоколлекцией, когда кадры будут разложены по местам. Пока здесь оставлены аккуратные места для них.</p>
       </div>
     </section>
 
@@ -610,6 +624,38 @@
       flake.style.fontSize = (8 + Math.random() * 9) + 'px';
       document.getElementById('winter').appendChild(flake);
     }
+
+    const photoFiles = ["Чляя Влвыл - загруженное (13).jpg","Чляя Влвыл - Ми💗.jpg","Чляя Влвыл - photo_1_2026-12-20_17-20-18.jpg","Чляя Влвыл - photo_1_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_1_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_1_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_2_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_2_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_2_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_2_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_3_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_3_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_3_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_3_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_4_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_4_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_4_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_4_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_5_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_5_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_5_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_5_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_6_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_6_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_6_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_6_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_7_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_7_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_7_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_7_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_8_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_8_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_8_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_8_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_9_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_9_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_9_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_9_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_10_2026-12-20_17-20-19.jpg","Чляя Влвыл - photo_10_2026-12-20_17-21-36.jpg","Чляя Влвыл - photo_10_2026-12-20_17-23-01.jpg","Чляя Влвыл - photo_10_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_11_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_12_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_13_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_14_2026-12-20_17-25-03.jpg","Чляя Влвыл - photo_15_2026-12-20_17-25-03.jpg"];
+    const photoGrid = document.getElementById('photo-grid');
+    photoFiles.forEach(function (name, index) {
+      const card = document.createElement('a');
+      card.className = 'photo-card missing';
+      card.href = 'assets/photos/' + encodeURIComponent(name);
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      const image = document.createElement('img');
+      image.loading = 'lazy';
+      image.alt = 'Фотография из архива, кадр ' + String(index + 1).padStart(2, '0');
+      image.src = 'assets/photos/' + encodeURIComponent(name);
+      image.addEventListener('load', function () { card.classList.remove('missing'); });
+      image.addEventListener('error', function () {
+        image.remove();
+        const fallback = document.createElement('span');
+        fallback.className = 'photo-missing';
+        fallback.textContent = 'Кадр ' + String(index + 1).padStart(2, '0') + ' — добавим из архива';
+        card.appendChild(fallback);
+      });
+      const label = document.createElement('span');
+      label.className = 'photo-label';
+      label.textContent = 'Кадр ' + String(index + 1).padStart(2, '0');
+      card.appendChild(image);
+      card.appendChild(label);
+      photoGrid.appendChild(card);
+    });
+    const birthdayVideo = document.getElementById('birthday-video');
+    const videoNote = document.getElementById('video-note');
+    birthdayVideo.addEventListener('error', function () { videoNote.textContent = 'Видео появится после добавления файла в assets/video/.'; });
+    birthdayVideo.addEventListener('loadedmetadata', function () { videoNote.textContent = '23 августа 2026 · день рождения'; });
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', function () {
