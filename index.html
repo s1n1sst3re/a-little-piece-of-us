@@ -2768,6 +2768,10 @@
       box-shadow:0 28px 70px rgba(0,0,0,.45), inset 0 0 35px rgba(0,0,0,.45);
       transform-style:preserve-3d;
     }
+    .book-stage.is-opening .book-cover { transform:rotateY(-102deg); opacity:0; }
+    .book-stage.is-opening .book-cover-wrap { pointer-events:none; }
+    .book-page .memory-detail.has-many-photos .memory-photo-shelf { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .book-page .memory-detail.has-many-photos .memory-photo-button { height:105px; padding:5px 5px 21px; }
     .book-stage.is-open .book-cover-wrap { display:none; }
     .book-stage.is-open .book-spread { display:block; animation:bookReveal .75s cubic-bezier(.2,.7,.2,1) both; }
     @keyframes bookReveal { from { opacity:0; transform:rotateY(-8deg) translateY(12px); } to { opacity:1; transform:rotateY(0) translateY(0); } }
@@ -3183,11 +3187,17 @@
     }
 
     bookCover.addEventListener('click', function () {
+      if (bookOpened) return;
       bookOpened = true;
-      bookStage.classList.add('is-open');
-      bookControls.hidden = false;
-      bookHint.textContent = 'Перелистывай книгу стрелками или свайпом';
-      showBookSpread(1);
+      bookCover.disabled = true;
+      bookStage.classList.add('is-opening');
+      window.setTimeout(function () {
+        bookStage.classList.remove('is-opening');
+        bookStage.classList.add('is-open');
+        bookControls.hidden = false;
+        bookHint.textContent = 'Перелистывай книгу стрелками или свайпом';
+        showBookSpread(1);
+      }, 620);
     });
     bookPrev.addEventListener('click', function () { turnBook(-1); });
     bookNext.addEventListener('click', function () { turnBook(1); });
@@ -3443,6 +3453,7 @@
           const article = document.querySelector('[data-memory-date="' + memory.date + '"]');
           const detail = article && article.querySelector('.memory-detail');
           if (detail) {
+            if (photos.length > 4) detail.classList.add('has-many-photos');
             const shelf = document.createElement('div');
             shelf.className = 'memory-photo-shelf';
             shelf.setAttribute('aria-label', 'Фотографии: ' + memory.title);
