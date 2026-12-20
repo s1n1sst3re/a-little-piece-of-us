@@ -1096,6 +1096,341 @@
       .memory-photo-button, .tree-ornament { opacity: 1; transform: none; }
     }
 
+  
+    /* MONTHLY MEMORY TREE */
+    .tree-connector { height: 54px; }
+    .tree-connector path { stroke-dasharray: 3 6; }
+    .tree-branches { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 27px 22px; }
+    .tree-branch {
+      padding: 0 9px 18px;
+      border-top: 1px solid rgba(248,199,220,.16);
+      border-radius: 0 0 14px 14px;
+    }
+    .tree-branch:before {
+      top: -7px;
+      left: 50%;
+      width: 13px;
+      height: 13px;
+      border: 1px solid rgba(242,138,185,.7);
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 0 0 13px rgba(255,79,154,.25);
+      transform: translateX(-50%);
+    }
+    .branch-heading { min-height: 88px; padding-top: 17px; }
+    .branch-title { font-size: 1.35rem; }
+    .branch-range { text-transform: lowercase; }
+    .branch-moments { gap: 10px; }
+    .tree-tail { margin-top: 37px; }
+
+    /* SUBTLE 35MM FILM LOOK — the photos remain clear and recognizable */
+    .memory-photo-button {
+      border: 5px solid rgba(15,10,14,.92);
+      border-radius: 4px;
+      background: #100c10;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2), 0 0 0 1px rgba(248,199,220,.22);
+    }
+    .memory-photo-button img {
+      filter: sepia(.13) saturate(.9) contrast(1.035);
+    }
+    .memory-photo-button:before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 5px 0;
+      pointer-events: none;
+      opacity: .48;
+      background:
+        repeating-linear-gradient(to bottom, rgba(255,231,211,.88) 0 5px, transparent 5px 17px) left 1px top / 3px 100% no-repeat,
+        repeating-linear-gradient(to bottom, rgba(255,231,211,.88) 0 5px, transparent 5px 17px) right 1px top / 3px 100% no-repeat,
+        linear-gradient(90deg, rgba(12,7,10,.16), transparent 16%, transparent 84%, rgba(12,7,10,.16));
+    }
+    .film-stamp {
+      position: absolute;
+      z-index: 3;
+      right: 9px;
+      bottom: 8px;
+      color: rgba(255,242,231,.9);
+      font: 600 .48rem ui-monospace, monospace;
+      letter-spacing: .16em;
+      text-shadow: 0 1px 5px rgba(0,0,0,.75);
+      pointer-events: none;
+    }
+    .lightbox-figure img {
+      filter: drop-shadow(0 14px 48px rgba(0,0,0,.35)) sepia(.07) saturate(.94) contrast(1.02);
+    }
+
+    /* INTERACTIVE ENVELOPE */
+    .letter-section {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 72%, rgba(128,65,108,.13), transparent 52%);
+    }
+    .letter-section .section { padding-top: 92px; padding-bottom: 105px; }
+    .letter-stage {
+      display: grid;
+      justify-items: center;
+      gap: 25px;
+      width: min(100%, 540px);
+      margin: 0 auto;
+      perspective: 1000px;
+    }
+    .envelope-art {
+      position: relative;
+      width: min(82vw, 350px);
+      height: 224px;
+      isolation: isolate;
+      filter: drop-shadow(0 22px 35px rgba(0,0,0,.26));
+      transition: transform .45s ease;
+    }
+    .envelope-art:hover { transform: translateY(-4px); }
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(248,199,220,.46);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f3c4d6, #bd829f);
+      box-shadow: inset 0 0 35px rgba(255,255,255,.25);
+    }
+    .envelope-letter-peek {
+      position: absolute;
+      z-index: 1;
+      left: 8%;
+      right: 8%;
+      bottom: 15px;
+      height: 83%;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      color: #b86c91;
+      background: linear-gradient(180deg, #fff8f4, #eadde0);
+      font: 2rem var(--serif);
+      transition: transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+    .envelope-front {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      border-radius: 12px;
+      background:
+        linear-gradient(33deg, transparent 49.5%, rgba(255,240,246,.32) 50%, transparent 50.7%),
+        linear-gradient(-33deg, transparent 49.5%, rgba(255,240,246,.32) 50%, transparent 50.7%),
+        linear-gradient(145deg, #e6acc3, #bd7898);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+    .envelope-flap {
+      position: absolute;
+      z-index: 4;
+      inset: 0 0 auto;
+      height: 67%;
+      border-radius: 11px 11px 0 0;
+      background: linear-gradient(160deg, #f8d7e3, #d697b4);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0;
+      backface-visibility: visible;
+      transition: transform .7s cubic-bezier(.2,.7,.2,1), z-index .01s linear .35s;
+    }
+    .envelope-art.open .envelope-flap {
+      z-index: 0;
+      transform: rotateX(180deg);
+    }
+    .envelope-art.open .envelope-letter-peek { transform: translateY(-76px); }
+    .envelope-open {
+      appearance: none;
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 12px;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: #fff7fb;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .envelope-seal {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(255,255,255,.68);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffb8d2, #c54483 75%);
+      box-shadow: 0 5px 18px rgba(104,27,64,.28), inset 0 0 0 4px rgba(255,255,255,.13);
+      color: #fff;
+      font: 1.8rem var(--serif);
+      text-shadow: 0 1px 8px rgba(89,15,51,.4);
+      transition: transform .35s ease;
+    }
+    .envelope-open:hover .envelope-seal { transform: scale(1.08) rotate(-8deg); }
+    .envelope-hint {
+      padding: 7px 12px;
+      border-radius: 30px;
+      color: #fff8fb;
+      background: rgba(75,28,51,.44);
+      font-size: .58rem;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      backdrop-filter: blur(7px);
+    }
+    .letter-paper {
+      width: min(100%, 460px);
+      padding: 32px 32px 25px;
+      border: 1px solid rgba(248,199,220,.36);
+      border-radius: 4px;
+      color: #4a3440;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 31px, rgba(143,102,120,.075) 31px 32px),
+        linear-gradient(135deg, #fffaf5, #f3e7e5);
+      box-shadow: 0 20px 55px rgba(0,0,0,.28);
+      transform-origin: top center;
+    }
+    .letter-paper[hidden] { display: none; }
+    .letter-paper.is-open { animation: letterUnfold .55s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes letterUnfold {
+      from { opacity: 0; transform: translateY(-15px) rotateX(-8deg) scale(.97); }
+      to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+    }
+    .letter-paper-top {
+      color: #a56a86;
+      font: .52rem ui-monospace, monospace;
+      letter-spacing: .22em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .letter-paper-heart {
+      margin: 17px 0 12px;
+      color: #c96b95;
+      font: 1.7rem var(--serif);
+      text-align: center;
+    }
+    .letter-paper p {
+      margin: 0 0 13px;
+      font: 1rem/1.82 var(--serif);
+    }
+    .letter-paper p:first-of-type { font-style: italic; }
+    .letter-paper .letter-signature {
+      margin-top: 19px;
+      color: #a45e80;
+      font: italic 1.4rem var(--serif);
+      text-align: right;
+    }
+    .letter-close {
+      display: block;
+      margin: 15px auto 0;
+      padding: 9px 16px;
+      border: 1px solid rgba(161,99,128,.34);
+      border-radius: 30px;
+      color: #8d5c74;
+      background: rgba(255,255,255,.3);
+      font-size: .56rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* LAST PAGE */
+    .final-scene {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 100px 24px;
+      border-top: 1px solid rgba(248,199,220,.1);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(153,64,116,.2), transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(73,42,91,.16), transparent 55%),
+        #0b090d;
+      text-align: center;
+      isolation: isolate;
+    }
+    .final-scene:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .18;
+      background-image: radial-gradient(circle, rgba(255,226,239,.9) 0 1px, transparent 1.6px);
+      background-size: 58px 58px;
+      mask-image: radial-gradient(ellipse at center, #000 0, transparent 76%);
+    }
+    .final-scene-inner { width: min(100%, 650px); }
+    .final-kicker {
+      color: var(--pink);
+      font-size: .57rem;
+      letter-spacing: .27em;
+      text-transform: uppercase;
+    }
+    .final-heart {
+      margin: 23px 0 15px;
+      color: var(--hot);
+      font: 2.8rem var(--serif);
+      text-shadow: 0 0 30px rgba(255,79,154,.42);
+      animation: finalPulse 3.8s ease-in-out infinite;
+    }
+    @keyframes finalPulse {
+      0%,100% { transform: scale(.94); opacity: .72; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .final-scene h2 {
+      margin: 0 0 18px;
+      font: 400 clamp(2.2rem, 6vw, 4.2rem)/1.08 var(--serif);
+    }
+    .final-scene p {
+      max-width: 485px;
+      margin: 0 auto;
+      color: var(--soft);
+      font: 1.13rem/1.8 var(--serif);
+    }
+    .final-date {
+      display: block;
+      margin-top: 35px;
+      color: rgba(169,155,168,.62);
+      font-size: .52rem;
+      letter-spacing: .2em;
+    }
+    .final-star { position: absolute; color: var(--soft); opacity: .58; animation: twinkle 3s ease-in-out infinite; }
+    .final-star-one { top: 22%; left: 18%; font-size: 15px; }
+    .final-star-two { top: 34%; right: 17%; font-size: 11px; animation-delay: -1.2s; }
+    .final-star-three { bottom: 23%; left: 27%; font-size: 9px; animation-delay: -.6s; }
+
+    @media (max-width: 900px) {
+      .tree-branches { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 13px; }
+    }
+    @media (max-width: 760px) {
+      .tree-branches { grid-template-columns: minmax(0,1fr); gap: 18px; }
+      .tree-branch { padding: 0 0 13px 18px; border: 0; }
+      .tree-branch:before { top: 19px; left: -21px; transform: none; }
+      .branch-heading { justify-items: start; text-align: left; min-height: 0; padding: 0 35px 13px 0; }
+      .branch-title { font-size: 1.28rem; }
+      .letter-section .section { padding: 75px 0 88px; }
+      .envelope-art { width: min(84vw, 330px); height: 210px; }
+      .letter-paper { padding: 27px 23px 22px; }
+      .final-scene { min-height: 540px; padding: 85px 20px; }
+      .final-scene p { font-size: 1rem; line-height: 1.72; }
+      .final-scene h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
+    }
+    @media (max-width: 390px) {
+      .nav { gap: 7px; }
+      .nav a { font-size: .47rem; }
+      .envelope-art { width: min(88vw, 300px); height: 190px; }
+      .letter-paper { padding: 24px 19px 19px; }
+      .letter-paper p { font-size: .94rem; }
+      .final-scene { min-height: 510px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .final-heart, .final-star, .envelope-art, .envelope-flap, .letter-paper {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1107,6 +1442,7 @@
     <nav class="nav" aria-label="Навигация">
       <a href="#memories">воспоминания</a>
       <a href="#winter">зима</a>
+      <a href="#letter">письмо</a>
     </nav>
   </header>
 
@@ -1130,9 +1466,9 @@
 
     <section class="section memory-section" id="memories">
       <div class="section-head">
-        <div class="section-kicker">chapter one · the memory tree</div>
-        <h2>Дерево воспоминаний</h2>
-        <p class="section-desc">Не список дат, а ветви одной истории. Нажми на веточку или дату, чтобы открыть историю и её кадры.</p>
+        <div class="section-kicker">chapter one · months of little moments</div>
+        <h2>Месяцы нашей истории</h2>
+        <p class="section-desc">Каждый месяц — отдельная глава. Открой его и выбери дату, чтобы вернуться к одному из моментов.</p>
       </div>
 
       <div class="memory-tree-wrap">
@@ -1141,13 +1477,13 @@
           <div class="tree-root-copy">
             <span class="tree-root-kicker">a little piece of us</span>
             <strong>НАША ИСТОРИЯ</strong>
-            <small>20 моментов, которые захотелось сохранить</small>
+            <small>9 месяцев · 20 моментов, которые захотелось сохранить</small>
           </div>
         </div>
 
         <div class="tree-connector" aria-hidden="true">
           <svg viewBox="0 0 1000 88" preserveAspectRatio="none">
-            <path d="M500 0 V25 M125 25 H875 M125 25 V88 M375 25 V88 M625 25 V88 M875 25 V88"/>
+            <path d="M500 0 V88"/>
           </svg>
         </div>
 
@@ -1181,6 +1517,52 @@
         <div class="tree-ornaments" id="tree-ornaments" aria-label="Фотографии-игрушки на ёлке"></div>
       </div>
       <p class="winter-copy">Пусть здесь останутся снег, огоньки и несколько тёплых воспоминаний среди холодных дней.</p>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="section">
+        <div class="section-head">
+          <div class="section-kicker">chapter four · a little note</div>
+          <h2>Небольшое письмо</h2>
+          <p class="section-desc">Некоторые слова приятнее оставить на бумаге. Нажми на конверт, чтобы открыть.</p>
+        </div>
+
+        <div class="letter-stage">
+          <div class="envelope-art" id="envelope-art">
+            <div class="envelope-back" aria-hidden="true"></div>
+            <div class="envelope-letter-peek" aria-hidden="true">♡</div>
+            <div class="envelope-front" aria-hidden="true"></div>
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <button class="envelope-open" id="letter-toggle" type="button" aria-expanded="false" aria-controls="letter-paper">
+              <span class="envelope-seal">♡</span>
+              <span class="envelope-hint">нажми, чтобы открыть</span>
+            </button>
+          </div>
+
+          <article class="letter-paper" id="letter-paper" hidden>
+            <div class="letter-paper-top">a little note · just for you</div>
+            <div class="letter-paper-heart">♡</div>
+            <p>Привет, Арина.</p>
+            <p>Я собрал здесь моменты, которые не хотелось терять: прогулки, поездки, подарки и самые обычные вечера. У каждого из них осталась своя маленькая история.</p>
+            <p>Спасибо тебе за всё хорошее, что было в этих днях. Пусть этот архив будет просто местом, куда можно заглянуть и улыбнуться, когда захочется.</p>
+            <p class="letter-signature">— Захар</p>
+            <button class="letter-close" id="letter-close" type="button">сложить письмо</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-scene" aria-label="Последняя страница">
+      <span class="final-star final-star-one" aria-hidden="true">✦</span>
+      <span class="final-star final-star-two" aria-hidden="true">✧</span>
+      <span class="final-star final-star-three" aria-hidden="true">✦</span>
+      <div class="final-scene-inner">
+        <div class="final-kicker">the last little page</div>
+        <div class="final-heart" aria-hidden="true">♡</div>
+        <h2>Пусть останется на память</h2>
+        <p>Это запоминающийся подарок от Захара — моей любимой Арине Тосебосе.</p>
+        <span class="final-date">A LITTLE PIECE OF US · 2026</span>
+      </div>
     </section>
   </main>
 
@@ -1218,39 +1600,61 @@
     ];
 
     const tree = document.getElementById('memory-tree');
-    const branchInfo = [
-      { id: 'beginning', title: 'Начало истории', range: 'май 2025 — июль 2026', number: '01', leaf: '✧' },
-      { id: 'places', title: 'Прогулки и поездки', range: 'места и маленькие приключения', number: '02', leaf: '✦' },
-      { id: 'dates', title: 'Даты и подарки', range: 'подарки и зимние знаки', number: '03', leaf: '♡' },
-      { id: 'moments', title: 'Тихие моменты', range: 'обычные дни с особыми деталями', number: '04', leaf: '❀' }
+    const monthNames = [
+      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
     ];
+    const monthGroupsMap = new Map();
 
-    branchInfo.forEach(function (branch) {
+    memories.forEach(function (item) {
+      const parts = item.date.split('.');
+      const month = parts[1];
+      const year = parts[2];
+      const key = year + '-' + month;
+      if (!monthGroupsMap.has(key)) monthGroupsMap.set(key, []);
+      monthGroupsMap.get(key).push(item);
+    });
+
+    const monthGroups = Array.from(monthGroupsMap.entries()).sort(function (a, b) {
+      return a[0].localeCompare(b[0]);
+    });
+
+    monthGroups.forEach(function (entry, monthIndex) {
+      const key = entry[0];
+      const monthMemories = entry[1];
+      const year = key.slice(0, 4);
+      const monthNumber = Number(key.slice(5, 7));
       const section = document.createElement('section');
       section.className = 'tree-branch';
-      section.setAttribute('aria-label', branch.title);
+      section.setAttribute('aria-label', monthNames[monthNumber - 1] + ' ' + year);
 
       const heading = document.createElement('div');
       heading.className = 'branch-heading';
+
       const number = document.createElement('span');
       number.className = 'branch-number';
-      number.textContent = branch.number + ' / 04';
+      number.textContent = String(monthIndex + 1).padStart(2, '0') + ' / ' + String(monthGroups.length).padStart(2, '0');
+
       const title = document.createElement('strong');
       title.className = 'branch-title';
-      title.textContent = branch.title;
+      title.textContent = monthNames[monthNumber - 1] + ' ' + year;
+
       const range = document.createElement('span');
       range.className = 'branch-range';
-      range.textContent = branch.range;
+      const count = monthMemories.length;
+      range.textContent = count + ' ' + (count === 1 ? 'воспоминание' : (count < 5 ? 'воспоминания' : 'воспоминаний'));
+
       const leaf = document.createElement('span');
       leaf.className = 'branch-leaf';
       leaf.setAttribute('aria-hidden', 'true');
-      leaf.textContent = branch.leaf;
+      leaf.textContent = ['✧', '✦', '♡', '❀'][monthIndex % 4];
+
       heading.append(number, title, range, leaf);
 
       const moments = document.createElement('div');
       moments.className = 'branch-moments';
 
-      memories.filter(function (item) { return item.group === branch.id; }).forEach(function (item, index) {
+      monthMemories.forEach(function (item) {
         const article = document.createElement('article');
         article.className = 'tree-memory';
         article.setAttribute('data-memory-date', item.date);
@@ -1476,6 +1880,12 @@
       }, { once: true });
 
       button.appendChild(image);
+      if (className === 'memory-photo-button') {
+        const stamp = document.createElement('span');
+        stamp.className = 'film-stamp';
+        stamp.textContent = '35 MM';
+        button.appendChild(stamp);
+      }
       container.appendChild(button);
       image.src = './assets/photos/' + encodeURIComponent(photo.file);
     }
@@ -1530,6 +1940,33 @@
 
     mountMemoryPhotos();
     mountTreeOrnaments();
+
+    const envelopeArt = document.getElementById('envelope-art');
+    const letterToggle = document.getElementById('letter-toggle');
+    const letterPaper = document.getElementById('letter-paper');
+    const letterClose = document.getElementById('letter-close');
+
+    function setLetterOpen(open) {
+      envelopeArt.classList.toggle('open', open);
+      letterToggle.setAttribute('aria-expanded', String(open));
+      letterPaper.hidden = !open;
+      if (open) {
+        letterPaper.classList.remove('is-open');
+        requestAnimationFrame(function () { letterPaper.classList.add('is-open'); });
+        letterToggle.querySelector('.envelope-hint').textContent = 'письмо открыто';
+      } else {
+        letterPaper.classList.remove('is-open');
+        letterToggle.querySelector('.envelope-hint').textContent = 'нажми, чтобы открыть';
+      }
+    }
+
+    letterToggle.addEventListener('click', function () {
+      setLetterOpen(letterToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    letterClose.addEventListener('click', function () {
+      setLetterOpen(false);
+      letterToggle.focus();
+    });
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', function () {
