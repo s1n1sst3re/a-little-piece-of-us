@@ -1555,10 +1555,9 @@
         radial-gradient(circle, rgba(189,72,65,.7) 0 1px, transparent 1.8px);
       background-size: 58px 58px, 91px 91px;
     }
-    .final-scene:after {
-      content: "";
-      position: absolute; inset: 0 0 auto; height: 54px;
-      opacity: .82; pointer-events: none;
+    .final-garland {
+      position: absolute; z-index: 0; inset: 0 0 auto; height: 54px;
+      pointer-events: none; opacity: .9;
       background:
         radial-gradient(circle at 8% 56%, #d7bd7d 0 3px, transparent 4px),
         radial-gradient(circle at 20% 27%, #b94a4b 0 3px, transparent 4px),
@@ -1569,6 +1568,11 @@
         radial-gradient(circle at 82% 56%, #e7dab4 0 3px, transparent 4px),
         radial-gradient(circle at 94% 28%, #557b56 0 3px, transparent 4px);
       filter: drop-shadow(0 0 8px rgba(215,184,111,.45));
+    }
+    .final-garland:before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 24px;
+      border-bottom: 1px solid rgba(215,190,126,.38); border-radius: 0 0 50% 50%;
+      transform: translateY(-12px) scaleX(.92);
     }
     .final-festive-tree {
       width: 132px; height: 150px; margin: -5px auto 10px;
@@ -1882,36 +1886,42 @@
       .together-counter, .tree-ornament { animation: none !important; }
     }
 
-    /* Snow globe sizing: give the ASCII illustration enough room on every screen */
+    /* Compact globe sits below the message and cannot overlap the text. */
+    .final-scene { min-height: 780px; overflow: hidden; }
+    .final-snowfall { z-index: 1; }
+    .final-scene-inner { position: relative; z-index: 3; }
+    .final-star { z-index: 3; }
     .final-snow-globe {
-      width: min(72vw, 270px);
-      height: 245px;
-      margin: 0 auto 22px;
-      overflow: visible;
+      width: min(42vw, 148px);
+      height: 132px;
+      margin: 18px auto 0;
+      overflow: hidden;
       display: grid;
       place-items: center;
+      position: relative;
+      isolation: isolate;
     }
     .final-snow-globe ascii-art {
       display: block;
       width: 100%;
       height: 100%;
-      overflow: visible;
+      max-width: 100%;
+      max-height: 100%;
+      overflow: hidden;
     }
-    .final-scene { overflow: visible; }
+    .final-flake { z-index: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .final-flake { animation: none !important; top: var(--static-y); opacity: var(--opacity); }
+      .final-scene:after { animation: none !important; }
+      .final-star { animation: none !important; }
+    }
     @media (max-width: 760px) {
-      .final-snow-globe {
-        width: min(68vw, 220px);
-        height: 210px;
-        margin-bottom: 18px;
-      }
-      .final-scene { min-height: 740px; }
+      .final-scene { min-height: 700px; padding: 92px 20px 76px; }
+      .final-snow-globe { width: 122px; height: 108px; margin-top: 16px; }
     }
     @media (max-width: 390px) {
-      .final-snow-globe {
-        width: min(66vw, 200px);
-        height: 190px;
-      }
-      .final-scene { min-height: 720px; }
+      .final-scene { min-height: 660px; }
+      .final-snow-globe { width: 108px; height: 96px; }
     }
 
   </style>
@@ -2064,15 +2074,16 @@
 
 
     <section class="final-scene" aria-label="Последняя страница">
+      <div class="final-garland" aria-hidden="true"></div>
       <div class="final-snowfall" id="final-snowfall" aria-hidden="true"></div>
       <span class="final-star final-star-one" aria-hidden="true">✦</span>
       <span class="final-star final-star-two" aria-hidden="true">✧</span>
       <span class="final-star final-star-three" aria-hidden="true">✦</span>
       <div class="final-scene-inner">
         <div class="final-kicker">a little christmas keepsake</div>
-        <div class="final-snow-globe" aria-hidden="true"><ascii-art piece="snow-globe"></ascii-art></div>
         <h2>Пусть новый год принесёт чудеса</h2>
         <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний - с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
+        <div class="final-snow-globe" aria-hidden="true"><ascii-art piece="snow-globe"></ascii-art></div>
         <span class="final-date">С теплом, Захар · 2027</span>
       </div>
     </section>
@@ -2261,29 +2272,22 @@
 
     const finalScene = document.querySelector('.final-scene');
     const finalSnowLayer = document.getElementById('final-snowfall');
-    if (finalScene && finalSnowLayer && !reducedMotion) {
-      let finalSnowCreated = false;
-      const finalObserver = new IntersectionObserver(function (entries) {
-        if (entries.some(function (entry) { return entry.isIntersecting; })) {
-          finalScene.classList.add('is-revealed');
-          if (!finalSnowCreated) {
-            finalSnowCreated = true;
-            for (let i = 0; i < 34; i++) {
-              const flake = document.createElement('span');
-              flake.className = 'final-flake';
-              flake.textContent = i % 9 === 0 ? '✧' : (i % 6 === 0 ? '❄' : '·');
-              flake.style.setProperty('--x', (Math.random() * 100) + '%');
-              flake.style.setProperty('--size', (7 + Math.random() * 9) + 'px');
-              flake.style.setProperty('--opacity', (0.28 + Math.random() * 0.48).toFixed(2));
-              flake.style.setProperty('--duration', (8 + Math.random() * 9) + 's');
-              flake.style.setProperty('--delay', (-Math.random() * 15) + 's');
-              flake.style.setProperty('--drift', (-35 + Math.random() * 70) + 'px');
-              finalSnowLayer.appendChild(flake);
-            }
-          }
-        }
-      }, { threshold: 0.22 });
-      finalObserver.observe(finalScene);
+    if (finalScene && finalSnowLayer) {
+      // Start the final scene effects on page load: no scroll-observer timing dependency.
+      finalScene.classList.add('is-revealed');
+      for (let i = 0; i < 42; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'final-flake';
+        flake.textContent = i % 10 === 0 ? '✧' : (i % 6 === 0 ? '❄' : '·');
+        flake.style.setProperty('--x', (Math.random() * 100) + '%');
+        flake.style.setProperty('--size', (7 + Math.random() * 9) + 'px');
+        flake.style.setProperty('--opacity', (0.32 + Math.random() * 0.5).toFixed(2));
+        flake.style.setProperty('--duration', (7 + Math.random() * 7) + 's');
+        flake.style.setProperty('--delay', (-Math.random() * 14) + 's');
+        flake.style.setProperty('--drift', (-42 + Math.random() * 84) + 'px');
+        flake.style.setProperty('--static-y', (Math.random() * 100) + '%');
+        finalSnowLayer.appendChild(flake);
+      }
     }
     if (snowLayer && !reducedMotion) {
       for (let i = 0; i < 38; i++) {
