@@ -5177,6 +5177,22 @@
       to { opacity: .24; scale: 1.14; }
     }
 
+    /* Keep the live ASCII heart independent from the hero entrance stagger.
+       Its own renderer owns the animation cadence; do not delay/composite its wrapper. */
+    .hero-inner > .heart-stage {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+    }
+    .heart-stage:before {
+      animation: heartGlowOpacity 5.4s ease-in-out infinite alternate;
+    }
+    @keyframes heartGlowOpacity {
+      from { opacity: .48; }
+      to { opacity: .86; }
+    }
+
     /* ENVELOPE — layered stationery paper, diagonal folds and raised wax. */
     .envelope-art {
       width: min(84vw, 360px);
