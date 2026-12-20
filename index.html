@@ -4349,7 +4349,11 @@
       -webkit-line-clamp:2 !important;
     }
     .book-page .memory-photo-shelf.photo-layout-single {
-      grid-template-columns:minmax(0, .78fr) !important;
+      width:82% !important;
+      max-width:82% !important;
+      margin-left:auto !important;
+      margin-right:auto !important;
+      grid-template-columns:minmax(0,1fr) !important;
       justify-content:center !important;
     }
     .book-page .memory-photo-shelf.photo-layout-single .memory-photo-button {
@@ -5218,7 +5222,7 @@
       lightboxImage.removeAttribute('src');
       const previousScrollBehavior = document.documentElement.style.scrollBehavior;
       document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo({ left: restoreX, top: restoreY, behavior: 'instant' });
+      window.scrollTo({ left: restoreX, top: restoreY, behavior: 'auto' });
       document.documentElement.style.scrollBehavior = previousScrollBehavior;
       if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') {
         lightboxReturnFocus.focus({ preventScroll: true });
