@@ -3511,6 +3511,92 @@
       }
     }
 
+
+    /* QUIET MOTION: the two footer sprites gently breathe instead of staying frozen. */
+    @keyframes footerElfBreath {
+      0%,100% { transform:translate3d(0,0,0) scale(1,1); }
+      50% { transform:translate3d(0,-4px,0) scale(1.018,1.012); }
+    }
+    @keyframes footerPupBreath {
+      0%,100% { transform:translate3d(0,0,0) rotate(0) scale(1); }
+      50% { transform:translate3d(0,-3px,0) rotate(-1deg) scale(1.025); }
+    }
+    .footer-elf {
+      transform-origin:50% 88%;
+      animation:footerElfBreath 5.2s ease-in-out infinite;
+    }
+    .footer-pup {
+      transform-origin:50% 86%;
+      animation:footerPupBreath 4.7s ease-in-out -2.1s infinite;
+    }
+
+    /* A little life in the keepsake, without making the whole page restless. */
+    @keyframes keepsakePaperFloat {
+      0%,100% { transform:translate3d(0,0,0); }
+      50% { transform:translate3d(0,-2px,0); }
+    }
+    @keyframes keepsakeGlow {
+      0%,100% { opacity:.72; filter:brightness(.92); }
+      50% { opacity:1; filter:brightness(1.12); }
+    }
+    @keyframes keepsakeSpark {
+      0%,100% { transform:scale(.94); opacity:.76; }
+      50% { transform:scale(1.08); opacity:1; }
+    }
+    @keyframes keepsakeStamp {
+      0%,100% { opacity:.78; }
+      50% { opacity:.98; }
+    }
+    .final-letter-card { animation:keepsakePaperFloat 7.2s ease-in-out infinite; }
+    .footer:before { animation:keepsakeGlow 7.5s ease-in-out infinite; }
+    .footer-heart { animation:keepsakeSpark 3.8s ease-in-out infinite; }
+    .book-cover-ornament { animation:keepsakeGlow 4.8s ease-in-out infinite; }
+    .book-archive-stamp { animation:keepsakeStamp 6.4s ease-in-out infinite; }
+
+    /* Re-seat the tape across the upper edge so it visibly holds the last-page paper. */
+    .final-paper-tape {
+      top:-9px !important;
+      left:50% !important;
+      right:auto !important;
+      width:clamp(78px,11vw,96px) !important;
+      height:25px !important;
+      border:1px solid rgba(126,99,59,.24) !important;
+      border-radius:1px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.30),transparent 42%),
+        linear-gradient(90deg,rgba(246,237,211,.94),rgba(215,201,168,.84) 52%,rgba(244,234,207,.93)) !important;
+      box-shadow:0 2px 6px rgba(61,43,23,.22),inset 0 1px 1px rgba(255,255,255,.42) !important;
+      opacity:.94 !important;
+      transform:translateX(-50%) rotate(-1.2deg) !important;
+      clip-path:polygon(2% 8%,98% 2%,100% 90%,96% 98%,4% 94%,0 15%);
+      z-index:6;
+    }
+    .final-paper-tape::after {
+      content:"";
+      position:absolute;
+      left:8px;
+      right:8px;
+      top:4px;
+      height:1px;
+      background:rgba(255,255,255,.38);
+      box-shadow:0 1px 0 rgba(123,94,58,.12);
+    }
+    @media (max-width:760px) {
+      .final-paper-tape {
+        top:-8px !important;
+        left:50% !important;
+        right:auto !important;
+        width:82px !important;
+        height:23px !important;
+      }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .footer-elf,.footer-pup,.final-letter-card,.footer:before,.footer-heart,
+      .book-cover-ornament,.book-archive-stamp {
+        animation:none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
