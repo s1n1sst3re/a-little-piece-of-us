@@ -8525,6 +8525,205 @@
       }
     }
 
+
+    /* MUSIC CHAPTER — a small dark player with synced original notes. */
+    .music-section {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 22px 94px;
+      border-top: 1px solid rgba(218,204,157,.1);
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(40,78,53,.2), transparent 55%),
+        radial-gradient(ellipse at 88% 90%, rgba(174,130,67,.08), transparent 38%),
+        #0a100c;
+      text-align: center;
+      isolation: isolate;
+    }
+    .music-section::before {
+      content: "✦";
+      position: absolute;
+      top: 14%;
+      right: 12%;
+      color: rgba(224,202,151,.22);
+      font: 1.1rem var(--serif);
+      text-shadow: 0 0 24px rgba(224,202,151,.2);
+      pointer-events: none;
+    }
+    .music-section-inner { position: relative; width: min(100%, 900px); margin: 0 auto; z-index: 1; }
+    .music-kicker {
+      color: #d7bd82; font: .58rem var(--sans); letter-spacing: .3em; text-transform: uppercase;
+    }
+    .music-title {
+      margin: 13px 0 3px; color: #f0e5c9;
+      font: 400 clamp(2.2rem, 5vw, 3.2rem)/1.05 var(--serif); letter-spacing: .08em;
+    }
+    .music-subtitle {
+      margin: 0 0 30px; color: #aeb8a9; font: .82rem var(--sans); letter-spacing: .18em;
+    }
+    .music-player-card {
+      display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+      overflow: hidden; border: 1px solid rgba(218,204,157,.2); border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      box-shadow: 0 26px 70px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.035);
+      text-align: left;
+    }
+    .music-player-side { min-width: 0; padding: 25px; border-right: 1px solid rgba(218,204,157,.13); }
+    .music-track-top { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .music-artwork {
+      position: relative; flex: 0 0 124px; width: 124px; aspect-ratio: 1; overflow: hidden;
+      display: grid; place-items: center; border: 1px solid rgba(225,198,139,.36); border-radius: 7px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(226,196,131,.2), transparent 41%),
+        radial-gradient(ellipse at 20% 14%, rgba(84,118,77,.55), transparent 48%),
+        linear-gradient(145deg, #1a2c20, #0d1510 70%);
+      box-shadow: inset 0 0 25px rgba(0,0,0,.3), 0 8px 18px rgba(0,0,0,.22);
+    }
+    .music-art-orbit {
+      position: absolute; width: 108px; height: 42px; border: 1px solid rgba(220,192,132,.53);
+      border-radius: 50%; transform: rotate(-27deg); box-shadow: 0 0 13px rgba(211,179,115,.1);
+    }
+    .music-art-planet {
+      position: absolute; width: 47px; height: 47px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #e8d5a5, #9d8255 52%, #423c2c 100%);
+      box-shadow: 0 0 24px rgba(222,191,126,.25), inset -7px -6px 12px rgba(0,0,0,.32);
+    }
+    .music-art-title {
+      position: relative; z-index: 2; color: #f6e8c4; text-align: center;
+      font: 600 1.05rem/.9 var(--serif); letter-spacing: .19em; text-shadow: 0 2px 10px rgba(0,0,0,.72);
+    }
+    .music-art-title i { font-size: .73rem; font-style: normal; letter-spacing: .42em; }
+    .music-art-corner {
+      position: absolute; bottom: 8px; left: 9px; color: rgba(231,210,166,.7);
+      font: .38rem var(--sans); letter-spacing: .15em;
+    }
+    .music-track-info { display: grid; gap: 7px; min-width: 0; }
+    .music-overline { color: #c4a96e; font: .5rem var(--sans); letter-spacing: .22em; }
+    .music-track-info strong { color: #f0e5c9; font: 1.35rem var(--serif); letter-spacing: .06em; }
+    .music-track-info small { color: #aeb8a9; font: .7rem var(--sans); letter-spacing: .06em; }
+    .music-status {
+      display: block; margin-top: 3px; color: #9c947f; font: .63rem/1.5 var(--sans);
+      overflow-wrap: anywhere;
+    }
+    .music-controls { display: flex; align-items: center; gap: 15px; margin-top: 28px; }
+    .music-play-button {
+      flex: 0 0 48px; display: grid; place-items: center; width: 48px; height: 48px;
+      border: 1px solid rgba(226,194,126,.55); border-radius: 50%; color: #1b2419;
+      background: linear-gradient(145deg, #f1dfb6, #b9955d); box-shadow: 0 5px 16px rgba(0,0,0,.25);
+      font: 1rem var(--sans); cursor: pointer; transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+    }
+    .music-play-button:hover:not(:disabled) { transform: scale(1.06); filter: brightness(1.08); }
+    .music-play-button:disabled { cursor: not-allowed; opacity: .38; }
+    .music-track-controls { flex: 1; min-width: 0; }
+    .music-progress {
+      appearance: none; display: block; width: 100%; height: 5px; margin: 0;
+      border-radius: 8px; outline: none; cursor: pointer;
+      background: linear-gradient(90deg, #d6ba7c 0 var(--progress,0%), rgba(218,204,157,.18) var(--progress,0%) 100%);
+    }
+    .music-progress:disabled { cursor: default; opacity: .38; }
+    .music-progress::-webkit-slider-thumb {
+      appearance: none; width: 11px; height: 11px; border-radius: 50%;
+      border: 1px solid #f3e5bf; background: #b9955d; box-shadow: 0 0 8px rgba(219,188,121,.32);
+    }
+    .music-progress::-moz-range-thumb {
+      width: 11px; height: 11px; border-radius: 50%; border: 1px solid #f3e5bf;
+      background: #b9955d; box-shadow: 0 0 8px rgba(219,188,121,.32);
+    }
+    .music-time-row {
+      display: flex; justify-content: space-between; gap: 12px; margin-top: 9px;
+      color: rgba(218,204,157,.62); font: .58rem ui-monospace, monospace; font-variant-numeric: tabular-nums;
+    }
+    .music-player-foot {
+      display: flex; justify-content: space-between; gap: 12px; margin-top: 23px; padding-top: 12px;
+      border-top: 1px solid rgba(218,204,157,.1); color: rgba(218,204,157,.45);
+      font: .47rem var(--sans); letter-spacing: .16em;
+    }
+    .music-player-foot span:first-child { display: flex; align-items: center; gap: 7px; }
+    .music-player-foot i {
+      display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+      background: #b99a61; box-shadow: 0 0 8px rgba(221,185,111,.5);
+    }
+    .music-sync-side {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 250px; padding: 25px 27px 19px;
+      background: radial-gradient(ellipse at 50% 45%, rgba(192,157,91,.08), transparent 64%);
+    }
+    .music-sync-topline, .music-sync-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      color: rgba(218,204,157,.56); font: .48rem var(--sans); letter-spacing: .18em;
+    }
+    .music-sync-topline span:last-child { color: #cfb477; }
+    .music-cue-frame {
+      position: relative; display: flex; flex-direction: column; justify-content: center;
+      min-height: 135px; padding: 20px 10px; text-align: center;
+    }
+    .music-cue-spark { color: #c8a96c; font: 1.15rem var(--serif); opacity: .75; }
+    .music-cue-text {
+      max-width: 420px; margin: 13px auto 10px; color: #eee2c3;
+      font: clamp(1.08rem, 2.4vw, 1.55rem)/1.48 var(--serif);
+      text-wrap: balance; transition: opacity .25s ease, transform .25s ease;
+    }
+    .music-cue-text.is-changing { opacity: 0; transform: translateY(7px); }
+    .music-cue-caption {
+      color: rgba(218,204,157,.45); font: .43rem var(--sans); letter-spacing: .2em;
+    }
+    .music-wave { display: flex; justify-content: center; align-items: center; gap: 4px; height: 34px; margin: 0 0 14px; }
+    .music-wave i {
+      display: block; width: 3px; height: var(--h); min-height: 3px; border-radius: 5px;
+      background: linear-gradient(180deg, #e6d09a, #9a7a48); opacity: .42;
+      transform-origin: center; transition: opacity .2s ease;
+    }
+    .music-player-card.is-playing .music-wave i {
+      opacity: .95;
+      animation: musicWave 1.05s ease-in-out infinite alternate;
+      animation-delay: calc(var(--bar-index, 0) * -37ms);
+    }
+    .music-wave i:nth-child(3n) { --bar-index: 1; }
+    .music-wave i:nth-child(3n + 1) { --bar-index: 2; }
+    .music-wave i:nth-child(3n + 2) { --bar-index: 3; }
+    @keyframes musicWave { from { transform: scaleY(.42); } to { transform: scaleY(1.04); } }
+    .music-bottom-note {
+      margin: 19px 0 0; color: rgba(218,204,157,.48); font: .78rem var(--serif);
+      letter-spacing: .05em;
+    }
+    @media (max-width: 760px) {
+      .music-section { padding: 68px 15px 78px; }
+      .music-title { font-size: 2.45rem; }
+      .music-subtitle { margin-bottom: 24px; }
+      .music-player-card { grid-template-columns: minmax(0,1fr); }
+      .music-player-side { padding: 20px; border-right: 0; border-bottom: 1px solid rgba(218,204,157,.13); }
+      .music-artwork { flex-basis: 104px; width: 104px; }
+      .music-track-top { gap: 14px; }
+      .music-track-info strong { font-size: 1.2rem; }
+      .music-sync-side { min-height: 220px; padding: 20px 18px 16px; }
+      .music-cue-frame { min-height: 115px; padding: 12px 4px; }
+      .music-wave { gap: 3px; }
+      .music-wave i { width: 2px; }
+    }
+    @media (max-width: 390px) {
+      .music-player-side { padding: 16px; }
+      .music-artwork { flex-basis: 88px; width: 88px; }
+      .music-track-info small { font-size: .64rem; }
+      .music-status { font-size: .58rem; }
+      .music-sync-side { padding-inline: 14px; }
+      .music-sync-topline, .music-sync-footer { font-size: .43rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-player-card.is-playing .music-wave i { animation: none !important; }
+      .music-cue-text, .music-play-button { transition: none !important; }
+    }
+
+
+    /* Tiny final adjustment — a slimmer tube and shorter hanging thread. */
+    .final-scene .final-scroll-roll { width: min(100%, 310px); height: 27px; }
+    .final-scene .final-scroll-roll-cap { width: 15px; height: 33px; top: -3px; }
+    .final-scene .final-scroll-thread { height: 41px; }
+    .final-scene .final-scroll-tassel { width: 17px; height: 21px; }
+    @media (max-width: 760px) {
+      .final-scene .final-scroll-roll { width: min(82%, 285px); height: 26px; }
+      .final-scene .final-scroll-roll-cap { height: 31px; width: 14px; }
+      .final-scene .final-scroll-thread { height: 38px; }
+    }
+
 </style>
 </head>
 <body>
@@ -8792,6 +8991,77 @@
       </div>
     </section>
   </main>
+
+
+    <section class="music-section" id="music" aria-label="Музыкальная страница">
+      <div class="music-section-inner">
+        <div class="music-kicker">one song · one little memory</div>
+        <h2 class="music-title">UFO LUV</h2>
+        <p class="music-subtitle">GONE.Fludd</p>
+
+        <div class="music-player-card" id="music-player-card">
+          <div class="music-player-side">
+            <div class="music-track-top">
+              <div class="music-artwork" aria-hidden="true">
+                <span class="music-art-orbit"></span>
+                <span class="music-art-planet"></span>
+                <span class="music-art-title">UFO<br><i>LUV</i></span>
+                <span class="music-art-corner">SIDE A · 01</span>
+              </div>
+              <div class="music-track-info">
+                <span class="music-overline">NOW PLAYING</span>
+                <strong>UFO LUV</strong>
+                <small>GONE.Fludd · LIL CHILL</small>
+                <span class="music-status" id="music-status">Добавь аудио в assets/audio/ufo-luv.mp3</span>
+              </div>
+            </div>
+
+            <audio id="archive-audio" preload="metadata">
+              <source src="./assets/audio/ufo-luv.mp3" type="audio/mpeg">
+            </audio>
+            <div class="music-controls">
+              <button class="music-play-button" id="music-play" type="button" aria-label="Воспроизвести UFO LUV" disabled>▶</button>
+              <div class="music-track-controls">
+                <input class="music-progress" id="music-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция воспроизведения" disabled>
+                <div class="music-time-row">
+                  <span id="music-current-time">0:00</span>
+                  <span id="music-duration">0:00</span>
+                </div>
+              </div>
+            </div>
+            <div class="music-player-foot">
+              <span><i></i> PERSONAL ARCHIVE</span>
+              <span>01 / 01</span>
+            </div>
+          </div>
+
+          <div class="music-sync-side" aria-live="polite">
+            <div class="music-sync-topline">
+              <span>СИНХРОННЫЕ ЗАМЕТКИ</span>
+              <span id="music-part">INTRO</span>
+            </div>
+            <div class="music-cue-frame">
+              <span class="music-cue-spark" aria-hidden="true">✦</span>
+              <p class="music-cue-text" id="music-cue-text">Иногда одна мелодия становится частью целой истории.</p>
+              <span class="music-cue-caption">WORDS BETWEEN THE NOTES</span>
+            </div>
+            <div class="music-wave" id="music-wave" aria-hidden="true">
+              <i style="--h:22%"></i><i style="--h:48%"></i><i style="--h:31%"></i><i style="--h:74%"></i>
+              <i style="--h:42%"></i><i style="--h:88%"></i><i style="--h:56%"></i><i style="--h:34%"></i>
+              <i style="--h:68%"></i><i style="--h:96%"></i><i style="--h:49%"></i><i style="--h:77%"></i>
+              <i style="--h:37%"></i><i style="--h:62%"></i><i style="--h:85%"></i><i style="--h:43%"></i>
+              <i style="--h:71%"></i><i style="--h:30%"></i><i style="--h:58%"></i><i style="--h:91%"></i>
+              <i style="--h:46%"></i><i style="--h:69%"></i><i style="--h:34%"></i><i style="--h:55%"></i>
+            </div>
+            <div class="music-sync-footer">
+              <span id="music-cue-number">NOTE 01</span>
+              <span>PLAY IT SLOW</span>
+            </div>
+          </div>
+        </div>
+        <p class="music-bottom-note">маленькая музыкальная глава этого архива</p>
+      </div>
+    </section>
 
   <footer class="footer">
     <img class="footer-elf" src="./assets/photos/pixelphoto.png" alt="Захар в костюме новогоднего эльфа" loading="lazy" decoding="async">
@@ -9362,6 +9632,123 @@
         finalManuscriptPaper.inert = !opened;
       });
     }
+
+
+    // Small local music player with original timed notes (not song lyrics).
+    (function mountArchiveMusic() {
+      const audio = document.getElementById('archive-audio');
+      const card = document.getElementById('music-player-card');
+      const play = document.getElementById('music-play');
+      const progress = document.getElementById('music-progress');
+      const currentTime = document.getElementById('music-current-time');
+      const duration = document.getElementById('music-duration');
+      const status = document.getElementById('music-status');
+      const part = document.getElementById('music-part');
+      const cueText = document.getElementById('music-cue-text');
+      const cueNumber = document.getElementById('music-cue-number');
+      if (!audio || !card || !play || !progress || !cueText) return;
+
+      const cues = [
+        { at: 0, part: 'INTRO', text: 'Иногда одна мелодия становится частью целой истории.' },
+        { at: .12, part: 'VERSE I', text: 'Некоторые мгновения остаются с нами без единого снимка.' },
+        { at: .27, part: 'IN BETWEEN', text: 'У каждого воспоминания есть своё звучание.' },
+        { at: .41, part: 'CHORUS', text: 'Пусть эта мелодия хранит своё маленькое место в архиве.' },
+        { at: .58, part: 'VERSE II', text: 'Дни продолжаются, а отдельные моменты всё ещё рядом.' },
+        { at: .75, part: 'LAST CHORUS', text: 'Иногда достаточно нескольких нот, чтобы вернулось настроение.' },
+        { at: .91, part: 'OUTRO', text: 'Последние ноты — и ещё одна страница памяти.' }
+      ];
+      let activeCue = -1;
+
+      function formatMusicTime(value) {
+        if (!Number.isFinite(value) || value < 0) return '0:00';
+        const minutes = Math.floor(value / 60);
+        const seconds = Math.floor(value % 60).toString().padStart(2, '0');
+        return minutes + ':' + seconds;
+      }
+
+      function setCueFromProgress() {
+        const total = audio.duration;
+        if (!Number.isFinite(total) || total <= 0) return;
+        const ratio = audio.currentTime / total;
+        let nextCue = 0;
+        for (let index = 0; index < cues.length; index += 1) {
+          if (ratio >= cues[index].at) nextCue = index;
+        }
+        if (nextCue === activeCue) return;
+        activeCue = nextCue;
+        cueText.classList.add('is-changing');
+        window.setTimeout(function () {
+          cueText.textContent = cues[nextCue].text;
+          cueText.classList.remove('is-changing');
+        }, 170);
+        if (part) part.textContent = cues[nextCue].part;
+        if (cueNumber) cueNumber.textContent = 'NOTE ' + String(nextCue + 1).padStart(2, '0');
+      }
+
+      function updatePlaybackPosition() {
+        const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        const ratio = total ? audio.currentTime / total : 0;
+        progress.value = String(Math.round(ratio * 1000));
+        progress.style.setProperty('--progress', (ratio * 100).toFixed(2) + '%');
+        currentTime.textContent = formatMusicTime(audio.currentTime);
+        duration.textContent = formatMusicTime(total);
+        setCueFromProgress();
+      }
+
+      play.addEventListener('click', function () {
+        if (audio.paused) {
+          audio.play().catch(function () {
+            if (status) status.textContent = 'Не удалось запустить аудио. Проверь файл в assets/audio/.';
+          });
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener('loadedmetadata', function () {
+        play.disabled = false;
+        progress.disabled = false;
+        duration.textContent = formatMusicTime(audio.duration);
+        if (status) status.textContent = 'Готово к прослушиванию';
+        updatePlaybackPosition();
+      });
+      audio.addEventListener('canplay', function () {
+        play.disabled = false;
+        progress.disabled = false;
+      });
+      audio.addEventListener('playing', function () {
+        card.classList.add('is-playing');
+        play.textContent = 'Ⅱ';
+        play.setAttribute('aria-label', 'Приостановить UFO LUV');
+        if (status) status.textContent = 'Сейчас играет';
+      });
+      audio.addEventListener('pause', function () {
+        card.classList.remove('is-playing');
+        play.textContent = '▶';
+        play.setAttribute('aria-label', 'Воспроизвести UFO LUV');
+        if (status && !audio.ended && audio.readyState >= 1) status.textContent = 'На паузе';
+      });
+      audio.addEventListener('timeupdate', updatePlaybackPosition);
+      audio.addEventListener('seeked', updatePlaybackPosition);
+      audio.addEventListener('ended', function () {
+        card.classList.remove('is-playing');
+        play.textContent = '↻';
+        play.setAttribute('aria-label', 'Прослушать UFO LUV ещё раз');
+        if (status) status.textContent = 'Композиция завершена';
+      });
+      audio.addEventListener('error', function () {
+        play.disabled = true;
+        progress.disabled = true;
+        if (status) status.textContent = 'Ожидает файл assets/audio/ufo-luv.mp3';
+      });
+      progress.addEventListener('input', function () {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (Number(progress.value) / 1000) * audio.duration;
+          updatePlaybackPosition();
+        }
+      });
+      updatePlaybackPosition();
+    })();
 
     const finalScene = document.querySelector('.final-scene');
     if (finalScene) {
