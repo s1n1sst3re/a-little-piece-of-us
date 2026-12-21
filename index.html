@@ -9254,6 +9254,263 @@
       }
     }
 
+
+    /* A small musical pause — deliberately quieter than the memory book and final scroll. */
+    .music-section {
+      padding: 34px 16px 42px;
+      border-top: 1px solid rgba(218,204,157,.075);
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(39,70,48,.13), transparent 62%),
+        linear-gradient(180deg, rgba(6,12,8,.35), rgba(6,12,8,.12));
+    }
+    .music-section-inner { width: min(100%, 520px); margin: 0 auto; }
+    .music-chapter-heading {
+      width: fit-content;
+      margin: 0 auto 13px;
+      color: rgba(215,195,142,.76);
+      font: .67rem var(--serif);
+      letter-spacing: .095em;
+      text-align: center;
+    }
+    .music-chapter-heading::before,
+    .music-chapter-heading::after { width: 23px; opacity: .48; }
+    .music-mini-player {
+      display: grid;
+      grid-template-columns: 58px minmax(0,1fr) 40px;
+      grid-template-rows: auto auto auto;
+      grid-template-areas:
+        "vinyl meta play"
+        "vinyl progress play"
+        "vinyl volume play";
+      align-items: center;
+      gap: 7px 13px;
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid rgba(218,204,157,.17);
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(196,164,103,.07), transparent 48%),
+        linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,.012)),
+        rgba(10,16,12,.84);
+      box-shadow: 0 12px 35px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.035);
+      text-align: left;
+    }
+    .mini-vinyl-stage {
+      grid-area: vinyl;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+    }
+    .mini-vinyl {
+      position: relative;
+      width: 55px;
+      height: 55px;
+      overflow: hidden;
+      border: 1px solid rgba(226,211,179,.33);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.17), transparent 25%),
+        repeating-radial-gradient(circle, #121414 0 1.5px, #303130 2px 2.7px, #090b0a 3px 4px);
+      box-shadow: 0 3px 10px rgba(0,0,0,.48), inset 0 0 0 2px rgba(0,0,0,.65);
+      transition: filter .35s ease;
+    }
+    .mini-vinyl::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      z-index: 1;
+      border: 1px solid rgba(255,255,255,.075);
+      border-radius: 50%;
+      background: conic-gradient(from 25deg, transparent, rgba(255,255,255,.11), transparent 75%, rgba(255,255,255,.035), transparent);
+      pointer-events: none;
+    }
+    .mini-vinyl-label {
+      position: absolute;
+      inset: 31%;
+      overflow: hidden;
+      border: 1px solid rgba(229,203,151,.84);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(0,0,0,.68);
+    }
+    .mini-vinyl-label img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .mini-vinyl-spindle {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border: 1px solid #f1dfb6;
+      border-radius: 50%;
+      background: #30291f;
+      transform: translate(-50%,-50%);
+    }
+    .music-mini-player.is-playing .mini-vinyl {
+      animation: miniVinylTurn 3.1s linear infinite;
+      filter: brightness(1.08);
+    }
+    @keyframes miniVinylTurn { to { transform: rotate(360deg); } }
+    .mini-track-meta {
+      grid-area: meta;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mini-track-overline {
+      color: rgba(210,184,126,.66);
+      font: .42rem var(--sans);
+      letter-spacing: .17em;
+    }
+    .mini-track-meta strong {
+      color: #f0e5c9;
+      font: 1.04rem/1.1 var(--serif);
+      letter-spacing: .055em;
+    }
+    .mini-track-meta small {
+      color: #aeb8a9;
+      font: .61rem var(--sans);
+      letter-spacing: .05em;
+    }
+    .mini-track-meta .music-status {
+      margin: 1px 0 0;
+      color: rgba(190,183,159,.52);
+      font: .5rem var(--sans);
+      line-height: 1.2;
+    }
+    .mini-play-button {
+      grid-area: play;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(226,194,126,.58);
+      border-radius: 50%;
+      color: #1b2419;
+      background: linear-gradient(145deg, #f1dfb6, #b9955d);
+      box-shadow: 0 4px 12px rgba(0,0,0,.23);
+      font: .85rem var(--sans);
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+    }
+    .mini-play-button:hover:not(:disabled) { transform: scale(1.06); filter: brightness(1.08); }
+    .mini-play-button:disabled { cursor: not-allowed; opacity: .4; }
+    .mini-progress-area { grid-area: progress; min-width: 0; }
+    .mini-progress {
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 3px;
+      margin: 1px 0 0;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #d6ba7c 0 var(--progress,0%), rgba(218,204,157,.17) var(--progress,0%) 100%);
+    }
+    .mini-progress:disabled { cursor: default; opacity: .42; }
+    .mini-progress::-webkit-slider-thumb {
+      appearance: none;
+      width: 9px;
+      height: 9px;
+      border: 1px solid #f3e5bf;
+      border-radius: 50%;
+      background: #b9955d;
+      box-shadow: 0 0 7px rgba(219,188,121,.3);
+    }
+    .mini-progress::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border: 1px solid #f3e5bf;
+      border-radius: 50%;
+      background: #b9955d;
+    }
+    .mini-time-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      color: rgba(218,204,157,.46);
+      font: .48rem ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-volume-area {
+      grid-area: volume;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      color: rgba(224,211,174,.58);
+    }
+    .mini-volume-area > span { color: #c6aa70; font: .8rem var(--serif); }
+    .mini-volume {
+      --volume: 72%;
+      appearance: none;
+      flex: 1;
+      min-width: 25px;
+      width: 100%;
+      height: 3px;
+      margin: 0;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #d6ba7c 0 var(--volume), rgba(218,204,157,.17) var(--volume) 100%);
+    }
+    .mini-volume::-webkit-slider-thumb {
+      appearance: none;
+      width: 8px;
+      height: 8px;
+      border: 1px solid #f3e5bf;
+      border-radius: 50%;
+      background: #b9955d;
+    }
+    .mini-volume::-moz-range-thumb {
+      width: 8px;
+      height: 8px;
+      border: 1px solid #f3e5bf;
+      border-radius: 50%;
+      background: #b9955d;
+    }
+    .mini-volume-area output {
+      flex: 0 0 25px;
+      color: rgba(224,211,174,.48);
+      text-align: right;
+      font: .48rem ui-monospace, monospace;
+    }
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0,0,0,0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    @media (max-width: 420px) {
+      .music-section { padding: 27px 12px 31px; }
+      .music-chapter-heading { margin-bottom: 10px; font-size: .59rem; letter-spacing: .065em; }
+      .music-chapter-heading::before, .music-chapter-heading::after { width: 14px; }
+      .music-mini-player {
+        grid-template-columns: 49px minmax(0,1fr) 34px;
+        gap: 6px 9px;
+        padding: 10px;
+        border-radius: 10px;
+      }
+      .mini-vinyl-stage { width: 49px; height: 49px; }
+      .mini-vinyl { width: 47px; height: 47px; }
+      .mini-play-button { width: 33px; height: 33px; font-size: .78rem; }
+      .mini-track-overline { font-size: .37rem; letter-spacing: .12em; }
+      .mini-track-meta strong { font-size: .96rem; }
+      .mini-track-meta small { font-size: .56rem; }
+      .mini-track-meta .music-status { font-size: .46rem; }
+      .mini-time-row { font-size: .45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-mini-player.is-playing .mini-vinyl,
+      .mini-play-button { animation: none !important; transition: none !important; }
+    }
+
 </style>
 </head>
 <body>
@@ -9481,84 +9738,53 @@
 
 
 
-    <section class="music-section" id="music" aria-label="Музыкальная страница">
+    <section class="music-section" id="music" aria-label="Музыкальная пауза">
       <div class="music-section-inner">
-        <div class="music-kicker">one song · one little memory</div>
-        <h2 class="music-title">UFO LUV</h2>
-        <p class="music-subtitle">GONE.Fludd</p>
         <p class="music-chapter-heading">маленькая музыкальная глава этого архива</p>
 
-        <div class="music-player-card" id="music-player-card">
-          <div class="music-player-side">
-            <div class="music-turntable-wrap">
-              <div class="music-turntable-plinth" role="img" aria-label="Винтажный проигрыватель с вращающейся виниловой пластинкой">
-                <span class="music-deck-brand">MONO · STEREO</span>
-                <span class="music-deck-model">AUTOMATIC TURNTABLE</span>
-                <div class="music-platter">
-                  <div class="music-vinyl-disc">
-                    <div class="music-vinyl-label">
-                      <img src="./assets/photos/обложкаUFOLUV.jpg" alt="" loading="eager" decoding="async">
-                      <span class="music-vinyl-spindle"></span>
-                    </div>
-                  </div>
-                </div>
-                <span class="music-tonearm-pivot"></span>
-                <span class="music-tonearm"><i class="music-tonearm-head"></i></span>
-                <span class="music-deck-led"></span>
-                <div class="music-deck-switches" aria-hidden="true">
-                  <i></i><i></i><i></i>
-                </div>
-                <span class="music-deck-speed">33⅓ RPM</span>
-                <span class="music-deck-lid-mark" aria-hidden="true">✦</span>
-              </div>
-              <div class="music-deck-caption"><span>WALNUT EDITION</span><span>33⅓ RPM · VINYL</span></div>
-            </div>
-
-            <div class="music-track-top">
-              <div class="music-track-info">
-                <span class="music-overline">NOW PLAYING · SIDE A</span>
-                <strong>UFO LUV</strong>
-                <small>GONE.Fludd · LIL CHILL</small>
-                <span class="music-status" id="music-status">Файл найден · готов к запуску</span>
-              </div>
-            </div>
-
-            <audio id="archive-audio" preload="metadata">
-              <source src="./assets/photos/ufo-luv.mp3" type="audio/mpeg">
-            </audio>
-            <div class="music-controls">
-              <button class="music-play-button" id="music-play" type="button" aria-label="Воспроизвести UFO LUV" disabled>▶</button>
-              <div class="music-track-controls">
-                <input class="music-progress" id="music-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция воспроизведения" disabled>
-                <div class="music-time-row">
-                  <span id="music-current-time">0:00</span>
-                  <span id="music-duration">0:00</span>
-                </div>
-              </div>
-            </div>
-            <div class="music-volume-row">
-              <span class="music-volume-icon" aria-hidden="true">♫</span>
-              <label for="music-volume">ГРОМКОСТЬ</label>
-              <input class="music-volume" id="music-volume" type="range" min="0" max="1" value="0.72" step="0.01" aria-label="Громкость" aria-valuetext="72%">
-              <output id="music-volume-value" for="music-volume">72%</output>
-            </div>
-
-            <div class="music-spectrum-frame">
-              <div class="music-spectrum-head">
-                <span>ЖИВОЙ СПЕКТР · LIVE FREQUENCY</span>
-                <span id="music-spectrum-state">STANDBY</span>
-              </div>
-              <canvas class="music-wave" id="music-wave" width="720" height="180" role="img"
-                aria-label="Спектрограмма музыки: низкие, средние и высокие частоты"></canvas>
-              <div class="music-spectrum-scale"><span>BASS</span><span>MID</span><span>TREBLE</span></div>
-            </div>
-            <div class="music-player-foot">
-              <span><i></i> PERSONAL ARCHIVE</span>
-              <span>01 / 01</span>
+        <div class="music-mini-player" id="music-player-card">
+          <div class="mini-vinyl-stage" aria-hidden="true">
+            <div class="mini-vinyl">
+              <span class="mini-vinyl-groove"></span>
+              <span class="mini-vinyl-label">
+                <img src="./assets/photos/обложкаUFOLUV.jpg" alt="" loading="eager" decoding="async">
+              </span>
+              <span class="mini-vinyl-spindle"></span>
             </div>
           </div>
 
-          
+          <div class="mini-track-meta">
+            <span class="mini-track-overline">ОДНА ПЕСНЯ ИЗ АРХИВА</span>
+            <strong>UFO LUV</strong>
+            <small>GONE.Fludd</small>
+            <span class="music-status" id="music-status">Готово к прослушиванию</span>
+          </div>
+
+          <button class="mini-play-button" id="music-play" type="button"
+            aria-label="Воспроизвести UFO LUV" disabled>▶</button>
+
+          <div class="mini-progress-area">
+            <input class="mini-progress" id="music-progress" type="range"
+              min="0" max="1000" value="0" step="1"
+              aria-label="Позиция воспроизведения" disabled>
+            <div class="mini-time-row">
+              <span id="music-current-time">0:00</span>
+              <span id="music-duration">0:00</span>
+            </div>
+          </div>
+
+          <div class="mini-volume-area">
+            <span aria-hidden="true">♫</span>
+            <label class="visually-hidden" for="music-volume">Громкость</label>
+            <input class="mini-volume" id="music-volume" type="range"
+              min="0" max="1" value="0.72" step="0.01"
+              aria-label="Громкость" aria-valuetext="72%">
+            <output id="music-volume-value" for="music-volume">72%</output>
+          </div>
+
+          <audio id="archive-audio" preload="metadata">
+            <source src="./assets/photos/ufo-luv.mp3" type="audio/mpeg">
+          </audio>
         </div>
       </div>
     </section>
@@ -10176,7 +10402,7 @@
     }
 
 
-    // Compact archive player with live Web Audio frequency analysis.
+    // A quiet archive music pause: compact vinyl player, seek and volume.
     (function mountArchiveMusic() {
       const audio = document.getElementById('archive-audio');
       const card = document.getElementById('music-player-card');
@@ -10187,180 +10413,13 @@
       const status = document.getElementById('music-status');
       const volume = document.getElementById('music-volume');
       const volumeValue = document.getElementById('music-volume-value');
-      const visualizer = document.getElementById('music-wave');
-      const spectrumState = document.getElementById('music-spectrum-state');
-      const visualContext = visualizer && visualizer.getContext ? visualizer.getContext('2d') : null;
-      if (!audio || !card || !play || !progress || !visualizer || !visualContext) return;
+      if (!audio || !card || !play || !progress || !currentTime || !duration) return;
 
-      let audioContext = null;
-      let analyser = null;
-      let mediaSource = null;
-      let frequencyData = null;
-      let timeData = null;
-      let visualizerFrame = 0;
-      let visualWidth = 0;
-      let visualHeight = 0;
-      let visualDpr = 1;
-      const spectrumBars = 54;
-      const spectrumLevels = new Float32Array(spectrumBars);
-      const spectrumPeaks = new Float32Array(spectrumBars);
-
-      function resizeVisualizer() {
-        if (!visualizer || !visualContext) return;
-        const rect = visualizer.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        visualDpr = Math.min(window.devicePixelRatio || 1, 2);
-        visualWidth = rect.width;
-        visualHeight = rect.height;
-        const pixelWidth = Math.round(visualWidth * visualDpr);
-        const pixelHeight = Math.round(visualHeight * visualDpr);
-        if (visualizer.width !== pixelWidth || visualizer.height !== pixelHeight) {
-          visualizer.width = pixelWidth;
-          visualizer.height = pixelHeight;
-        }
-        visualContext.setTransform(visualDpr, 0, 0, visualDpr, 0, 0);
-        drawSpectrumFrame();
-      }
-
-      function initializeAnalyzer() {
-        if (analyser || !visualContext) return Boolean(analyser);
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) {
-          if (spectrumState) spectrumState.textContent = 'SPECTRUM UNAVAILABLE';
-          return false;
-        }
-        try {
-          audioContext = new AudioContextClass();
-          analyser = audioContext.createAnalyser();
-          analyser.fftSize = 4096;
-          analyser.minDecibels = -92;
-          analyser.maxDecibels = -18;
-          analyser.smoothingTimeConstant = 0.78;
-          mediaSource = audioContext.createMediaElementSource(audio);
-          mediaSource.connect(analyser);
-          analyser.connect(audioContext.destination);
-          frequencyData = new Uint8Array(analyser.frequencyBinCount);
-          timeData = new Uint8Array(analyser.fftSize);
-          resizeVisualizer();
-          return true;
-        } catch (error) {
-          analyser = null;
-          if (spectrumState) spectrumState.textContent = 'SPECTRUM UNAVAILABLE';
-          if (status) status.textContent = 'Звук работает без визуализатора на этом устройстве';
-          return false;
-        }
-      }
-
-      function drawSpectrumFrame() {
-        if (!visualContext || !visualWidth || !visualHeight) return;
-        const ctx = visualContext;
-        const width = visualWidth;
-        const height = visualHeight;
-        ctx.clearRect(0, 0, width, height);
-
-        ctx.strokeStyle = 'rgba(224, 211, 174, 0.085)';
-        ctx.lineWidth = 1;
-        for (let line = 1; line <= 3; line += 1) {
-          const y = Math.round((height * line) / 4) + 0.5;
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(width, y);
-          ctx.stroke();
-        }
-
-        if (analyser && !audio.paused && frequencyData && timeData) {
-          analyser.getByteFrequencyData(frequencyData);
-          analyser.getByteTimeDomainData(timeData);
-
-          ctx.beginPath();
-          const waveStep = Math.max(1, Math.floor(timeData.length / Math.max(1, width)));
-          for (let x = 0; x < width; x += 1) {
-            const sample = timeData[Math.min(timeData.length - 1, x * waveStep)];
-            const y = height * 0.34 + ((sample - 128) / 128) * height * 0.2;
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = 'rgba(244, 231, 197, 0.45)';
-          ctx.lineWidth = 1.15;
-          ctx.shadowColor = 'rgba(219, 190, 132, 0.32)';
-          ctx.shadowBlur = 5;
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-        }
-
-        const baseY = height - 7;
-        const gap = 2.4;
-        const barWidth = Math.max(2, (width - gap * (spectrumBars - 1)) / spectrumBars);
-        const sampleRate = audioContext ? audioContext.sampleRate : 48000;
-        const minBin = analyser ? Math.max(1, Math.floor(38 * analyser.fftSize / sampleRate)) : 2;
-        const maxBin = analyser
-          ? Math.min(frequencyData.length - 1, Math.floor(16000 * analyser.fftSize / sampleRate))
-          : 700;
-
-        for (let index = 0; index < spectrumBars; index += 1) {
-          let target = 0;
-          if (analyser && frequencyData && !audio.paused) {
-            const start = Math.max(1, Math.floor(minBin * Math.pow(maxBin / minBin, index / spectrumBars)));
-            const end = Math.max(start + 1, Math.floor(minBin * Math.pow(maxBin / minBin, (index + 1) / spectrumBars)));
-            let peak = 0;
-            for (let bin = start; bin <= Math.min(end, maxBin); bin += 1) {
-              if (frequencyData[bin] > peak) peak = frequencyData[bin];
-            }
-            target = Math.pow(Math.max(0, (peak - 24) / 231), 0.86);
-          }
-          const smoothing = target > spectrumLevels[index] ? 0.52 : 0.16;
-          spectrumLevels[index] += (target - spectrumLevels[index]) * smoothing;
-          spectrumPeaks[index] = Math.max(spectrumLevels[index], spectrumPeaks[index] - 0.012);
-
-          const x = index * (barWidth + gap);
-          const barHeight = 2 + spectrumLevels[index] * height * 0.69;
-          const y = baseY - barHeight;
-          const color = index < 17 ? '#caa66d' : index < 37 ? '#9dac87' : '#d9c9b8';
-          ctx.fillStyle = color;
-          ctx.globalAlpha = 0.42 + Math.min(0.58, spectrumLevels[index] * 0.8);
-          ctx.fillRect(x, y, barWidth, barHeight);
-
-          const peakY = baseY - 2 - spectrumPeaks[index] * height * 0.69;
-          ctx.globalAlpha = 0.55;
-          ctx.fillRect(x, peakY, barWidth, 1.5);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      function renderSpectrum() {
-        visualizerFrame = 0;
-        if (!analyser || audio.paused) {
-          drawSpectrumFrame();
-          return;
-        }
-        drawSpectrumFrame();
-        visualizerFrame = window.requestAnimationFrame(renderSpectrum);
-      }
-
-      function startSpectrum() {
-        if (!analyser) initializeAnalyzer();
-        if (spectrumState) spectrumState.textContent = analyser ? 'LIVE · ANALYSING' : 'AUDIO PLAYING';
-        if (analyser && !visualizerFrame) {
-          visualizerFrame = window.requestAnimationFrame(renderSpectrum);
-        } else {
-          drawSpectrumFrame();
-        }
-      }
-
-      function stopSpectrum() {
-        if (visualizerFrame) window.cancelAnimationFrame(visualizerFrame);
-        visualizerFrame = 0;
-        if (spectrumState) spectrumState.textContent = 'PAUSED';
-        drawSpectrumFrame();
-      }
-
-      if (visualizer && visualContext) {
-        resizeVisualizer();
-        window.addEventListener('resize', resizeVisualizer, { passive: true });
-        if ('ResizeObserver' in window) {
-          const visualizerObserver = new ResizeObserver(resizeVisualizer);
-          visualizerObserver.observe(visualizer);
-        }
+      function formatMusicTime(value) {
+        if (!Number.isFinite(value) || value < 0) return '0:00';
+        const minutes = Math.floor(value / 60);
+        const seconds = Math.floor(value % 60).toString().padStart(2, '0');
+        return minutes + ':' + seconds;
       }
 
       function updateVolume() {
@@ -10373,35 +10432,24 @@
         volume.style.setProperty('--volume', percent + '%');
       }
 
-      if (volume) {
-        updateVolume();
-        volume.addEventListener('input', updateVolume);
-      }
-
-      function formatMusicTime(value) {
-        if (!Number.isFinite(value) || value < 0) return '0:00';
-        const minutes = Math.floor(value / 60);
-        const seconds = Math.floor(value % 60).toString().padStart(2, '0');
-        return minutes + ':' + seconds;
-      }
-
       function updatePlaybackPosition() {
         const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
-        const ratio = total ? audio.currentTime / total : 0;
+        const ratio = total ? Math.min(1, audio.currentTime / total) : 0;
         progress.value = String(Math.round(ratio * 1000));
         progress.style.setProperty('--progress', (ratio * 100).toFixed(2) + '%');
         currentTime.textContent = formatMusicTime(audio.currentTime);
         duration.textContent = formatMusicTime(total);
       }
 
+      if (volume) {
+        updateVolume();
+        volume.addEventListener('input', updateVolume);
+      }
+
       play.addEventListener('click', function () {
         if (audio.paused) {
-          initializeAnalyzer();
-          if (audioContext && audioContext.state === 'suspended') {
-            audioContext.resume().catch(function () {});
-          }
           audio.play().catch(function () {
-            if (status) status.textContent = 'Не удалось запустить аудио. Проверь файл в assets/photos/.';
+            if (status) status.textContent = 'Не удалось запустить аудио. Проверь подключение.';
           });
         } else {
           audio.pause();
@@ -10421,14 +10469,12 @@
       });
       audio.addEventListener('playing', function () {
         card.classList.add('is-playing');
-        startSpectrum();
         play.textContent = 'Ⅱ';
         play.setAttribute('aria-label', 'Приостановить UFO LUV');
         if (status) status.textContent = 'Сейчас играет';
       });
       audio.addEventListener('pause', function () {
         card.classList.remove('is-playing');
-        stopSpectrum();
         play.textContent = '▶';
         play.setAttribute('aria-label', 'Воспроизвести UFO LUV');
         if (status && !audio.ended && audio.readyState >= 1) status.textContent = 'На паузе';
@@ -10437,16 +10483,14 @@
       audio.addEventListener('seeked', updatePlaybackPosition);
       audio.addEventListener('ended', function () {
         card.classList.remove('is-playing');
-        stopSpectrum();
         play.textContent = '↻';
         play.setAttribute('aria-label', 'Прослушать UFO LUV ещё раз');
         if (status) status.textContent = 'Композиция завершена';
       });
       audio.addEventListener('error', function () {
-        stopSpectrum();
         play.disabled = true;
         progress.disabled = true;
-        if (status) status.textContent = 'Не найден файл assets/photos/ufo-luv.mp3';
+        if (status) status.textContent = 'Не найден музыкальный файл';
       });
       progress.addEventListener('input', function () {
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
