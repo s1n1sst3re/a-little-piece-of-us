@@ -9511,6 +9511,19 @@
       .mini-play-button { animation: none !important; transition: none !important; }
     }
 
+
+    /* BOOK SWIPE FIX — reverse mobile page turns hinge on the opposite edge. */
+    @media (max-width: 760px) {
+      .book-flip-sheet.flip-mobile.flip-forward {
+        transform-origin: left center !important;
+        -webkit-transform-origin: left center !important;
+      }
+      .book-flip-sheet.flip-mobile.flip-backward {
+        transform-origin: right center !important;
+        -webkit-transform-origin: right center !important;
+      }
+    }
+
 </style>
 </head>
 <body>
