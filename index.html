@@ -8396,6 +8396,135 @@
       .final-manuscript-paper { transition: none !important; }
     }
 
+
+    /* FINAL SCROLL SCALE — keep the manuscript delicate within the keepsake box. */
+    .final-scene .final-scroll-wrap {
+      width: min(100%, 530px);
+    }
+    .final-scene .final-scroll-trigger {
+      width: min(100%, 390px);
+      min-height: 126px;
+    }
+    .final-scene .final-scroll-roll {
+      width: min(100%, 340px);
+      height: 30px;
+    }
+    .final-scene .final-scroll-roll-cap {
+      height: 36px;
+      width: 16px;
+    }
+    .final-scene .final-scroll-thread {
+      height: 48px;
+    }
+    .final-scene .final-scroll-tassel {
+      width: 18px;
+      height: 22px;
+    }
+    .final-scene .final-scroll-tassel i {
+      height: 10px;
+      margin-top: 13px;
+    }
+    .final-scene .final-scroll-action {
+      margin-top: 13px;
+      font-size: .54rem;
+    }
+    .final-scene .final-manuscript-paper {
+      width: min(calc(100% - 34px), 510px);
+    }
+    .final-scene .final-manuscript-content {
+      padding: 23px 34px 20px;
+    }
+    .final-scene .final-manuscript-content .final-archive-stamp {
+      margin-bottom: 15px;
+    }
+    .final-scene .final-manuscript-content .final-kicker {
+      margin-bottom: 11px;
+      font-size: .53rem;
+    }
+    .final-scene .final-manuscript-content h2 {
+      max-width: 430px;
+      margin-bottom: 14px;
+      font-size: clamp(1.8rem, 4.7vw, 2.85rem);
+    }
+    .final-scene .final-manuscript-content p {
+      max-width: 420px;
+      font-size: clamp(.94rem, 1.8vw, 1.06rem);
+      line-height: 1.68;
+    }
+    .final-scene .final-paper-handnote {
+      margin-top: 18px;
+      font-size: .94rem;
+    }
+    .final-scene .final-manuscript-content .final-date {
+      margin-top: 17px;
+      padding-top: 11px;
+    }
+    .final-scene .final-manuscript-flourish {
+      margin-top: 8px;
+      font-size: .9rem;
+    }
+    .final-scene .final-scroll-wrap.is-unrolled .final-manuscript-paper {
+      max-height: 590px;
+    }
+    @media (max-width: 760px) {
+      .final-scene .final-scroll-wrap {
+        width: min(100%, 460px);
+      }
+      .final-scene .final-scroll-trigger {
+        min-height: 116px;
+        width: 100%;
+        padding: 2px 8px 8px;
+      }
+      .final-scene .final-scroll-roll {
+        width: min(84%, 310px);
+        height: 28px;
+      }
+      .final-scene .final-scroll-thread {
+        height: 43px;
+      }
+      .final-scene .final-scroll-action {
+        margin-top: 12px;
+        font-size: .49rem;
+      }
+      .final-scene .final-manuscript-paper {
+        width: calc(100% - 26px);
+      }
+      .final-scene .final-manuscript-content {
+        padding: 21px 17px 18px;
+      }
+      .final-scene .final-manuscript-content::before {
+        inset: 8px;
+      }
+      .final-scene .final-manuscript-content .final-archive-stamp {
+        margin-bottom: 12px;
+        font-size: .46rem;
+      }
+      .final-scene .final-manuscript-content .final-kicker {
+        margin-bottom: 9px;
+        font-size: .49rem;
+      }
+      .final-scene .final-manuscript-content h2 {
+        font-size: clamp(1.65rem, 7vw, 2.2rem);
+        margin-bottom: 11px;
+      }
+      .final-scene .final-manuscript-content p {
+        font-size: .9rem;
+        line-height: 1.58;
+      }
+      .final-scene .final-paper-handnote {
+        margin-top: 14px;
+        font-size: .86rem;
+      }
+      .final-scene .final-manuscript-content .final-date {
+        margin-top: 13px;
+        padding-top: 9px;
+        font-size: .52rem;
+      }
+      .final-scene .final-scroll-wrap.is-unrolled .final-manuscript-paper {
+        max-height: 530px;
+      }
+    }
+
 </style>
 </head>
 <body>
