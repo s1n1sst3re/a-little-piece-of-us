@@ -9604,6 +9604,14 @@
       .mini-volume-area output { flex-basis: 19px; }
     }
 
+
+    /* Mobile audio volume is controlled by the device; give the seek bar the full row. */
+    @media (max-width: 760px) {
+      .mini-volume-area { display: none !important; }
+      .mini-controls-row { gap: 0; }
+      .mini-progress-area { flex: 1 1 100%; width: 100%; }
+    }
+
 </style>
 </head>
 <body>
