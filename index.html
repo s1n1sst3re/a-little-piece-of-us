@@ -8228,180 +8228,172 @@
     }
 
   
-    /* FINAL PAGE — pull the thread to unroll a keepsake manuscript. */
-    .book-ending-page .book-page-paper {
-      justify-content: flex-start !important;
-      padding-top: 58px !important;
+
+    /* FINAL KEEPSAKE — a rolled manuscript released by its golden thread. */
+    .final-scroll-wrap {
+      position: relative; width: min(100%, 650px); margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; perspective: 1100px;
     }
-    .book-ending-page .book-page-heading {
-      flex: 0 0 auto;
-      padding-bottom: 4px !important;
+    .final-scroll-trigger {
+      position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center;
+      width: min(100%, 470px); min-height: 158px; padding: 4px 20px 10px;
+      border: 0; background: transparent; color: #e7d19e; cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     }
-    .book-ending-page .book-page-heading h3 {
-      font-size: clamp(1.9rem, 3.8vw, 3rem) !important;
-    }
-    .book-ending-page .ending-scroll {
-      position: relative;
-      width: min(100%, 590px);
-      margin: 4px auto 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 2;
-    }
-    .book-ending-page .ending-scroll-pull {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      padding: 0 18px 8px;
-      border: 0;
-      background: transparent;
-      color: #80643b;
-      cursor: grab;
-      touch-action: manipulation;
-      font: inherit;
-      z-index: 3;
-    }
-    .book-ending-page .ending-scroll-thread {
-      display: block;
-      width: 2px;
-      height: 33px;
-      background: linear-gradient(90deg, #8b6636, #ead5a3 48%, #9b7543);
-      box-shadow: 0 0 5px rgba(111,77,34,.24);
-      transform-origin: top center;
-      transition: height .35s ease;
-    }
-    .book-ending-page .ending-scroll-tassel {
-      position: relative;
-      display: block;
-      width: 19px;
-      height: 19px;
-      margin-top: -1px;
-      border: 2px solid #a77e43;
-      border-radius: 50% 50% 48% 48%;
-      background: radial-gradient(circle at 35% 28%, #f5e4bd, #b88d50 65%, #76512d);
-      box-shadow: 0 3px 5px rgba(65,44,21,.25), inset 0 1px 2px rgba(255,255,255,.7);
-    }
-    .book-ending-page .ending-scroll-tassel::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 16px;
-      width: 8px;
-      height: 12px;
-      transform: translateX(-50%);
-      border-radius: 0 0 6px 6px;
-      background: linear-gradient(90deg, #8c6235, #d8b477, #8c6235);
-    }
-    .book-ending-page .ending-scroll-pull-label {
-      margin-top: 13px;
-      color: #927344;
-      font: 600 .58rem var(--sans);
-      letter-spacing: .22em;
-      transition: opacity .25s ease;
-    }
-    .book-ending-page .ending-scroll-pull:hover .ending-scroll-tassel {
-      box-shadow: 0 0 0 5px rgba(164,125,65,.1), 0 3px 7px rgba(65,44,21,.28);
-    }
-    .book-ending-page .ending-scroll-pull:active .ending-scroll-thread {
-      height: 48px;
-    }
-    .book-ending-page .ending-scroll-paper {
-      position: relative;
-      width: min(100%, 550px);
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transform: perspective(900px) rotateX(-9deg) translateY(-12px);
-      transform-origin: top center;
-      transition:
-        max-height 1.15s cubic-bezier(.2,.72,.22,1),
-        opacity .45s ease .18s,
-        transform .9s cubic-bezier(.2,.72,.22,1);
+    .final-scroll-trigger:focus-visible { outline: 1px solid rgba(226,194,126,.75); outline-offset: 7px; border-radius: 12px; }
+    .final-scroll-roll {
+      position: relative; display: block; width: min(100%, 410px); height: 34px;
+      border: 1px solid rgba(224,195,137,.7); border-radius: 18px; overflow: visible;
       background:
-        radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.78), transparent 70%),
-        repeating-linear-gradient(0deg, rgba(102,77,43,.035) 0 1px, transparent 1px 5px),
-        linear-gradient(100deg, #e8d8b8, #f8efd9 18%, #f2e7cf 82%, #dfcba7);
-      box-shadow: 0 12px 24px rgba(72,49,22,.2), inset 0 0 24px rgba(132,94,43,.12);
-      border-left: 1px solid rgba(145,105,53,.28);
-      border-right: 1px solid rgba(145,105,53,.28);
+        linear-gradient(180deg, rgba(255,255,255,.52), transparent 22%, rgba(80,48,20,.14) 53%, rgba(255,255,255,.12) 76%, transparent),
+        repeating-linear-gradient(90deg, rgba(124,88,44,.12) 0 2px, transparent 2px 6px),
+        linear-gradient(90deg, #c8a46c, #f1dfb8 18%, #d2b17b 50%, #f0dfb8 82%, #ae8148);
+      box-shadow: 0 11px 20px rgba(0,0,0,.28), inset 0 2px 3px rgba(255,255,255,.62), inset 0 -4px 7px rgba(91,58,25,.22);
+      transition: transform .75s cubic-bezier(.2,.72,.18,1), opacity .55s ease, filter .55s ease;
     }
-    .book-ending-page .ending-scroll.is-unrolled .ending-scroll-paper,
-    .book-ending-page .ending-scroll.is-unrolled .ending-scroll-paper {
-      max-height: 280px;
-      opacity: 1;
-      transform: perspective(900px) rotateX(0) translateY(0);
+    .final-scroll-roll-paper {
+      position: absolute; inset: 5px 15px; border-radius: 12px;
+      background: linear-gradient(180deg, #f8edcf, #ddc69b 48%, #f0dfb9);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.7), inset 0 -2px 4px rgba(92,62,29,.18);
     }
-    .book-ending-page .ending-scroll-rod {
-      position: relative;
-      height: 13px;
-      width: calc(100% + 24px);
-      margin-left: -12px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #e5c88e 0%, #a67b42 38%, #72502d 70%, #d2ad70 100%);
-      box-shadow: 0 3px 6px rgba(55,36,16,.25), inset 0 1px 1px rgba(255,255,255,.55);
+    .final-scroll-roll-cap {
+      position: absolute; top: -4px; width: 18px; height: 40px;
+      border: 1px solid rgba(231,204,148,.84); border-radius: 8px;
+      background: linear-gradient(90deg, #624626, #c59c5e 27%, #eed49a 50%, #98703d 76%, #533a22);
+      box-shadow: 0 3px 6px rgba(0,0,0,.3), inset 0 0 0 2px rgba(255,255,255,.12);
     }
-    .book-ending-page .ending-scroll-rod::before,
-    .book-ending-page .ending-scroll-rod::after {
-      content: "";
-      position: absolute;
-      top: -2px;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f0d7a1, #9b713c 72%, #634322);
-      box-shadow: 0 2px 4px rgba(54,36,17,.24);
+    .final-scroll-roll-cap-left { left: -7px; }
+    .final-scroll-roll-cap-right { right: -7px; }
+    .final-scroll-roll-glint {
+      position: absolute; left: 18%; right: 18%; top: 4px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent);
+      box-shadow: 0 0 8px rgba(255,235,191,.45);
     }
-    .book-ending-page .ending-scroll-rod::before { left: -5px; }
-    .book-ending-page .ending-scroll-rod::after { right: -5px; }
-    .book-ending-page .ending-scroll-text {
-      padding: 20px clamp(18px, 4vw, 38px) 18px;
-      color: #55432e;
-      font-family: Georgia, serif;
-      font-size: clamp(.88rem, 1.45vw, 1.04rem);
-      line-height: 1.72;
-      text-align: center;
-      text-shadow: 0 1px rgba(255,255,255,.6);
+    .final-scroll-thread {
+      display: block; width: 2px; height: 66px; margin-top: -1px; transform-origin: top center;
+      background: linear-gradient(90deg, #8b5d31, #f2d89e 48%, #956a38);
+      box-shadow: 0 0 7px rgba(221,183,112,.25);
+      transition: height .52s ease, transform .52s ease, opacity .42s ease;
     }
-    .book-ending-page .ending-scroll-text::before {
-      content: "✦   ПОСЛЕДНЯЯ ЗАПИСКА   ✦";
-      display: block;
-      margin-bottom: 12px;
-      color: #987344;
-      font: 600 .56rem var(--sans);
-      letter-spacing: .2em;
+    .final-scroll-tassel {
+      position: relative; display: flex; justify-content: center; gap: 1px; width: 21px; height: 25px;
+      margin-top: -2px; padding: 4px 3px 0; border: 1px solid #d6b777;
+      border-radius: 50% 50% 42% 42%;
+      background: radial-gradient(circle at 34% 25%, #f1dfb6, #a7773e 72%, #684321);
+      box-shadow: 0 4px 8px rgba(0,0,0,.32), inset 0 1px 2px rgba(255,255,255,.58);
+      transition: transform .55s cubic-bezier(.2,.72,.18,1), opacity .4s ease;
     }
-    .book-ending-page .ending-scroll-text::after {
-      content: "✧";
-      display: block;
-      margin-top: 12px;
-      color: #a17b42;
-      font-size: 1.15rem;
+    .final-scroll-tassel i {
+      display: block; width: 2px; height: 13px; margin-top: 15px; border-radius: 0 0 3px 3px;
+      background: linear-gradient(90deg, #80542d, #e0bd79, #96683a); transform-origin: top center;
     }
-    .book-ending-page .ending-scroll.is-unrolled .ending-scroll-pull {
-      cursor: default;
+    .final-scroll-action {
+      display: block; margin-top: 17px; color: #d7bd82;
+      font: 600 .58rem var(--sans); letter-spacing: .24em; text-shadow: 0 1px 8px rgba(0,0,0,.45);
+      transition: color .25s ease, opacity .35s ease, transform .35s ease;
     }
-    .book-ending-page .ending-scroll.is-unrolled .ending-scroll-thread {
-      height: 16px;
+    .final-scroll-trigger:hover .final-scroll-roll { filter: brightness(1.09); transform: translateY(-3px); }
+    .final-scroll-trigger:hover .final-scroll-tassel { transform: translateY(3px) rotate(4deg); }
+    .final-scroll-trigger:hover .final-scroll-action { color: #f0d99f; }
+    .final-manuscript-paper {
+      position: relative; z-index: 2; width: min(100% - 24px, 630px); max-height: 0;
+      margin: -4px auto 0; overflow: hidden; opacity: 0;
+      transform: perspective(1100px) rotateX(-15deg) scaleY(.08); transform-origin: top center;
+      border-left: 1px solid rgba(158,119,63,.48); border-right: 1px solid rgba(158,119,63,.48);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.8), transparent 56%),
+        repeating-linear-gradient(0deg, rgba(112,82,45,.035) 0 1px, transparent 1px 5px),
+        linear-gradient(100deg, #ddc69d 0%, #f4e8ca 12%, #f8efd9 50%, #e8d5b2 88%, #d5bd90 100%);
+      box-shadow: 0 22px 36px rgba(0,0,0,.29), inset 0 0 30px rgba(123,86,42,.14);
+      transition: max-height 1.25s cubic-bezier(.18,.72,.18,1), opacity .55s ease .18s,
+        transform 1.05s cubic-bezier(.18,.72,.18,1);
     }
+    .final-manuscript-paper::before, .final-manuscript-paper::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 15px; pointer-events: none; opacity: .48;
+      background: linear-gradient(90deg, rgba(106,73,36,.12), transparent);
+    }
+    .final-manuscript-paper::before { left: 0; }
+    .final-manuscript-paper::after { right: 0; transform: rotate(180deg); }
+    .final-manuscript-rod {
+      position: relative; z-index: 2; width: calc(100% + 30px); height: 17px; margin-left: -15px;
+      border: 1px solid rgba(232,205,151,.72); border-radius: 10px;
+      background: linear-gradient(180deg, #f0d9a8 0%, #ae8045 34%, #704b28 68%, #d0a96c 100%);
+      box-shadow: 0 4px 8px rgba(53,34,15,.3), inset 0 1px 2px rgba(255,255,255,.58);
+    }
+    .final-manuscript-rod::before, .final-manuscript-rod::after {
+      content: ""; position: absolute; top: -3px; width: 21px; height: 21px;
+      border: 1px solid rgba(232,205,151,.82); border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #f4dfb1, #a87940 68%, #674321);
+      box-shadow: 0 2px 5px rgba(50,32,14,.28);
+    }
+    .final-manuscript-rod::before { left: -7px; }
+    .final-manuscript-rod::after { right: -7px; }
+    .final-manuscript-content {
+      position: relative; padding: clamp(26px, 4vw, 42px) clamp(20px, 5vw, 54px) 25px;
+      color: #4b3b29; text-align: center;
+    }
+    .final-manuscript-content::before {
+      content: ""; position: absolute; inset: 13px; border: 1px solid rgba(139,103,54,.22); pointer-events: none;
+    }
+    .final-manuscript-content .final-archive-stamp {
+      display: inline-block; margin: 0 auto 21px; padding: 6px 10px;
+      border: 1px solid rgba(154,75,60,.55); color: rgba(144,70,56,.82);
+      font: 600 .5rem var(--sans); letter-spacing: .18em; transform: rotate(-2deg);
+    }
+    .final-manuscript-content .final-kicker {
+      margin-bottom: 15px; color: #987542; font: 600 .57rem var(--sans);
+      letter-spacing: .3em; text-transform: uppercase;
+    }
+    .final-manuscript-content h2 {
+      margin: 0 auto 19px; color: #403326;
+      font: 400 clamp(2rem, 5.2vw, 3.5rem)/1.08 var(--serif);
+      text-shadow: 0 1px 0 rgba(255,255,255,.48);
+    }
+    .final-manuscript-content p {
+      max-width: 500px; margin: 0 auto; color: #534533;
+      font: clamp(1.02rem, 2.1vw, 1.16rem)/1.82 var(--serif);
+    }
+    .final-paper-handnote {
+      display: block; margin: 25px 0 0; color: #927349;
+      font: italic 1.02rem/1.4 var(--serif); transform: rotate(-1.5deg);
+    }
+    .final-manuscript-content .final-date {
+      display: block; margin: 23px 0 0; padding-top: 15px;
+      border-top: 1px solid rgba(139,103,54,.2); color: #866c47;
+      font: .58rem var(--sans); letter-spacing: .2em;
+    }
+    .final-manuscript-flourish {
+      display: block; margin-top: 13px; color: #a17d49; font: 1rem var(--serif); letter-spacing: .22em;
+    }
+    .final-scroll-wrap.is-unrolled .final-scroll-roll {
+      transform: translateY(-20px) scaleX(.72); opacity: 0; filter: blur(1px);
+    }
+    .final-scroll-wrap.is-unrolled .final-scroll-thread {
+      height: 39px; transform: translateY(13px) rotate(5deg); opacity: .25;
+    }
+    .final-scroll-wrap.is-unrolled .final-scroll-tassel {
+      transform: translateY(18px) rotate(17deg) scale(.8); opacity: .2;
+    }
+    .final-scroll-wrap.is-unrolled .final-scroll-action { transform: translateY(-6px); color: #e7d19e; }
+    .final-scroll-wrap.is-unrolled .final-manuscript-paper {
+      max-height: 720px; opacity: 1; transform: perspective(1100px) rotateX(0) scaleY(1);
+    }
+    .final-scroll-wrap:not(.is-unrolled) .final-manuscript-paper { pointer-events: none; }
     @media (max-width: 760px) {
-      .book-ending-page .book-page-paper { padding: 46px 14px 28px !important; }
-      .book-ending-page .book-page-heading { padding-top: 6px !important; }
-      .book-ending-page .book-page-heading h3 { font-size: clamp(1.65rem, 7vw, 2.25rem) !important; }
-      .book-ending-page .ending-scroll { width: 100%; margin-top: 0; }
-      .book-ending-page .ending-scroll-paper { width: calc(100% - 14px); }
-      .book-ending-page .ending-scroll.is-unrolled .ending-scroll-paper { max-height: 320px; }
-      .book-ending-page .ending-scroll-text { padding: 15px 15px 12px; font-size: .88rem; line-height: 1.58; }
-      .book-ending-page .ending-scroll-pull-label { font-size: .52rem; }
+      .final-scroll-trigger { min-height: 148px; width: 100%; padding-inline: 8px; }
+      .final-scroll-roll { width: min(88%, 360px); height: 31px; }
+      .final-scroll-thread { height: 61px; }
+      .final-scroll-action { margin-top: 15px; font-size: .52rem; letter-spacing: .19em; }
+      .final-manuscript-paper { width: calc(100% - 10px); }
+      .final-manuscript-content { padding: 25px 17px 22px; }
+      .final-manuscript-content::before { inset: 9px; }
+      .final-manuscript-content h2 { font-size: clamp(1.85rem, 8vw, 2.55rem); }
+      .final-manuscript-content p { font-size: .98rem; line-height: 1.68; }
+      .final-paper-handnote { font-size: .92rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .book-ending-page .ending-scroll-paper,
-      .book-ending-page .ending-scroll-thread,
-      .book-ending-page .ending-scroll-pull-label {
-        transition: none !important;
-      }
+      .final-scroll-roll, .final-scroll-thread, .final-scroll-tassel, .final-scroll-action,
+      .final-manuscript-paper { transition: none !important; }
     }
 
 </style>
@@ -8638,19 +8630,34 @@
       <div class="final-scene-inner">
         <div class="keepsake-box" role="group" aria-label="Шкатулка с воспоминаниями">
           <span class="keepsake-box-tag" aria-hidden="true">A LITTLE PIECE OF US · 2025—2027</span>
-        <article class="final-letter-card">
-          <span class="paper-corner paper-corner-top" aria-hidden="true">✦</span>
-          <span class="final-paper-tape" aria-hidden="true"></span>
-          <span class="final-paper-margin" aria-hidden="true"></span>
-          <span class="final-paper-fold" aria-hidden="true"></span>
-          <div class="final-archive-stamp">ЛИСТ 21 · ЗИМА 2027</div>
-          <div class="final-kicker">a little christmas keepsake</div>
-          <h2>Пусть новый год принесёт чудеса</h2>
-          <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний — с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
-          <span class="final-paper-handnote">из тех дней, что хочется хранить</span>
-          <span class="final-date">С теплом, Захар · 2027</span>
-          <span class="paper-corner paper-corner-bottom" aria-hidden="true">✧</span>
-        </article>
+        <section class="final-scroll-wrap" id="final-scroll-wrap" aria-label="Свиток с новогодним письмом">
+          <button class="final-scroll-trigger" id="final-scroll-trigger" type="button"
+            aria-expanded="false" aria-controls="final-manuscript-paper"
+            aria-label="Потянуть за золотую ниточку и развернуть новогоднее письмо">
+            <span class="final-scroll-roll" aria-hidden="true">
+              <span class="final-scroll-roll-paper"></span>
+              <span class="final-scroll-roll-cap final-scroll-roll-cap-left"></span>
+              <span class="final-scroll-roll-cap final-scroll-roll-cap-right"></span>
+              <span class="final-scroll-roll-glint"></span>
+            </span>
+            <span class="final-scroll-thread" aria-hidden="true"></span>
+            <span class="final-scroll-tassel" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="final-scroll-action">ПОТЯНИ ЗА НИТОЧКУ</span>
+          </button>
+          <article class="final-manuscript-paper" id="final-manuscript-paper" aria-label="Новогоднее письмо" aria-hidden="true" inert>
+            <div class="final-manuscript-rod final-manuscript-rod-top" aria-hidden="true"></div>
+            <div class="final-manuscript-content">
+              <span class="final-archive-stamp">ЛИСТ 21 · ЗИМА 2027</span>
+              <div class="final-kicker">a little christmas keepsake</div>
+              <h2>Пусть новый год принесёт чудеса</h2>
+              <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний — с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
+              <span class="final-paper-handnote">из тех дней, что хочется хранить</span>
+              <span class="final-date">С теплом, Захар · 2027</span>
+              <span class="final-manuscript-flourish" aria-hidden="true">✦　✧　✦</span>
+            </div>
+            <div class="final-manuscript-rod final-manuscript-rod-bottom" aria-hidden="true"></div>
+          </article>
+        </section>
           <span class="keepsake-box-clasp" aria-hidden="true">✦</span>
         </div>
       </div>
@@ -8795,38 +8802,7 @@
         archiveStamp.append(stampWord, stampYear);
         paper.appendChild(archiveStamp);
       }
-      if (item.isEnding) {
-        const scroll = document.createElement('section');
-        scroll.className = 'ending-scroll';
-        scroll.setAttribute('aria-label', 'Секретная записка на последней странице');
-
-        const pull = document.createElement('button');
-        pull.type = 'button';
-        pull.className = 'ending-scroll-pull';
-        pull.setAttribute('aria-expanded', 'false');
-        pull.setAttribute('aria-label', 'Потянуть за ниточку и развернуть записку');
-        pull.innerHTML = '<span class="ending-scroll-thread" aria-hidden="true"></span><span class="ending-scroll-tassel" aria-hidden="true"></span><span class="ending-scroll-pull-label">ПОТЯНИ ЗА НИТОЧКУ</span>';
-
-        const scrollPaper = document.createElement('div');
-        scrollPaper.className = 'ending-scroll-paper';
-        const scrollTop = document.createElement('div');
-        scrollTop.className = 'ending-scroll-rod ending-scroll-rod-top';
-        const scrollText = document.createElement('div');
-        scrollText.className = 'ending-scroll-text';
-        scrollText.textContent = item.text;
-        const scrollBottom = document.createElement('div');
-        scrollBottom.className = 'ending-scroll-rod ending-scroll-rod-bottom';
-        scrollPaper.append(scrollTop, scrollText, scrollBottom);
-        pull.addEventListener('click', function () {
-          const opened = scroll.classList.toggle('is-unrolled');
-          pull.setAttribute('aria-expanded', String(opened));
-          pull.querySelector('.ending-scroll-pull-label').textContent = opened ? 'ЗАПИСКА РАСКРЫТА' : 'ПОТЯНИ ЗА НИТОЧКУ';
-        });
-        scroll.append(pull, scrollPaper);
-        paper.append(scroll);
-      } else {
-        paper.append(detail);
-      }
+      paper.append(detail);
       page.appendChild(paper);
       bookPagesRoot.appendChild(page);
       bookPageElements.push(page);
@@ -9243,6 +9219,20 @@
         if (bookOpened) showBookSpread(0, false);
       }
     });
+
+    const finalScrollWrap = document.getElementById('final-scroll-wrap');
+    const finalScrollTrigger = document.getElementById('final-scroll-trigger');
+    const finalManuscriptPaper = document.getElementById('final-manuscript-paper');
+    if (finalScrollWrap && finalScrollTrigger && finalManuscriptPaper) {
+      finalScrollTrigger.addEventListener('click', function () {
+        const opened = finalScrollWrap.classList.toggle('is-unrolled');
+        finalScrollTrigger.setAttribute('aria-expanded', String(opened));
+        finalScrollTrigger.querySelector('.final-scroll-action').textContent =
+          opened ? 'ЗАПИСКА РАЗВЁРНУТА · СВЕРНУТЬ' : 'ПОТЯНИ ЗА НИТОЧКУ';
+        finalManuscriptPaper.setAttribute('aria-hidden', String(!opened));
+        finalManuscriptPaper.inert = !opened;
+      });
+    }
 
     const finalScene = document.querySelector('.final-scene');
     if (finalScene) {
