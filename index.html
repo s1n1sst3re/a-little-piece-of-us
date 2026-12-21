@@ -9524,6 +9524,86 @@
       }
     }
 
+
+    /* Extra-small phone layout: album, title and play button on top;
+       seek and volume share one slim row underneath. */
+    .music-mini-player {
+      grid-template-columns: 58px minmax(0,1fr) 40px;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "vinyl meta play"
+        "vinyl controls controls";
+      gap: 7px 12px;
+      padding: 11px 13px;
+    }
+    .mini-controls-row {
+      grid-area: controls;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .mini-progress-area {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .mini-volume-area {
+      flex: 0 0 92px;
+      gap: 5px;
+      min-width: 0;
+    }
+    @media (max-width: 420px) {
+      .music-section { padding: 20px 10px 24px; }
+      .music-chapter-heading {
+        margin-bottom: 8px;
+        font-size: .55rem;
+        letter-spacing: .055em;
+      }
+      .music-chapter-heading::before,
+      .music-chapter-heading::after { width: 12px; }
+      .music-mini-player {
+        grid-template-columns: 41px minmax(0,1fr) 30px;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+          "vinyl meta play"
+          "vinyl controls controls";
+        gap: 5px 8px;
+        padding: 8px;
+        border-radius: 9px;
+      }
+      .mini-vinyl-stage { width: 41px; height: 41px; }
+      .mini-vinyl { width: 39px; height: 39px; }
+      .mini-track-meta { gap: 1px; }
+      .mini-track-overline { display: none; }
+      .mini-track-meta strong { font-size: .88rem; }
+      .mini-track-meta small { font-size: .52rem; }
+      .mini-track-meta .music-status {
+        font-size: .42rem;
+        line-height: 1.15;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .mini-play-button { width: 29px; height: 29px; font-size: .7rem; }
+      .mini-controls-row { gap: 8px; }
+      .mini-progress-area { flex: 1 1 auto; }
+      .mini-progress { height: 2.5px; }
+      .mini-time-row { margin-top: 3px; font-size: .42rem; }
+      .mini-volume-area { flex: 0 0 79px; gap: 4px; }
+      .mini-volume-area > span { font-size: .68rem; }
+      .mini-volume { min-width: 25px; height: 2.5px; }
+      .mini-volume-area output { flex-basis: 21px; font-size: .42rem; }
+    }
+    @media (max-width: 360px) {
+      .music-section { padding: 18px 9px 22px; }
+      .music-mini-player { grid-template-columns: 37px minmax(0,1fr) 28px; gap: 4px 7px; padding: 7px; }
+      .mini-vinyl-stage { width: 37px; height: 37px; }
+      .mini-vinyl { width: 35px; height: 35px; }
+      .mini-play-button { width: 27px; height: 27px; }
+      .mini-volume-area { flex-basis: 73px; gap: 3px; }
+      .mini-volume-area output { flex-basis: 19px; }
+    }
+
 </style>
 </head>
 <body>
@@ -9776,23 +9856,25 @@
           <button class="mini-play-button" id="music-play" type="button"
             aria-label="Воспроизвести UFO LUV" disabled>▶</button>
 
-          <div class="mini-progress-area">
-            <input class="mini-progress" id="music-progress" type="range"
-              min="0" max="1000" value="0" step="1"
-              aria-label="Позиция воспроизведения" disabled>
-            <div class="mini-time-row">
-              <span id="music-current-time">0:00</span>
-              <span id="music-duration">0:00</span>
+          <div class="mini-controls-row">
+            <div class="mini-progress-area">
+              <input class="mini-progress" id="music-progress" type="range"
+                min="0" max="1000" value="0" step="1"
+                aria-label="Позиция воспроизведения" disabled>
+              <div class="mini-time-row">
+                <span id="music-current-time">0:00</span>
+                <span id="music-duration">0:00</span>
+              </div>
             </div>
-          </div>
 
-          <div class="mini-volume-area">
-            <span aria-hidden="true">♫</span>
-            <label class="visually-hidden" for="music-volume">Громкость</label>
-            <input class="mini-volume" id="music-volume" type="range"
-              min="0" max="1" value="0.72" step="0.01"
-              aria-label="Громкость" aria-valuetext="72%">
-            <output id="music-volume-value" for="music-volume">72%</output>
+            <div class="mini-volume-area">
+              <span aria-hidden="true">♫</span>
+              <label class="visually-hidden" for="music-volume">Громкость</label>
+              <input class="mini-volume" id="music-volume" type="range"
+                min="0" max="1" value="0.72" step="0.01"
+                aria-label="Громкость" aria-valuetext="72%">
+              <output id="music-volume-value" for="music-volume">72%</output>
+            </div>
           </div>
 
           <audio id="archive-audio" preload="metadata">
