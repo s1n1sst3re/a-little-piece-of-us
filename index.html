@@ -9051,6 +9051,209 @@
       .music-tonearm { transition: none !important; }
     }
 
+
+    /* Compact turntable player: deck + controls side by side, live spectrum below. */
+    .music-player-card { display: block; }
+    .music-player-side {
+      display: grid;
+      grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr);
+      align-items: center;
+      gap: 14px 22px;
+      padding: 24px;
+      border: 0;
+    }
+    .music-turntable-wrap {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      width: 100%;
+      margin: 0;
+      align-self: center;
+    }
+    .music-turntable-plinth { height: clamp(180px, 22vw, 222px); }
+    .music-track-top { grid-column: 2; align-self: end; }
+    .music-controls { grid-column: 2; margin-top: 0; gap: 11px; }
+    .music-volume-row { grid-column: 2; margin-top: 0; }
+    .music-spectrum-frame {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin: 3px 0 0;
+      padding: 10px 13px 8px;
+    }
+    .music-wave { height: 78px; }
+    .music-player-foot { grid-column: 1 / -1; margin-top: 0; }
+
+    @media (max-width: 760px) {
+      .music-section { padding: 52px 12px 60px; }
+      .music-section-inner { width: min(100%, 520px); }
+      .music-title { margin-top: 10px; font-size: 2.18rem; }
+      .music-subtitle { margin-bottom: 15px; font-size: .72rem; }
+      .music-chapter-heading {
+        gap: 8px;
+        margin-bottom: 14px;
+        font-size: .62rem;
+        letter-spacing: .075em;
+      }
+      .music-player-card { border-radius: 11px; }
+      .music-player-side {
+        grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr);
+        gap: 9px 11px;
+        padding: 12px;
+      }
+      .music-turntable-wrap {
+        grid-row: 1 / span 3;
+        margin: 0;
+      }
+      .music-turntable-plinth {
+        height: clamp(122px, 37vw, 151px);
+        border-radius: 9px;
+      }
+      .music-deck-brand { top: 9px; left: 9px; font-size: .32rem; }
+      .music-deck-model { top: 9px; right: 8px; font-size: .25rem; }
+      .music-platter { left: 6%; width: 57%; }
+      .music-tonearm { right: 13%; width: 35%; }
+      .music-deck-speed { right: 8px; bottom: 10px; font-size: .3rem; }
+      .music-deck-caption { margin-top: 5px; font-size: .37rem; letter-spacing: .1em; }
+      .music-track-top { gap: 0; align-self: center; }
+      .music-track-info { gap: 4px; }
+      .music-overline { font-size: .4rem; letter-spacing: .13em; }
+      .music-track-info strong { font-size: 1.08rem; }
+      .music-track-info small { font-size: .58rem; line-height: 1.35; }
+      .music-status { margin-top: 1px; font-size: .54rem; line-height: 1.35; }
+      .music-controls { gap: 8px; align-self: center; }
+      .music-play-button { flex-basis: 39px; width: 39px; height: 39px; font-size: .85rem; }
+      .music-time-row { margin-top: 6px; font-size: .5rem; }
+      .music-progress { height: 4px; }
+      .music-volume-row { gap: 6px; align-self: start; }
+      .music-volume-icon { font-size: .82rem; }
+      .music-volume-row label { font-size: .39rem; letter-spacing: .08em; }
+      .music-volume-row output { flex-basis: 24px; font-size: .48rem; }
+      .music-volume { height: 3px; }
+      .music-spectrum-frame {
+        padding: 8px 9px 6px;
+        margin-top: 2px;
+        border-radius: 7px;
+      }
+      .music-spectrum-head { font-size: .37rem; letter-spacing: .1em; }
+      .music-spectrum-head span:first-child { min-width: 0; }
+      .music-spectrum-head span:last-child { white-space: nowrap; }
+      .music-wave { height: 52px; margin: 4px 0 1px; }
+      .music-spectrum-scale { font-size: .34rem; }
+      .music-player-foot { margin-top: 0; padding-top: 9px; font-size: .4rem; }
+    }
+    @media (max-width: 360px) {
+      .music-player-side { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 8px 9px; padding: 10px; }
+      .music-turntable-plinth { height: 119px; }
+      .music-track-info strong { font-size: 1rem; }
+      .music-track-info small { font-size: .54rem; }
+      .music-status { font-size: .5rem; }
+      .music-spectrum-head { font-size: .34rem; letter-spacing: .075em; }
+      .music-wave { height: 47px; }
+    }
+
+    /* A smaller parchment, unrolling slowly from the upper wooden spindle. */
+    .final-scene .final-manuscript-paper {
+      width: min(calc(100% - 64px), 438px);
+      max-height: 0;
+      transform: perspective(1200px) rotateX(-19deg) scaleY(.025) translateY(-8px);
+      transform-origin: top center;
+      filter: blur(.55px);
+      transition:
+        max-height 2.2s cubic-bezier(.26,.64,.26,1),
+        transform 2.05s cubic-bezier(.26,.64,.26,1) .12s,
+        opacity 1s ease .34s,
+        filter 1.5s ease .2s,
+        box-shadow 1.7s ease;
+    }
+    .final-scene .final-manuscript-content {
+      padding: 17px 25px 15px;
+    }
+    .final-scene .final-manuscript-content::before { inset: 9px; }
+    .final-scene .final-manuscript-content .final-archive-stamp {
+      margin-bottom: 10px;
+      padding: 5px 8px;
+      font-size: .44rem;
+    }
+    .final-scene .final-manuscript-content .final-kicker {
+      margin-bottom: 8px;
+      font-size: .48rem;
+    }
+    .final-scene .final-manuscript-content h2 {
+      max-width: 370px;
+      margin-bottom: 10px;
+      font-size: clamp(1.7rem, 3.8vw, 2.35rem);
+      line-height: 1.04;
+    }
+    .final-scene .final-manuscript-content p {
+      max-width: 370px;
+      font-size: .87rem;
+      line-height: 1.52;
+    }
+    .final-scene .final-paper-handnote {
+      margin-top: 11px;
+      font-size: .82rem;
+    }
+    .final-scene .final-manuscript-content .final-date {
+      margin-top: 11px;
+      padding-top: 8px;
+      font-size: .5rem;
+    }
+    .final-scene .final-manuscript-flourish { margin-top: 6px; font-size: .8rem; }
+    .final-scene .final-scroll-wrap.is-unrolled .final-manuscript-paper {
+      max-height: 470px;
+      opacity: 1;
+      transform: perspective(1200px) rotateX(0) scaleY(1) translateY(0);
+      filter: blur(0);
+    }
+    .final-scene .final-scroll-roll,
+    .final-scene .final-scroll-thread,
+    .final-scene .final-scroll-tassel,
+    .final-scene .final-scroll-action {
+      transition-duration: 1.65s;
+    }
+    .final-scene .final-scroll-wrap.is-unrolled .final-scroll-roll {
+      transform: translateY(-8px) scaleX(.86) scaleY(.84);
+      opacity: .84;
+      filter: brightness(1.04);
+    }
+    .final-scene .final-scroll-wrap.is-unrolled .final-scroll-thread {
+      height: 29px;
+      transform: translateY(7px) rotate(2deg);
+      opacity: .3;
+    }
+    .final-scene .final-scroll-wrap.is-unrolled .final-scroll-tassel {
+      transform: translateY(10px) rotate(8deg) scale(.86);
+      opacity: .42;
+    }
+    .final-scene .final-scroll-wrap.is-unrolled .final-scroll-tassel i {
+      animation: manuscriptTasselSettle 1.8s cubic-bezier(.22,.72,.24,1) both;
+    }
+    .final-scene .final-scroll-wrap.is-unrolled .final-scroll-tassel i:nth-child(2) { animation-delay: .08s; }
+    .final-scene .final-scroll-wrap.is-unrolled .final-scroll-tassel i:nth-child(3) { animation-delay: .16s; }
+    @keyframes manuscriptTasselSettle {
+      0% { transform: rotate(17deg); }
+      34% { transform: rotate(-9deg); }
+      67% { transform: rotate(4deg); }
+      100% { transform: rotate(0); }
+    }
+    @media (max-width: 760px) {
+      .final-scene .final-manuscript-paper { width: min(calc(100% - 44px), 378px); }
+      .final-scene .final-manuscript-content { padding: 16px 17px 14px; }
+      .final-scene .final-manuscript-content h2 { font-size: clamp(1.55rem, 6.5vw, 2rem); }
+      .final-scene .final-manuscript-content p { font-size: .82rem; line-height: 1.48; }
+      .final-scene .final-paper-handnote { margin-top: 9px; font-size: .78rem; }
+      .final-scene .final-scroll-wrap.is-unrolled .final-manuscript-paper { max-height: 435px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .final-scene .final-manuscript-paper,
+      .final-scene .final-scroll-roll,
+      .final-scene .final-scroll-thread,
+      .final-scene .final-scroll-tassel,
+      .final-scene .final-scroll-action {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -9339,22 +9542,7 @@
               <input class="music-volume" id="music-volume" type="range" min="0" max="1" value="0.72" step="0.01" aria-label="Громкость" aria-valuetext="72%">
               <output id="music-volume-value" for="music-volume">72%</output>
             </div>
-            <div class="music-player-foot">
-              <span><i></i> PERSONAL ARCHIVE</span>
-              <span>01 / 01</span>
-            </div>
-          </div>
 
-          <div class="music-sync-side" aria-live="polite">
-            <div class="music-sync-topline">
-              <span>СИНХРОННЫЕ ЗАМЕТКИ</span>
-              <span id="music-part">INTRO</span>
-            </div>
-            <div class="music-cue-frame">
-              <span class="music-cue-spark" aria-hidden="true">✦</span>
-              <p class="music-cue-text" id="music-cue-text">Иногда одна мелодия становится частью целой истории.</p>
-              <span class="music-cue-caption">WORDS BETWEEN THE NOTES</span>
-            </div>
             <div class="music-spectrum-frame">
               <div class="music-spectrum-head">
                 <span>ЖИВОЙ СПЕКТР · LIVE FREQUENCY</span>
@@ -9364,11 +9552,13 @@
                 aria-label="Спектрограмма музыки: низкие, средние и высокие частоты"></canvas>
               <div class="music-spectrum-scale"><span>BASS</span><span>MID</span><span>TREBLE</span></div>
             </div>
-            <div class="music-sync-footer">
-              <span id="music-cue-number">NOTE 01</span>
-              <span>PLAY IT SLOW</span>
+            <div class="music-player-foot">
+              <span><i></i> PERSONAL ARCHIVE</span>
+              <span>01 / 01</span>
             </div>
           </div>
+
+          
         </div>
       </div>
     </section>
@@ -9986,7 +10176,7 @@
     }
 
 
-    // Small local music player with original timed notes (not song lyrics).
+    // Compact archive player with live Web Audio frequency analysis.
     (function mountArchiveMusic() {
       const audio = document.getElementById('archive-audio');
       const card = document.getElementById('music-player-card');
@@ -9995,27 +10185,13 @@
       const currentTime = document.getElementById('music-current-time');
       const duration = document.getElementById('music-duration');
       const status = document.getElementById('music-status');
-      const part = document.getElementById('music-part');
       const volume = document.getElementById('music-volume');
       const volumeValue = document.getElementById('music-volume-value');
-      const cueText = document.getElementById('music-cue-text');
-      const cueNumber = document.getElementById('music-cue-number');
       const visualizer = document.getElementById('music-wave');
       const spectrumState = document.getElementById('music-spectrum-state');
       const visualContext = visualizer && visualizer.getContext ? visualizer.getContext('2d') : null;
-      if (!audio || !card || !play || !progress || !cueText) return;
+      if (!audio || !card || !play || !progress || !visualizer || !visualContext) return;
 
-      const cues = [
-        { at: 0, part: 'ИНТРО', text: 'Первые секунды — будто свет в окне зимним вечером.' },
-        { at: .045, part: 'КУПЛЕТ I', text: 'История начинается с любопытства и желания быть замеченным.' },
-        { at: .29, part: 'ПРИПЕВ', text: 'Большое чувство иногда звучит как целая отдельная вселенная.' },
-        { at: .48, part: 'КУПЛЕТ II', text: 'Даже самые красивые жесты не всегда говорят на одном языке.' },
-        { at: .68, part: 'ПРИПЕВ II', text: 'Мелодия возвращается — и вместе с ней знакомое настроение.' },
-        { at: .81, part: 'КУПЛЕТ III', text: 'Разные миры могут однажды найти общий ритм.' },
-        { at: .92, part: 'БРИДЖ', text: 'На мгновение всё замирает перед последним поворотом истории.' },
-        { at: .945, part: 'ФИНАЛЬНЫЙ ПРИПЕВ', text: 'Пусть самые тёплые истории продолжаются за пределами песни.' }
-      ];
-      let activeCue = -1;
       let audioContext = null;
       let analyser = null;
       let mediaSource = null;
@@ -10209,25 +10385,6 @@
         return minutes + ':' + seconds;
       }
 
-      function setCueFromProgress() {
-        const total = audio.duration;
-        if (!Number.isFinite(total) || total <= 0) return;
-        const ratio = audio.currentTime / total;
-        let nextCue = 0;
-        for (let index = 0; index < cues.length; index += 1) {
-          if (ratio >= cues[index].at) nextCue = index;
-        }
-        if (nextCue === activeCue) return;
-        activeCue = nextCue;
-        cueText.classList.add('is-changing');
-        window.setTimeout(function () {
-          cueText.textContent = cues[nextCue].text;
-          cueText.classList.remove('is-changing');
-        }, 170);
-        if (part) part.textContent = cues[nextCue].part;
-        if (cueNumber) cueNumber.textContent = 'NOTE ' + String(nextCue + 1).padStart(2, '0');
-      }
-
       function updatePlaybackPosition() {
         const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
         const ratio = total ? audio.currentTime / total : 0;
@@ -10235,7 +10392,6 @@
         progress.style.setProperty('--progress', (ratio * 100).toFixed(2) + '%');
         currentTime.textContent = formatMusicTime(audio.currentTime);
         duration.textContent = formatMusicTime(total);
-        setCueFromProgress();
       }
 
       play.addEventListener('click', function () {
