@@ -8739,6 +8739,124 @@
     }
     .music-art-corner { z-index: 2; }
 
+
+    /* Winter chapter polish: lifted heading, volume control and a livelier festive waveform. */
+    .music-chapter-heading {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      width: fit-content; max-width: 100%; margin: 0 auto 22px;
+      color: #d8c38e; font: .72rem var(--serif); letter-spacing: .12em;
+      text-align: center; text-wrap: balance;
+    }
+    .music-chapter-heading::before, .music-chapter-heading::after {
+      content: ""; display: block; width: clamp(24px, 5vw, 58px); height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(217,190,127,.7));
+    }
+    .music-chapter-heading::after { transform: scaleX(-1); }
+    .music-volume-row {
+      display: flex; align-items: center; gap: 10px; margin: 16px 0 0;
+      color: rgba(224,211,174,.7); min-width: 0;
+    }
+    .music-volume-icon { color: #d6bd83; font: 1rem var(--serif); }
+    .music-volume-row label {
+      flex: 0 0 auto; font: .48rem var(--sans); letter-spacing: .16em;
+    }
+    .music-volume {
+      --volume: 72%; appearance: none; flex: 1; min-width: 35px; width: 100%;
+      height: 4px; margin: 0; border-radius: 9px; outline: none; cursor: pointer;
+      background: linear-gradient(90deg, #d6ba7c 0 var(--volume), rgba(218,204,157,.17) var(--volume) 100%);
+    }
+    .music-volume::-webkit-slider-thumb {
+      appearance: none; width: 10px; height: 10px; border-radius: 50%;
+      border: 1px solid #f3e5bf; background: #b9955d;
+      box-shadow: 0 0 9px rgba(219,188,121,.38);
+    }
+    .music-volume::-moz-range-thumb {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1px solid #f3e5bf; background: #b9955d;
+      box-shadow: 0 0 9px rgba(219,188,121,.38);
+    }
+    .music-volume-row output {
+      flex: 0 0 29px; color: rgba(224,211,174,.57);
+      text-align: right; font: .55rem ui-monospace, monospace;
+    }
+    .music-wave {
+      position: relative; isolation: isolate; height: 43px; gap: 3px;
+      margin-top: 5px;
+      filter: drop-shadow(0 0 5px rgba(208,177,112,.16));
+    }
+    .music-wave i {
+      position: relative; z-index: 1; width: 3px; border-radius: 6px;
+      opacity: .56; animation: musicIdleWave 2.7s ease-in-out infinite alternate;
+      animation-delay: calc(var(--bar-index, 1) * -115ms);
+      will-change: transform, opacity;
+    }
+    .music-wave i:nth-child(4n + 1) {
+      background: linear-gradient(180deg, #f8e9ba, #b9955d);
+    }
+    .music-wave i:nth-child(4n + 2) {
+      background: linear-gradient(180deg, #dce8c9, #6e8b69);
+    }
+    .music-wave i:nth-child(4n + 3) {
+      background: linear-gradient(180deg, #eac6bc, #9b625a);
+    }
+    .music-wave i:nth-child(4n) {
+      background: linear-gradient(180deg, #f2f0df, #a5a58e);
+    }
+    .music-wave i:nth-child(8n + 1) { --bar-index: 1; }
+    .music-wave i:nth-child(8n + 2) { --bar-index: 2; }
+    .music-wave i:nth-child(8n + 3) { --bar-index: 3; }
+    .music-wave i:nth-child(8n + 4) { --bar-index: 4; }
+    .music-wave i:nth-child(8n + 5) { --bar-index: 5; }
+    .music-wave i:nth-child(8n + 6) { --bar-index: 6; }
+    .music-wave i:nth-child(8n + 7) { --bar-index: 7; }
+    .music-wave i:nth-child(8n) { --bar-index: 8; }
+    .music-player-card.is-playing .music-wave i {
+      opacity: 1;
+      animation: musicWave calc(470ms + var(--bar-index, 1) * 48ms) cubic-bezier(.35,.05,.55,.95) infinite alternate;
+      animation-delay: calc(var(--bar-index, 1) * -79ms);
+    }
+    .music-wave::before, .music-wave::after {
+      position: absolute; z-index: 2; top: -10px; pointer-events: none;
+      color: rgba(240,222,174,.8); text-shadow: 0 0 10px rgba(235,211,153,.55);
+      font: .8rem var(--serif); animation: musicSnowSpark 3.8s ease-in-out infinite;
+    }
+    .music-wave::before { content: "❄"; left: -13px; }
+    .music-wave::after {
+      content: "✧"; right: -13px; top: -5px; color: #d8b975;
+      animation-delay: -1.9s;
+    }
+    @keyframes musicIdleWave {
+      from { transform: scaleY(.58); opacity: .42; }
+      to { transform: scaleY(.94); opacity: .72; }
+    }
+    @keyframes musicWave {
+      0% { transform: scaleY(.16); opacity: .55; }
+      100% { transform: scaleY(1.2); opacity: 1; }
+    }
+    @keyframes musicSnowSpark {
+      0%, 100% { transform: translateY(3px) rotate(-12deg) scale(.8); opacity: .32; }
+      50% { transform: translateY(-5px) rotate(18deg) scale(1.22); opacity: 1; }
+    }
+    @media (max-width: 760px) {
+      .music-chapter-heading { gap: 9px; margin-bottom: 19px; font-size: .68rem; }
+      .music-volume-row { gap: 8px; }
+      .music-volume-row label { font-size: .44rem; }
+      .music-wave { gap: 2.5px; height: 40px; }
+      .music-wave i { width: 2.5px; }
+    }
+    @media (max-width: 390px) {
+      .music-chapter-heading { font-size: .62rem; letter-spacing: .08em; }
+      .music-volume-row { gap: 6px; }
+      .music-volume-row label { letter-spacing: .1em; }
+      .music-wave::before { left: -8px; }
+      .music-wave::after { right: -8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-wave i, .music-wave::before, .music-wave::after {
+        animation: none !important; will-change: auto;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -9013,6 +9131,7 @@
         <div class="music-kicker">one song · one little memory</div>
         <h2 class="music-title">UFO LUV</h2>
         <p class="music-subtitle">GONE.Fludd</p>
+        <p class="music-chapter-heading">маленькая музыкальная глава этого архива</p>
 
         <div class="music-player-card" id="music-player-card">
           <div class="music-player-side">
@@ -9043,6 +9162,12 @@
                 </div>
               </div>
             </div>
+            <div class="music-volume-row">
+              <span class="music-volume-icon" aria-hidden="true">♫</span>
+              <label for="music-volume">ГРОМКОСТЬ</label>
+              <input class="music-volume" id="music-volume" type="range" min="0" max="1" value="0.72" step="0.01" aria-label="Громкость" aria-valuetext="72%">
+              <output id="music-volume-value" for="music-volume">72%</output>
+            </div>
             <div class="music-player-foot">
               <span><i></i> PERSONAL ARCHIVE</span>
               <span>01 / 01</span>
@@ -9066,6 +9191,8 @@
               <i style="--h:37%"></i><i style="--h:62%"></i><i style="--h:85%"></i><i style="--h:43%"></i>
               <i style="--h:71%"></i><i style="--h:30%"></i><i style="--h:58%"></i><i style="--h:91%"></i>
               <i style="--h:46%"></i><i style="--h:69%"></i><i style="--h:34%"></i><i style="--h:55%"></i>
+              <i style="--h:63%"></i><i style="--h:39%"></i><i style="--h:82%"></i><i style="--h:52%"></i>
+              <i style="--h:28%"></i><i style="--h:76%"></i><i style="--h:44%"></i><i style="--h:94%"></i>
             </div>
             <div class="music-sync-footer">
               <span id="music-cue-number">NOTE 01</span>
@@ -9073,7 +9200,6 @@
             </div>
           </div>
         </div>
-        <p class="music-bottom-note">маленькая музыкальная глава этого архива</p>
       </div>
     </section>
 
@@ -9658,20 +9784,38 @@
       const duration = document.getElementById('music-duration');
       const status = document.getElementById('music-status');
       const part = document.getElementById('music-part');
+      const volume = document.getElementById('music-volume');
+      const volumeValue = document.getElementById('music-volume-value');
       const cueText = document.getElementById('music-cue-text');
       const cueNumber = document.getElementById('music-cue-number');
       if (!audio || !card || !play || !progress || !cueText) return;
 
       const cues = [
-        { at: 0, part: 'INTRO', text: 'Иногда одна мелодия становится частью целой истории.' },
-        { at: .12, part: 'VERSE I', text: 'Некоторые мгновения остаются с нами без единого снимка.' },
-        { at: .27, part: 'IN BETWEEN', text: 'У каждого воспоминания есть своё звучание.' },
-        { at: .41, part: 'CHORUS', text: 'Пусть эта мелодия хранит своё маленькое место в архиве.' },
-        { at: .58, part: 'VERSE II', text: 'Дни продолжаются, а отдельные моменты всё ещё рядом.' },
-        { at: .75, part: 'LAST CHORUS', text: 'Иногда достаточно нескольких нот, чтобы вернулось настроение.' },
-        { at: .91, part: 'OUTRO', text: 'Последние ноты — и ещё одна страница памяти.' }
+        { at: 0, part: 'ИНТРО', text: 'Первые секунды — будто свет в окне зимним вечером.' },
+        { at: .045, part: 'КУПЛЕТ I', text: 'История начинается с любопытства и желания быть замеченным.' },
+        { at: .29, part: 'ПРИПЕВ', text: 'Большое чувство иногда звучит как целая отдельная вселенная.' },
+        { at: .48, part: 'КУПЛЕТ II', text: 'Даже самые красивые жесты не всегда говорят на одном языке.' },
+        { at: .68, part: 'ПРИПЕВ II', text: 'Мелодия возвращается — и вместе с ней знакомое настроение.' },
+        { at: .81, part: 'КУПЛЕТ III', text: 'Разные миры могут однажды найти общий ритм.' },
+        { at: .92, part: 'БРИДЖ', text: 'На мгновение всё замирает перед последним поворотом истории.' },
+        { at: .945, part: 'ФИНАЛЬНЫЙ ПРИПЕВ', text: 'Пусть самые тёплые истории продолжаются за пределами песни.' }
       ];
       let activeCue = -1;
+
+      function updateVolume() {
+        if (!volume) return;
+        const value = Math.max(0, Math.min(1, Number(volume.value)));
+        audio.volume = value;
+        const percent = Math.round(value * 100);
+        if (volumeValue) volumeValue.textContent = percent + '%';
+        volume.setAttribute('aria-valuetext', percent + '%');
+        volume.style.setProperty('--volume', percent + '%');
+      }
+
+      if (volume) {
+        updateVolume();
+        volume.addEventListener('input', updateVolume);
+      }
 
       function formatMusicTime(value) {
         if (!Number.isFinite(value) || value < 0) return '0:00';
