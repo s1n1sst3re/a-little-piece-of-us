@@ -8857,6 +8857,200 @@
       }
     }
 
+
+    /* A real-time Web Audio spectrum and a vintage walnut turntable. */
+    .music-player-card {
+      grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);
+      border-color: rgba(218,204,157,.26);
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(184,145,86,.075), transparent 42%),
+        linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
+      box-shadow: 0 30px 85px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.055);
+    }
+    .music-player-side { padding: 25px 24px 21px; }
+    .music-turntable-wrap { width: 100%; margin: 0 auto 18px; }
+    .music-turntable-plinth {
+      position: relative; isolation: isolate; overflow: hidden;
+      width: 100%; height: 222px; border-radius: 13px;
+      border: 1px solid rgba(220,190,135,.57);
+      background:
+        repeating-linear-gradient(3deg, rgba(255,220,166,.025) 0 1px, transparent 1px 7px),
+        linear-gradient(112deg, rgba(255,255,255,.08), transparent 19%, rgba(0,0,0,.18) 49%, transparent 72%),
+        linear-gradient(135deg, #805d3c 0%, #553a27 28%, #34241b 56%, #795335 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,239,205,.34),
+        inset 0 -7px 12px rgba(0,0,0,.44),
+        0 13px 27px rgba(0,0,0,.34);
+    }
+    .music-turntable-plinth::before {
+      content: ""; position: absolute; z-index: -1; inset: 7px;
+      border: 1px solid rgba(237,211,167,.2); border-radius: 8px;
+      background:
+        radial-gradient(ellipse at 23% 23%, rgba(255,255,255,.07), transparent 38%),
+        linear-gradient(145deg, rgba(21,19,17,.25), rgba(6,7,7,.38));
+      box-shadow: inset 0 2px 8px rgba(0,0,0,.38);
+    }
+    .music-turntable-plinth::after {
+      content: ""; position: absolute; z-index: 4; left: 10px; right: 10px; bottom: 5px; height: 2px;
+      border-radius: 4px; background: linear-gradient(90deg, transparent, rgba(239,210,157,.42), transparent);
+      pointer-events: none;
+    }
+    .music-deck-brand, .music-deck-model, .music-deck-speed {
+      position: absolute; z-index: 5; color: rgba(244,224,184,.8);
+      font: .39rem var(--sans); letter-spacing: .2em;
+      text-shadow: 0 1px 2px rgba(0,0,0,.8);
+    }
+    .music-deck-brand { top: 14px; left: 17px; color: #e4c28a; font-weight: 700; }
+    .music-deck-model { top: 14px; right: 16px; font-size: .34rem; opacity: .58; }
+    .music-platter {
+      position: absolute; left: 7%; top: 51%; width: min(57%, 188px);
+      aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%;
+      display: grid; place-items: center;
+      background:
+        radial-gradient(circle, #777777 0 2%, #333536 2.8% 4%, #777675 4.8% 5.7%, #292b2d 6.5% 72%, #a5a19a 73% 75%, #343638 76% 100%);
+      border: 1px solid rgba(232,222,199,.36);
+      box-shadow: 0 5px 11px rgba(0,0,0,.65), inset 0 0 0 3px rgba(0,0,0,.38);
+    }
+    .music-vinyl-disc {
+      position: absolute; inset: 7px; overflow: hidden; border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 23%, rgba(255,255,255,.15), transparent 27%),
+        repeating-radial-gradient(circle at 50% 50%, #111214 0 1.5px, #28292b 2px 2.55px, #0a0b0c 3px 4px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 1px 7px rgba(0,0,0,.7);
+      transform: rotate(0deg);
+    }
+    .music-vinyl-disc::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 25deg, transparent 0deg, rgba(255,255,255,.13) 37deg, transparent 76deg, rgba(255,255,255,.045) 145deg, transparent 210deg, rgba(255,255,255,.09) 275deg, transparent 325deg);
+      mix-blend-mode: screen; pointer-events: none;
+    }
+    .music-vinyl-disc::after {
+      content: ""; position: absolute; inset: 17%; border: 1px solid rgba(255,255,255,.055);
+      border-radius: 50%; box-shadow: 0 0 0 8px rgba(255,255,255,.018), 0 0 0 17px rgba(255,255,255,.014);
+      pointer-events: none;
+    }
+    .music-vinyl-label {
+      position: absolute; left: 50%; top: 50%; width: 37%; aspect-ratio: 1;
+      overflow: hidden; border: 2px solid rgba(232,202,145,.88); border-radius: 50%;
+      transform: translate(-50%,-50%); background: #7a6343;
+      box-shadow: 0 0 0 3px rgba(9,10,10,.75), 0 1px 8px rgba(0,0,0,.9);
+    }
+    .music-vinyl-label img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .music-vinyl-spindle {
+      position: absolute; top: 50%; left: 50%; width: 5px; height: 5px;
+      transform: translate(-50%,-50%); border: 1px solid #e8d4a9; border-radius: 50%;
+      background: #33302b; box-shadow: 0 0 3px #000;
+    }
+    .music-player-card.is-playing .music-vinyl-disc {
+      animation: musicVinylSpin 1.8s linear infinite;
+    }
+    @keyframes musicVinylSpin { to { transform: rotate(360deg); } }
+    .music-tonearm-pivot {
+      position: absolute; z-index: 4; right: calc(15% - 9px); top: calc(17% - 5px);
+      width: 22px; height: 22px; border: 2px solid #c8b38f; border-radius: 50%;
+      background: radial-gradient(circle at 36% 30%, #eee1c5, #766b58 42%, #292a29 75%);
+      box-shadow: 0 2px 5px rgba(0,0,0,.8), inset 0 0 0 2px rgba(18,18,17,.8);
+    }
+    .music-tonearm {
+      position: absolute; z-index: 5; right: 15%; top: 17%; width: min(36%, 119px); height: 6px;
+      transform: rotate(37deg); transform-origin: calc(100% - 2px) 50%;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #f1e4c5, #9b927f 36%, #484b4a 68%, #d2c4a6);
+      box-shadow: 0 2px 3px rgba(0,0,0,.85);
+      transition: transform .72s cubic-bezier(.2,.8,.2,1);
+    }
+    .music-tonearm::after {
+      content: ""; position: absolute; right: -3px; top: -4px; width: 10px; height: 14px;
+      border-radius: 3px; background: linear-gradient(90deg,#333,#b2a58d,#48443d);
+    }
+    .music-tonearm-head {
+      position: absolute; left: -9px; top: -5px; width: 19px; height: 16px;
+      border: 1px solid rgba(235,220,190,.65); border-radius: 3px;
+      background: linear-gradient(145deg, #d2c2a2, #5d5a51 52%, #242625);
+      box-shadow: 0 2px 4px rgba(0,0,0,.7);
+    }
+    .music-tonearm-head::after {
+      content: ""; position: absolute; left: 4px; bottom: -5px; width: 1px; height: 7px;
+      background: #f0dfb8; transform: rotate(12deg); transform-origin: top;
+    }
+    .music-player-card.is-playing .music-tonearm { transform: rotate(43deg); }
+    .music-deck-led {
+      position: absolute; right: 12%; bottom: 24%; width: 5px; height: 5px;
+      border-radius: 50%; background: #766f56; box-shadow: 0 0 4px rgba(0,0,0,.8);
+    }
+    .music-player-card.is-playing .music-deck-led {
+      background: #e8be70; box-shadow: 0 0 5px #f4c778, 0 0 12px rgba(240,189,103,.85);
+      animation: musicDeckLed 1.4s ease-in-out infinite;
+    }
+    @keyframes musicDeckLed { 50% { opacity: .42; } }
+    .music-deck-switches {
+      position: absolute; right: 7%; bottom: 12%; display: flex; align-items: center; gap: 7px;
+    }
+    .music-deck-switches i {
+      display: block; width: 12px; height: 7px; border: 1px solid rgba(236,217,180,.55);
+      border-radius: 3px; background: linear-gradient(#b2a58b,#51483b);
+      box-shadow: 0 2px 2px rgba(0,0,0,.6);
+    }
+    .music-deck-speed { right: 22%; bottom: 13%; font-size: .36rem; opacity: .75; }
+    .music-deck-lid-mark {
+      position: absolute; right: 9%; top: 44%; color: rgba(227,197,143,.2); font: 1.1rem var(--serif);
+    }
+    .music-deck-caption {
+      display: flex; justify-content: space-between; gap: 10px; padding: 8px 4px 0;
+      color: rgba(220,204,166,.43); font: .39rem var(--sans); letter-spacing: .2em;
+    }
+    .music-track-top { margin-top: 5px; }
+    .music-track-info { gap: 5px; }
+    .music-track-info strong { font-size: 1.45rem; }
+    .music-controls { margin-top: 18px; }
+    .music-spectrum-frame {
+      position: relative; margin: 9px 0 13px; padding: 11px 12px 8px;
+      border: 1px solid rgba(218,204,157,.17); border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.025), transparent 40%),
+        rgba(6,10,8,.35);
+      box-shadow: inset 0 1px 8px rgba(0,0,0,.28);
+    }
+    .music-spectrum-head, .music-spectrum-scale {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      color: rgba(220,204,166,.52); font: .43rem var(--sans); letter-spacing: .17em;
+    }
+    .music-spectrum-head span:last-child { color: #d3b77b; }
+    .music-wave {
+      display: block; width: 100%; height: 106px; margin: 5px 0 2px;
+      overflow: visible;
+    }
+    .music-spectrum-scale { color: rgba(220,204,166,.36); font-size: .38rem; }
+    .music-sync-side { min-height: 330px; }
+    .music-cue-frame { flex: 1; }
+    @media (max-width: 760px) {
+      .music-player-card { grid-template-columns: minmax(0,1fr); }
+      .music-player-side { padding: 19px 18px 17px; }
+      .music-turntable-wrap { width: min(100%, 430px); }
+      .music-turntable-plinth { height: 218px; }
+      .music-platter { width: min(57%, 188px); }
+      .music-tonearm { width: min(36%, 119px); }
+      .music-sync-side { min-height: 270px; padding: 20px 18px 16px; }
+      .music-wave { height: 100px; }
+    }
+    @media (max-width: 390px) {
+      .music-turntable-plinth { height: 194px; }
+      .music-deck-brand { top: 12px; left: 13px; }
+      .music-deck-model { top: 12px; right: 12px; font-size: .29rem; }
+      .music-platter { left: 6%; width: 57%; }
+      .music-tonearm { right: 14%; width: 35%; }
+      .music-player-side { padding-inline: 15px; }
+      .music-spectrum-frame { padding-inline: 9px; }
+      .music-wave { height: 91px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-player-card.is-playing .music-vinyl-disc,
+      .music-player-card.is-playing .music-deck-led {
+        animation: none !important;
+      }
+      .music-tonearm { transition: none !important; }
+    }
+
 </style>
 </head>
 <body>
@@ -9084,48 +9278,6 @@
 
 
 
-    <section class="final-scene" aria-label="Последняя страница">
-      <span class="final-star final-star-one" aria-hidden="true">✦</span>
-      <span class="final-star final-star-two" aria-hidden="true">✧</span>
-      <span class="final-star final-star-three" aria-hidden="true">✦</span>
-      <div class="final-scene-inner">
-        <div class="keepsake-box" role="group" aria-label="Шкатулка с воспоминаниями">
-          <span class="keepsake-box-tag" aria-hidden="true">A LITTLE PIECE OF US · 2025—2027</span>
-        <section class="final-scroll-wrap" id="final-scroll-wrap" aria-label="Свиток с новогодним письмом">
-          <button class="final-scroll-trigger" id="final-scroll-trigger" type="button"
-            aria-expanded="false" aria-controls="final-manuscript-paper"
-            aria-label="Потянуть за золотую ниточку и развернуть новогоднее письмо">
-            <span class="final-scroll-roll" aria-hidden="true">
-              <span class="final-scroll-roll-paper"></span>
-              <span class="final-scroll-roll-cap final-scroll-roll-cap-left"></span>
-              <span class="final-scroll-roll-cap final-scroll-roll-cap-right"></span>
-              <span class="final-scroll-roll-glint"></span>
-            </span>
-            <span class="final-scroll-thread" aria-hidden="true"></span>
-            <span class="final-scroll-tassel" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="final-scroll-action">ПОТЯНИ ЗА НИТОЧКУ</span>
-          </button>
-          <article class="final-manuscript-paper" id="final-manuscript-paper" aria-label="Новогоднее письмо" aria-hidden="true" inert>
-            <div class="final-manuscript-rod final-manuscript-rod-top" aria-hidden="true"></div>
-            <div class="final-manuscript-content">
-              <span class="final-archive-stamp">ЛИСТ 21 · ЗИМА 2027</span>
-              <div class="final-kicker">a little christmas keepsake</div>
-              <h2>Пусть новый год принесёт чудеса</h2>
-              <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний — с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
-              <span class="final-paper-handnote">из тех дней, что хочется хранить</span>
-              <span class="final-date">С теплом, Захар · 2027</span>
-              <span class="final-manuscript-flourish" aria-hidden="true">✦　✧　✦</span>
-            </div>
-            <div class="final-manuscript-rod final-manuscript-rod-bottom" aria-hidden="true"></div>
-          </article>
-        </section>
-          <span class="keepsake-box-clasp" aria-hidden="true">✦</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-
     <section class="music-section" id="music" aria-label="Музыкальная страница">
       <div class="music-section-inner">
         <div class="music-kicker">one song · one little memory</div>
@@ -9135,14 +9287,33 @@
 
         <div class="music-player-card" id="music-player-card">
           <div class="music-player-side">
-            <div class="music-track-top">
-              <div class="music-artwork">
-                <img class="music-art-image" src="./assets/photos/обложкаUFOLUV.jpg" alt="Обложка UFO LUV" loading="eager" decoding="async">
-                <span class="music-art-image-shade" aria-hidden="true"></span>
-                <span class="music-art-corner">SIDE A · 01</span>
+            <div class="music-turntable-wrap">
+              <div class="music-turntable-plinth" role="img" aria-label="Винтажный проигрыватель с вращающейся виниловой пластинкой">
+                <span class="music-deck-brand">MONO · STEREO</span>
+                <span class="music-deck-model">AUTOMATIC TURNTABLE</span>
+                <div class="music-platter">
+                  <div class="music-vinyl-disc">
+                    <div class="music-vinyl-label">
+                      <img src="./assets/photos/обложкаUFOLUV.jpg" alt="" loading="eager" decoding="async">
+                      <span class="music-vinyl-spindle"></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="music-tonearm-pivot"></span>
+                <span class="music-tonearm"><i class="music-tonearm-head"></i></span>
+                <span class="music-deck-led"></span>
+                <div class="music-deck-switches" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </div>
+                <span class="music-deck-speed">33⅓ RPM</span>
+                <span class="music-deck-lid-mark" aria-hidden="true">✦</span>
               </div>
+              <div class="music-deck-caption"><span>WALNUT EDITION</span><span>33⅓ RPM · VINYL</span></div>
+            </div>
+
+            <div class="music-track-top">
               <div class="music-track-info">
-                <span class="music-overline">NOW PLAYING</span>
+                <span class="music-overline">NOW PLAYING · SIDE A</span>
                 <strong>UFO LUV</strong>
                 <small>GONE.Fludd · LIL CHILL</small>
                 <span class="music-status" id="music-status">Файл найден · готов к запуску</span>
@@ -9184,15 +9355,14 @@
               <p class="music-cue-text" id="music-cue-text">Иногда одна мелодия становится частью целой истории.</p>
               <span class="music-cue-caption">WORDS BETWEEN THE NOTES</span>
             </div>
-            <div class="music-wave" id="music-wave" aria-hidden="true">
-              <i style="--h:22%"></i><i style="--h:48%"></i><i style="--h:31%"></i><i style="--h:74%"></i>
-              <i style="--h:42%"></i><i style="--h:88%"></i><i style="--h:56%"></i><i style="--h:34%"></i>
-              <i style="--h:68%"></i><i style="--h:96%"></i><i style="--h:49%"></i><i style="--h:77%"></i>
-              <i style="--h:37%"></i><i style="--h:62%"></i><i style="--h:85%"></i><i style="--h:43%"></i>
-              <i style="--h:71%"></i><i style="--h:30%"></i><i style="--h:58%"></i><i style="--h:91%"></i>
-              <i style="--h:46%"></i><i style="--h:69%"></i><i style="--h:34%"></i><i style="--h:55%"></i>
-              <i style="--h:63%"></i><i style="--h:39%"></i><i style="--h:82%"></i><i style="--h:52%"></i>
-              <i style="--h:28%"></i><i style="--h:76%"></i><i style="--h:44%"></i><i style="--h:94%"></i>
+            <div class="music-spectrum-frame">
+              <div class="music-spectrum-head">
+                <span>ЖИВОЙ СПЕКТР · LIVE FREQUENCY</span>
+                <span id="music-spectrum-state">STANDBY</span>
+              </div>
+              <canvas class="music-wave" id="music-wave" width="720" height="180" role="img"
+                aria-label="Спектрограмма музыки: низкие, средние и высокие частоты"></canvas>
+              <div class="music-spectrum-scale"><span>BASS</span><span>MID</span><span>TREBLE</span></div>
             </div>
             <div class="music-sync-footer">
               <span id="music-cue-number">NOTE 01</span>
@@ -9202,6 +9372,48 @@
         </div>
       </div>
     </section>
+
+        <section class="final-scene" aria-label="Последняя страница">
+      <span class="final-star final-star-one" aria-hidden="true">✦</span>
+      <span class="final-star final-star-two" aria-hidden="true">✧</span>
+      <span class="final-star final-star-three" aria-hidden="true">✦</span>
+      <div class="final-scene-inner">
+        <div class="keepsake-box" role="group" aria-label="Шкатулка с воспоминаниями">
+          <span class="keepsake-box-tag" aria-hidden="true">A LITTLE PIECE OF US · 2025—2027</span>
+        <section class="final-scroll-wrap" id="final-scroll-wrap" aria-label="Свиток с новогодним письмом">
+          <button class="final-scroll-trigger" id="final-scroll-trigger" type="button"
+            aria-expanded="false" aria-controls="final-manuscript-paper"
+            aria-label="Потянуть за золотую ниточку и развернуть новогоднее письмо">
+            <span class="final-scroll-roll" aria-hidden="true">
+              <span class="final-scroll-roll-paper"></span>
+              <span class="final-scroll-roll-cap final-scroll-roll-cap-left"></span>
+              <span class="final-scroll-roll-cap final-scroll-roll-cap-right"></span>
+              <span class="final-scroll-roll-glint"></span>
+            </span>
+            <span class="final-scroll-thread" aria-hidden="true"></span>
+            <span class="final-scroll-tassel" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="final-scroll-action">ПОТЯНИ ЗА НИТОЧКУ</span>
+          </button>
+          <article class="final-manuscript-paper" id="final-manuscript-paper" aria-label="Новогоднее письмо" aria-hidden="true" inert>
+            <div class="final-manuscript-rod final-manuscript-rod-top" aria-hidden="true"></div>
+            <div class="final-manuscript-content">
+              <span class="final-archive-stamp">ЛИСТ 21 · ЗИМА 2027</span>
+              <div class="final-kicker">a little christmas keepsake</div>
+              <h2>Пусть новый год принесёт чудеса</h2>
+              <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний — с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
+              <span class="final-paper-handnote">из тех дней, что хочется хранить</span>
+              <span class="final-date">С теплом, Захар · 2027</span>
+              <span class="final-manuscript-flourish" aria-hidden="true">✦　✧　✦</span>
+            </div>
+            <div class="final-manuscript-rod final-manuscript-rod-bottom" aria-hidden="true"></div>
+          </article>
+        </section>
+          <span class="keepsake-box-clasp" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+  
+  </main>
 
   <footer class="footer">
     <img class="footer-elf" src="./assets/photos/pixelphoto.png" alt="Захар в костюме новогоднего эльфа" loading="lazy" decoding="async">
@@ -9788,6 +10000,9 @@
       const volumeValue = document.getElementById('music-volume-value');
       const cueText = document.getElementById('music-cue-text');
       const cueNumber = document.getElementById('music-cue-number');
+      const visualizer = document.getElementById('music-wave');
+      const spectrumState = document.getElementById('music-spectrum-state');
+      const visualContext = visualizer && visualizer.getContext ? visualizer.getContext('2d') : null;
       if (!audio || !card || !play || !progress || !cueText) return;
 
       const cues = [
@@ -9801,6 +10016,176 @@
         { at: .945, part: 'ФИНАЛЬНЫЙ ПРИПЕВ', text: 'Пусть самые тёплые истории продолжаются за пределами песни.' }
       ];
       let activeCue = -1;
+      let audioContext = null;
+      let analyser = null;
+      let mediaSource = null;
+      let frequencyData = null;
+      let timeData = null;
+      let visualizerFrame = 0;
+      let visualWidth = 0;
+      let visualHeight = 0;
+      let visualDpr = 1;
+      const spectrumBars = 54;
+      const spectrumLevels = new Float32Array(spectrumBars);
+      const spectrumPeaks = new Float32Array(spectrumBars);
+
+      function resizeVisualizer() {
+        if (!visualizer || !visualContext) return;
+        const rect = visualizer.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        visualDpr = Math.min(window.devicePixelRatio || 1, 2);
+        visualWidth = rect.width;
+        visualHeight = rect.height;
+        const pixelWidth = Math.round(visualWidth * visualDpr);
+        const pixelHeight = Math.round(visualHeight * visualDpr);
+        if (visualizer.width !== pixelWidth || visualizer.height !== pixelHeight) {
+          visualizer.width = pixelWidth;
+          visualizer.height = pixelHeight;
+        }
+        visualContext.setTransform(visualDpr, 0, 0, visualDpr, 0, 0);
+        drawSpectrumFrame();
+      }
+
+      function initializeAnalyzer() {
+        if (analyser || !visualContext) return Boolean(analyser);
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          if (spectrumState) spectrumState.textContent = 'SPECTRUM UNAVAILABLE';
+          return false;
+        }
+        try {
+          audioContext = new AudioContextClass();
+          analyser = audioContext.createAnalyser();
+          analyser.fftSize = 4096;
+          analyser.minDecibels = -92;
+          analyser.maxDecibels = -18;
+          analyser.smoothingTimeConstant = 0.78;
+          mediaSource = audioContext.createMediaElementSource(audio);
+          mediaSource.connect(analyser);
+          analyser.connect(audioContext.destination);
+          frequencyData = new Uint8Array(analyser.frequencyBinCount);
+          timeData = new Uint8Array(analyser.fftSize);
+          resizeVisualizer();
+          return true;
+        } catch (error) {
+          analyser = null;
+          if (spectrumState) spectrumState.textContent = 'SPECTRUM UNAVAILABLE';
+          if (status) status.textContent = 'Звук работает без визуализатора на этом устройстве';
+          return false;
+        }
+      }
+
+      function drawSpectrumFrame() {
+        if (!visualContext || !visualWidth || !visualHeight) return;
+        const ctx = visualContext;
+        const width = visualWidth;
+        const height = visualHeight;
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.strokeStyle = 'rgba(224, 211, 174, 0.085)';
+        ctx.lineWidth = 1;
+        for (let line = 1; line <= 3; line += 1) {
+          const y = Math.round((height * line) / 4) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        if (analyser && !audio.paused && frequencyData && timeData) {
+          analyser.getByteFrequencyData(frequencyData);
+          analyser.getByteTimeDomainData(timeData);
+
+          ctx.beginPath();
+          const waveStep = Math.max(1, Math.floor(timeData.length / Math.max(1, width)));
+          for (let x = 0; x < width; x += 1) {
+            const sample = timeData[Math.min(timeData.length - 1, x * waveStep)];
+            const y = height * 0.34 + ((sample - 128) / 128) * height * 0.2;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = 'rgba(244, 231, 197, 0.45)';
+          ctx.lineWidth = 1.15;
+          ctx.shadowColor = 'rgba(219, 190, 132, 0.32)';
+          ctx.shadowBlur = 5;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+
+        const baseY = height - 7;
+        const gap = 2.4;
+        const barWidth = Math.max(2, (width - gap * (spectrumBars - 1)) / spectrumBars);
+        const sampleRate = audioContext ? audioContext.sampleRate : 48000;
+        const minBin = analyser ? Math.max(1, Math.floor(38 * analyser.fftSize / sampleRate)) : 2;
+        const maxBin = analyser
+          ? Math.min(frequencyData.length - 1, Math.floor(16000 * analyser.fftSize / sampleRate))
+          : 700;
+
+        for (let index = 0; index < spectrumBars; index += 1) {
+          let target = 0;
+          if (analyser && frequencyData && !audio.paused) {
+            const start = Math.max(1, Math.floor(minBin * Math.pow(maxBin / minBin, index / spectrumBars)));
+            const end = Math.max(start + 1, Math.floor(minBin * Math.pow(maxBin / minBin, (index + 1) / spectrumBars)));
+            let peak = 0;
+            for (let bin = start; bin <= Math.min(end, maxBin); bin += 1) {
+              if (frequencyData[bin] > peak) peak = frequencyData[bin];
+            }
+            target = Math.pow(Math.max(0, (peak - 24) / 231), 0.86);
+          }
+          const smoothing = target > spectrumLevels[index] ? 0.52 : 0.16;
+          spectrumLevels[index] += (target - spectrumLevels[index]) * smoothing;
+          spectrumPeaks[index] = Math.max(spectrumLevels[index], spectrumPeaks[index] - 0.012);
+
+          const x = index * (barWidth + gap);
+          const barHeight = 2 + spectrumLevels[index] * height * 0.69;
+          const y = baseY - barHeight;
+          const color = index < 17 ? '#caa66d' : index < 37 ? '#9dac87' : '#d9c9b8';
+          ctx.fillStyle = color;
+          ctx.globalAlpha = 0.42 + Math.min(0.58, spectrumLevels[index] * 0.8);
+          ctx.fillRect(x, y, barWidth, barHeight);
+
+          const peakY = baseY - 2 - spectrumPeaks[index] * height * 0.69;
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(x, peakY, barWidth, 1.5);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function renderSpectrum() {
+        visualizerFrame = 0;
+        if (!analyser || audio.paused) {
+          drawSpectrumFrame();
+          return;
+        }
+        drawSpectrumFrame();
+        visualizerFrame = window.requestAnimationFrame(renderSpectrum);
+      }
+
+      function startSpectrum() {
+        if (!analyser) initializeAnalyzer();
+        if (spectrumState) spectrumState.textContent = analyser ? 'LIVE · ANALYSING' : 'AUDIO PLAYING';
+        if (analyser && !visualizerFrame) {
+          visualizerFrame = window.requestAnimationFrame(renderSpectrum);
+        } else {
+          drawSpectrumFrame();
+        }
+      }
+
+      function stopSpectrum() {
+        if (visualizerFrame) window.cancelAnimationFrame(visualizerFrame);
+        visualizerFrame = 0;
+        if (spectrumState) spectrumState.textContent = 'PAUSED';
+        drawSpectrumFrame();
+      }
+
+      if (visualizer && visualContext) {
+        resizeVisualizer();
+        window.addEventListener('resize', resizeVisualizer, { passive: true });
+        if ('ResizeObserver' in window) {
+          const visualizerObserver = new ResizeObserver(resizeVisualizer);
+          visualizerObserver.observe(visualizer);
+        }
+      }
 
       function updateVolume() {
         if (!volume) return;
@@ -9855,6 +10240,10 @@
 
       play.addEventListener('click', function () {
         if (audio.paused) {
+          initializeAnalyzer();
+          if (audioContext && audioContext.state === 'suspended') {
+            audioContext.resume().catch(function () {});
+          }
           audio.play().catch(function () {
             if (status) status.textContent = 'Не удалось запустить аудио. Проверь файл в assets/photos/.';
           });
@@ -9876,12 +10265,14 @@
       });
       audio.addEventListener('playing', function () {
         card.classList.add('is-playing');
+        startSpectrum();
         play.textContent = 'Ⅱ';
         play.setAttribute('aria-label', 'Приостановить UFO LUV');
         if (status) status.textContent = 'Сейчас играет';
       });
       audio.addEventListener('pause', function () {
         card.classList.remove('is-playing');
+        stopSpectrum();
         play.textContent = '▶';
         play.setAttribute('aria-label', 'Воспроизвести UFO LUV');
         if (status && !audio.ended && audio.readyState >= 1) status.textContent = 'На паузе';
@@ -9890,11 +10281,13 @@
       audio.addEventListener('seeked', updatePlaybackPosition);
       audio.addEventListener('ended', function () {
         card.classList.remove('is-playing');
+        stopSpectrum();
         play.textContent = '↻';
         play.setAttribute('aria-label', 'Прослушать UFO LUV ещё раз');
         if (status) status.textContent = 'Композиция завершена';
       });
       audio.addEventListener('error', function () {
+        stopSpectrum();
         play.disabled = true;
         progress.disabled = true;
         if (status) status.textContent = 'Не найден файл assets/photos/ufo-luv.mp3';
