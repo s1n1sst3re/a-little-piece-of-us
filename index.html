@@ -12199,7 +12199,7 @@
       gesture.lastTime = performance.now();
       event.preventDefault();
       if (!gesture.flip) return;
-      const rect = bookStage.getBoundingClientRect();
+      const rect = bookSpread.getBoundingClientRect();
       const pageWidth = Math.max(120, bookIsMobile ? rect.width : rect.width / 2);
       const travel = gesture.direction > 0
         ? Math.max(0, gesture.startX - event.clientX)
@@ -12244,7 +12244,7 @@
         : Math.max(0, endX - gesture.startX);
       const elapsed = Math.max(1, performance.now() - gesture.startTime);
       const velocity = travel / elapsed;
-      const rect = bookStage.getBoundingClientRect();
+      const rect = bookSpread.getBoundingClientRect();
       const pageWidth = Math.max(120, bookIsMobile ? rect.width : rect.width / 2);
       const progress = Math.max(0, Math.min(.96, travel / pageWidth));
       gesture.flip.progress = progress;
