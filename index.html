@@ -12003,7 +12003,265 @@
     }
 
 
-  </style>
+  
+
+    /* THE 22-PAGE ALBUM — shared paper, individual editorial compositions. */
+    #book-pages .book-page-paper {
+      isolation: isolate;
+      border: 1px solid rgba(126,99,62,.34) !important;
+      border-radius: 2px !important;
+      color: #4b4030 !important;
+      background:
+        radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.62),transparent 34%),
+        radial-gradient(ellipse at 91% 93%,rgba(143,111,66,.075),transparent 42%),
+        repeating-linear-gradient(0deg,rgba(103,79,47,.022) 0 1px,transparent 1px 5px),
+        linear-gradient(142deg,#f3ead8 0%,#e8dcc5 56%,#f0e6d3 100%) !important;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 0 26px rgba(116,84,43,.07),0 4px 12px rgba(43,31,20,.14) !important;
+    }
+    #book-pages .book-page-paper::after { inset:11px !important; border:1px solid rgba(136,105,63,.24) !important; pointer-events:none; }
+    #book-pages .book-page-topline {
+      align-items:center; padding:0 2px 10px !important; border-bottom:1px solid rgba(128,101,64,.28) !important;
+      color:#806b4e !important; font:.52rem/1.3 var(--sans) !important; letter-spacing:.16em !important;
+    }
+    #book-pages .book-page-heading { padding:17px 4px 11px !important; text-align:left !important; }
+    #book-pages .book-page-heading::before {
+      content:attr(data-chapter-label); display:block; margin-bottom:8px; color:#927b56;
+      font:.48rem/1.4 var(--sans); letter-spacing:.2em;
+    }
+    #book-pages .book-page-ornament { display:block; margin-bottom:5px; color:#a18453 !important; font-size:1rem !important; line-height:1; }
+    #book-pages .book-page-heading h3 {
+      max-width:100%; margin:4px 0 6px !important; color:#473c2d !important;
+      font:400 clamp(1.38rem,2.45vw,2.03rem)/1.12 var(--serif) !important;
+      letter-spacing:-.012em; text-wrap:balance;
+    }
+    #book-pages .book-page-subtitle { color:#927b58 !important; font:italic .76rem/1.5 var(--serif) !important; letter-spacing:.015em; }
+    #book-pages .book-page .memory-detail {
+      padding:12px 1px 25px !important; border-top:1px solid rgba(128,101,64,.2) !important;
+      color:#554a38 !important; font:.91rem/1.68 var(--serif) !important;
+    }
+    #book-pages .book-page .memory-copy { max-width:49ch; margin:0; color:#554a38; font:inherit; text-wrap:pretty; }
+    #book-pages .book-page .memory-photo-shelf { gap:11px !important; margin:16px 0 2px !important; padding:5px 2px 10px !important; align-items:start !important; }
+    #book-pages .book-page .memory-photo-button {
+      display:grid !important; grid-template-rows:minmax(0,1fr) 9px 22px !important;
+      align-content:stretch !important; align-items:stretch !important; width:100% !important;
+      height:158px !important; min-height:0 !important; max-height:none !important;
+      margin:0 !important; padding:6px !important; gap:3px !important;
+      border:1px solid rgba(133,103,63,.34) !important; border-radius:1px !important;
+      background:linear-gradient(145deg,#fffdf6,#eee4d1) !important;
+      box-shadow:0 4px 10px rgba(61,45,28,.15),inset 0 0 0 1px rgba(255,255,255,.64) !important;
+      transform:none !important; rotate:none !important;
+    }
+    #book-pages .book-page .memory-photo-button img {
+      display:block !important; width:100% !important; height:100% !important;
+      min-height:0 !important; max-height:none !important; aspect-ratio:auto !important;
+      object-fit:cover !important; object-position:center !important;
+      border:1px solid rgba(107,83,53,.17) !important; box-shadow:none !important;
+      filter:saturate(.96) contrast(1.02) !important;
+    }
+    #book-pages .book-page .photo-date-label {
+      height:9px !important; min-height:9px !important; max-height:9px !important; margin:0 !important;
+      overflow:hidden !important; color:#8a7658 !important; font:.4rem/9px var(--sans) !important;
+      letter-spacing:.07em !important; text-align:center; white-space:nowrap !important;
+    }
+    #book-pages .book-page .photo-handwritten-caption {
+      display:-webkit-box !important; height:22px !important; min-height:22px !important; max-height:22px !important;
+      margin:0 !important; overflow:hidden !important; color:#5f513c !important;
+      font:italic .57rem/1.12 var(--serif) !important; text-align:center !important;
+      -webkit-box-orient:vertical !important; -webkit-line-clamp:2 !important;
+    }
+    #book-pages .book-page .memory-video {
+      width:min(100%,390px); margin:15px auto 4px; padding:6px;
+      border:1px solid rgba(133,103,63,.28); background:linear-gradient(145deg,#fffdf6,#eee4d1);
+      box-shadow:0 4px 10px rgba(61,45,28,.12);
+    }
+    #book-pages .book-page .memory-video video { display:block; width:100%; max-height:175px; object-fit:contain; background:#d9ceb9; }
+    #book-pages .book-page .book-handwritten-note { color:#8a7658 !important; font:italic .62rem/1.3 var(--serif) !important; letter-spacing:.015em; }
+    #book-pages .book-page .book-date-seal {
+      color:#887452 !important; border-color:rgba(136,105,63,.32) !important;
+      background:rgba(244,235,216,.7) !important; font:.4rem/1.3 var(--sans) !important; letter-spacing:.12em !important;
+    }
+    #book-pages .book-page .book-archive-stamp { border-color:rgba(136,105,63,.4) !important; color:#887452 !important; background:rgba(246,239,222,.42) !important; }
+
+    /* 01 — First walk: one anchor photograph with two supporting frames. */
+    #book-pages .book-page[data-composition="opening-trio"] .book-page-heading { max-width:92%; padding-top:21px !important; }
+    #book-pages .book-page[data-composition="opening-trio"] .memory-photo-shelf { grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr) !important; grid-auto-rows:112px !important; }
+    #book-pages .book-page[data-composition="opening-trio"] .memory-photo-button { height:100% !important; }
+    #book-pages .book-page[data-composition="opening-trio"] .memory-photo-button:first-child { grid-row:1 / span 2; }
+
+    /* 02 — A quiet text-only page with generous margins. */
+    #book-pages .book-page[data-composition="quiet-note"] .book-page-heading { margin-top:34px; text-align:center !important; }
+    #book-pages .book-page[data-composition="quiet-note"] .memory-detail {
+      max-width:390px; margin:16px auto 0; padding:23px 18px 28px !important;
+      border-top:1px solid rgba(128,101,64,.28) !important; border-bottom:1px solid rgba(128,101,64,.18);
+      text-align:center; font-size:1rem !important; line-height:1.9 !important;
+    }
+    #book-pages .book-page[data-composition="quiet-note"] .memory-copy::before {
+      content:"“"; display:block; margin-bottom:3px; color:#a18453; font:2.5rem/.8 var(--serif);
+    }
+
+    /* 03 — June: a broad first frame followed by a small film strip. */
+    #book-pages .book-page[data-composition="summer-triptych"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; grid-auto-rows:116px !important; }
+    #book-pages .book-page[data-composition="summer-triptych"] .memory-photo-button { height:100% !important; }
+    #book-pages .book-page[data-composition="summer-triptych"] .memory-photo-button:first-child { grid-column:1 / -1; height:148px !important; }
+
+    /* 04 — Birthday note: a handwritten dedication. */
+    #book-pages .book-page[data-composition="birthday-letter"] .book-page-heading { margin-top:28px; padding-left:18px !important; border-left:1px solid rgba(145,116,72,.5); }
+    #book-pages .book-page[data-composition="birthday-letter"] .memory-detail {
+      margin:12px 10px 0 18px; padding:18px 0 0 16px !important; border-top:0 !important;
+      border-left:1px solid rgba(145,116,72,.28); font-size:.96rem !important; line-height:1.86 !important;
+    }
+
+    /* 05 — The first relationship photo gets a full, unhurried mount. */
+    #book-pages .book-page[data-composition="first-chapter"] .book-page-heading { max-width:92%; }
+    #book-pages .book-page[data-composition="first-chapter"] .memory-photo-shelf { grid-template-columns:minmax(0,1fr) !important; justify-items:center; }
+    #book-pages .book-page[data-composition="first-chapter"] .memory-photo-button { width:76% !important; height:226px !important; justify-self:center; }
+
+    /* 06 — Krasnodar: a three-column contact sheet. */
+    #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-shelf { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:8px !important; }
+    #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-button { height:112px !important; padding:5px !important; }
+    #book-pages .book-page[data-composition="city-contact-sheet"] .photo-handwritten-caption { font-size:.5rem !important; }
+
+    /* 07 — Birthday: paired prints and a small film frame below. */
+    #book-pages .book-page[data-composition="birthday-reel"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+    #book-pages .book-page[data-composition="birthday-reel"] .memory-photo-button { height:165px !important; }
+
+    /* 08 — Fugler find: two slightly different print proportions. */
+    #book-pages .book-page[data-composition="found-keepsake"] .memory-photo-shelf { grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr) !important; align-items:start !important; }
+    #book-pages .book-page[data-composition="found-keepsake"] .memory-photo-button { height:176px !important; }
+    #book-pages .book-page[data-composition="found-keepsake"] .memory-photo-button:nth-child(2) { margin-top:18px !important; }
+
+    /* 09 — August snapshot: one print aligned to the outer edge. */
+    #book-pages .book-page[data-composition="single-snapshot"] .memory-photo-shelf { grid-template-columns:minmax(0,1fr) !important; justify-items:end; }
+    #book-pages .book-page[data-composition="single-snapshot"] .memory-photo-button { width:78% !important; height:218px !important; }
+
+    /* 10 — September branch: balanced pair with breathing room. */
+    #book-pages .book-page[data-composition="september-pair"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; align-items:center !important; }
+    #book-pages .book-page[data-composition="september-pair"] .memory-photo-button { height:168px !important; }
+    #book-pages .book-page[data-composition="september-pair"] .memory-photo-button:first-child { margin-top:13px !important; }
+
+    /* 11 — School day: two-by-two documentary sheet. */
+    #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
+    #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-button { height:132px !important; }
+
+    /* 12 — Small gift: two compact keepsakes. */
+    #book-pages .book-page[data-composition="small-gift"] .memory-photo-shelf {
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-width:92%;
+      margin-right:auto !important; margin-left:auto !important;
+    }
+    #book-pages .book-page[data-composition="small-gift"] .memory-photo-button { height:158px !important; }
+
+    /* 13 — Cheetah gift: one leading frame and one narrow companion. */
+    #book-pages .book-page[data-composition="gift-story"] .memory-photo-shelf { grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr) !important; grid-auto-rows:116px !important; }
+    #book-pages .book-page[data-composition="gift-story"] .memory-photo-button { height:100% !important; }
+    #book-pages .book-page[data-composition="gift-story"] .memory-photo-button:first-child { grid-row:1 / span 2; }
+
+    /* 14 — October detail: an object-like print with a wide paper margin. */
+    #book-pages .book-page[data-composition="october-detail"] .memory-photo-shelf { grid-template-columns:minmax(0,1fr) !important; justify-items:center; }
+    #book-pages .book-page[data-composition="october-detail"] .memory-photo-button { width:64% !important; height:224px !important; }
+
+    /* 15 — Onigiri evening: one frame above two supporting details. */
+    #book-pages .book-page[data-composition="kitchen-sequence"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; grid-auto-rows:112px !important; }
+    #book-pages .book-page[data-composition="kitchen-sequence"] .memory-photo-button { height:100% !important; }
+    #book-pages .book-page[data-composition="kitchen-sequence"] .memory-photo-button:first-child { grid-column:1 / -1; height:142px !important; }
+
+    /* 16 — Handmade evening: a wide lead photograph and two details. */
+    #book-pages .book-page[data-composition="handmade-evening"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; grid-auto-rows:115px !important; }
+    #book-pages .book-page[data-composition="handmade-evening"] .memory-photo-button { height:100% !important; }
+    #book-pages .book-page[data-composition="handmade-evening"] .memory-photo-button:first-child { grid-column:1 / -1; height:144px !important; }
+
+    /* 17 — Quiet evening: two broad, matching frames. */
+    #book-pages .book-page[data-composition="shared-drawing"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; align-items:center !important; }
+    #book-pages .book-page[data-composition="shared-drawing"] .memory-photo-button { height:170px !important; }
+
+    /* 18 — November: a winter pair on the same baseline. */
+    #book-pages .book-page[data-composition="winter-portrait-pair"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; align-items:end !important; }
+    #book-pages .book-page[data-composition="winter-portrait-pair"] .memory-photo-button { height:164px !important; }
+    #book-pages .book-page[data-composition="winter-portrait-pair"] .memory-photo-button:nth-child(2) { margin-bottom:16px !important; }
+
+    /* 19 — First snow heart: one horizontal frame with generous margins. */
+    #book-pages .book-page[data-composition="snow-heart"] .memory-photo-shelf { grid-template-columns:minmax(0,1fr) !important; justify-items:center; }
+    #book-pages .book-page[data-composition="snow-heart"] .memory-photo-button { width:86% !important; height:192px !important; }
+
+    /* 20 — Snow keepsake: a narrow portrait with a note-like caption. */
+    #book-pages .book-page[data-composition="snow-keepsake"] .memory-photo-shelf { grid-template-columns:minmax(0,1fr) !important; justify-items:center; }
+    #book-pages .book-page[data-composition="snow-keepsake"] .memory-photo-button { width:68% !important; height:224px !important; }
+
+    /* 21 — Gingerbread: eight photographs in their original order. */
+    #book-pages .book-page[data-composition="gingerbread-contact"] .book-page-heading { padding-top:12px !important; padding-bottom:8px !important; }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .memory-detail { padding-top:9px !important; font-size:.82rem !important; line-height:1.45 !important; }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-shelf {
+      grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:7px !important; margin-top:10px !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-button {
+      grid-template-rows:minmax(0,1fr) 8px 19px !important; height:106px !important; padding:4px !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .photo-date-label {
+      height:8px !important; min-height:8px !important; max-height:8px !important; line-height:8px !important; font-size:.36rem !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .photo-handwritten-caption {
+      height:19px !important; min-height:19px !important; max-height:19px !important; font-size:.48rem !important;
+    }
+
+    /* 22 — The closing leaf remains a centered promise of another chapter. */
+    #book-pages .book-page[data-composition="next-chapter"] .book-page-paper {
+      background:
+        radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.68),transparent 50%),
+        repeating-linear-gradient(0deg,rgba(104,78,43,.02) 0 1px,transparent 1px 5px),
+        linear-gradient(145deg,#f4ecd9,#e4d7bd 62%,#f0e5d0) !important;
+    }
+
+    @media (max-width:760px) {
+      #book-pages .book-page-heading { padding-top:15px !important; }
+      #book-pages .book-page .memory-copy { font-size:.87rem; line-height:1.62; }
+      #book-pages .book-page .memory-photo-shelf { gap:8px !important; }
+      #book-pages .book-page .memory-photo-button { height:138px !important; }
+      #book-pages .book-page[data-composition="opening-trio"] .memory-photo-shelf,
+      #book-pages .book-page[data-composition="gift-story"] .memory-photo-shelf { grid-auto-rows:100px !important; }
+      #book-pages .book-page[data-composition="opening-trio"] .memory-photo-button:first-child,
+      #book-pages .book-page[data-composition="gift-story"] .memory-photo-button:first-child { height:100% !important; }
+      #book-pages .book-page[data-composition="first-chapter"] .memory-photo-button,
+      #book-pages .book-page[data-composition="single-snapshot"] .memory-photo-button,
+      #book-pages .book-page[data-composition="october-detail"] .memory-photo-button,
+      #book-pages .book-page[data-composition="snow-heart"] .memory-photo-button,
+      #book-pages .book-page[data-composition="snow-keepsake"] .memory-photo-button { height:198px !important; }
+      #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-shelf { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important; }
+      #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-button { height:94px !important; padding:4px !important; }
+      #book-pages .book-page[data-composition="city-contact-sheet"] .photo-handwritten-caption { font-size:.43rem !important; }
+      #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-shelf { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important; }
+      #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-button { height:102px !important; }
+      #book-pages .book-page[data-composition="quiet-note"] .book-page-heading,
+      #book-pages .book-page[data-composition="birthday-letter"] .book-page-heading { margin-top:15px; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      #book-pages .book-page .memory-photo-button { transition:none !important; }
+    }
+
+    /* Slightly slower physical page turns, without changing gesture thresholds. */
+    .book-flip-sheet.flip-forward,
+    .book-flip-sheet.flip-backward { animation-duration:900ms !important; }
+    .book-flip-sheet.flip-forward::before,
+    .book-flip-sheet.flip-backward::before,
+    .book-flip-sheet.flip-forward::after,
+    .book-flip-sheet.flip-backward::after { animation-duration:900ms !important; }
+    @media (max-width:760px) {
+      .book-flip-sheet.flip-forward,
+      .book-flip-sheet.flip-backward,
+      .book-flip-sheet.flip-forward::before,
+      .book-flip-sheet.flip-backward::before,
+      .book-flip-sheet.flip-forward::after,
+      .book-flip-sheet.flip-backward::after { animation-duration:850ms !important; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .book-flip-sheet.flip-forward,
+      .book-flip-sheet.flip-backward,
+      .book-flip-sheet.flip-forward::before,
+      .book-flip-sheet.flip-backward::before,
+      .book-flip-sheet.flip-forward::after,
+      .book-flip-sheet.flip-backward::after { animation-duration:0ms !important; }
+    }
+
+</style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -12385,6 +12643,22 @@
     const bookContentsClose = document.getElementById('book-contents-close');
     const bookCoverOpenHint = document.getElementById('book-cover-open-hint');
     const bookPageElements = [];
+    // Individual compositions, bound to the existing chronological memory order.
+    const bookPageCompositions = [
+      'opening-trio', 'quiet-note', 'summer-triptych', 'birthday-letter',
+      'first-chapter', 'city-contact-sheet', 'birthday-reel', 'found-keepsake',
+      'single-snapshot', 'september-pair', 'school-contact-sheet', 'small-gift',
+      'gift-story', 'october-detail', 'kitchen-sequence', 'handmade-evening',
+      'shared-drawing', 'winter-portrait-pair', 'snow-heart', 'snow-keepsake',
+      'gingerbread-contact', 'next-chapter'
+    ];
+    const bookChapterLabels = {
+      beginning: 'ПЕРВЫЕ ГЛАВЫ',
+      places: 'МЕСТА И ДОРОГИ',
+      dates: 'ВАЖНЫЕ ДАТЫ',
+      moments: 'ПОВСЕДНЕВНЫЕ ИСТОРИИ',
+      ending: 'НОВАЯ ГЛАВА'
+    };
 
     function formatBookDate(value) {
       const parts = value.split('.');
@@ -12394,7 +12668,11 @@
 
     memories.forEach(function (item, index) {
       const page = document.createElement('article');
+      const composition = bookPageCompositions[index] || 'archive-page';
       page.className = 'book-page' + (item.date === '26.12.2026' ? ' book-gingerbread-page' : '') + (item.isEnding ? ' book-ending-page' : '');
+      page.dataset.composition = composition;
+      page.dataset.group = item.group;
+      page.dataset.pageNumber = String(index + 1);
       page.setAttribute('data-memory-date', item.date);
       page.setAttribute('aria-label', 'Страница ' + String(index + 1) + ': ' + item.title);
 
@@ -12413,6 +12691,7 @@
 
       const heading = document.createElement('div');
       heading.className = 'book-page-heading';
+      heading.dataset.chapterLabel = bookChapterLabels[item.group] || 'АРХИВ ВОСПОМИНАНИЙ';
       const ornament = document.createElement('span');
       ornament.className = 'book-page-ornament';
       ornament.textContent = ['✦','✧','❀','✧'][index % 4];
@@ -12447,7 +12726,10 @@
 
       const detail = document.createElement('div');
       detail.className = 'memory-detail';
-      detail.textContent = item.text;
+      const copy = document.createElement('p');
+      copy.className = 'memory-copy';
+      copy.textContent = item.text;
+      detail.appendChild(copy);
 
       const ephemera = document.createElement('span');
       ephemera.className = 'book-ephemera ephemera-' + (index % 4);
@@ -13069,8 +13351,8 @@
       const progress = Math.max(0, Math.min(.96, gesture.progress));
       const speed = Math.max(0, Math.min(1.2, Math.abs(velocity || 0)));
       const duration = commit
-        ? Math.round(Math.max(285, Math.min(470, 330 + (1 - progress) * 150 - speed * 34)))
-        : Math.round(Math.max(270, Math.min(400, 280 + progress * 125)));
+        ? Math.round(Math.max(315, Math.min(510, 365 + (1 - progress) * 165 - speed * 30)))
+        : Math.round(Math.max(300, Math.min(440, 310 + progress * 130)));
 
       sheet.classList.remove('is-dragging', 'flip-forward', 'flip-backward');
       sheet.classList.add('is-settling');
