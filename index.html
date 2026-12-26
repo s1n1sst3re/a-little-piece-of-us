@@ -11052,6 +11052,17 @@
     }
 
 
+  
+
+    .book-flip-sheet.is-dragging::before {
+      opacity: calc(var(--flip-progress, 0) * .44) !important;
+    }
+
+    .book-flip-sheet.is-dragging::after {
+      opacity: calc(var(--flip-progress, 0) * .18) !important;
+    }
+
+
   </style>
 </head>
 <body>
@@ -11756,10 +11767,15 @@
           bookSpread.style.display = '';
           bookSpreadIndex = bookSpreadTotal() - 1;
           showBookSpread(-1, false);
+          bookPrev.disabled = true;
+          bookNext.disabled = true;
+          bookClose.disabled = true;
           bookStage.classList.add('is-returning-from-back');
           window.setTimeout(function () {
             bookBackCover.classList.remove('is-visible');
             bookStage.classList.remove('is-returning-from-back');
+            showBookSpread(-1, false);
+            bookClose.disabled = false;
             bookIsTurning = false;
           }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360);
         }
@@ -11799,6 +11815,9 @@
         bookLastTurnDirection = direction;
         bookSpreadIndex = next;
         showBookSpread(direction, true);
+        bookPrev.disabled = true;
+        bookNext.disabled = true;
+        bookClose.disabled = true;
         const featurePage = nextGroup.length ? bookPageElements[nextGroup[0]] : null;
         const reducedFeatureMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!featurePage || reducedFeatureMotion) {
@@ -11815,6 +11834,8 @@
           featureFinished = true;
           window.clearTimeout(featureTimer);
           featurePage.classList.remove(featureClass);
+          showBookSpread(direction, false);
+          bookClose.disabled = false;
           bookIsTurning = false;
         }
         featurePage.addEventListener('animationend', finishFeatureTurn);
@@ -12191,6 +12212,7 @@
         ? -gesture.flip.progress * 176
         : gesture.flip.progress * 176;
       const lift = Math.sin(gesture.flip.progress * Math.PI) * 8;
+      gesture.flip.sheet.style.setProperty('--flip-progress', gesture.flip.progress.toFixed(3));
       gesture.flip.sheet.style.transform =
         'rotateY(' + angle.toFixed(2) + 'deg) translateZ(' + lift.toFixed(2) + 'px)';
     });
@@ -12228,6 +12250,7 @@
       gesture.flip.progress = progress;
       const angle = gesture.direction > 0 ? -progress * 176 : progress * 176;
       const lift = Math.sin(progress * Math.PI) * 8;
+      gesture.flip.sheet.style.setProperty('--flip-progress', progress.toFixed(3));
       gesture.flip.sheet.style.transform =
         'rotateY(' + angle.toFixed(2) + 'deg) translateZ(' + lift.toFixed(2) + 'px)';
       const commit = !cancelled && (
