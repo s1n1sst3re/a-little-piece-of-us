@@ -5879,6 +5879,17 @@
     }
 
 
+    /* The gingerbread memory becomes a standalone feature leaf on desktop. */
+    .book-gingerbread-page {
+      grid-column: 1 / -1;
+      padding: 17px 19px;
+      border: 0 !important;
+    }
+    .book-gingerbread-page.book-left-page,
+    .book-gingerbread-page.book-right-page {
+      border: 0 !important;
+    }
+
     /* THE LAST LEAF — a true full-width closing spread on desktop. */
     .book-ending-page {
       grid-column: 1 / -1;
@@ -10377,10 +10388,41 @@
     let bookIsTurning = false;
 
     function bookSpreadSize() { return bookIsMobile ? 1 : 2; }
-    function bookSpreadTotal() { return Math.ceil(bookPageElements.length / bookSpreadSize()); }
+    function isSpecialBookPage(index) {
+      const page = bookPageElements[index];
+      return !!page && (page.classList.contains('book-gingerbread-page') ||
+        page.classList.contains('book-ending-page'));
+    }
+    function bookSpreadGroups() {
+      if (bookIsMobile) return bookPageElements.map(function (_, index) { return [index]; });
+      const groups = [];
+      let index = 0;
+      while (index < bookPageElements.length) {
+        if (isSpecialBookPage(index)) {
+          groups.push([index]);
+          index += 1;
+          continue;
+        }
+        const nextIsSpecial = isSpecialBookPage(index + 1);
+        if (index + 1 < bookPageElements.length && !nextIsSpecial) {
+          groups.push([index, index + 1]);
+          index += 2;
+        } else {
+          groups.push([index]);
+          index += 1;
+        }
+      }
+      return groups;
+    }
+    function bookSpreadIndexForPage(pageIndex) {
+      const groups = bookSpreadGroups();
+      const found = groups.findIndex(function (group) { return group.includes(pageIndex); });
+      return found >= 0 ? found : 0;
+    }
+    function bookSpreadTotal() { return bookSpreadGroups().length; }
 
     let bookLastReadPage = loadBookProgress();
-    let bookSpreadIndex = Math.floor(bookLastReadPage / bookSpreadSize());
+    let bookSpreadIndex = bookSpreadIndexForPage(bookLastReadPage);
 
     function updateBookResumeHint() {
       if (!bookCoverOpenHint) return;
@@ -10394,25 +10436,28 @@
     updateBookResumeHint();
 
     function showBookSpread(direction, updateBookmark) {
-      const total = bookSpreadTotal();
+      const groups = bookSpreadGroups();
+      const total = groups.length;
       bookSpreadIndex = Math.max(0, Math.min(total - 1, bookSpreadIndex));
+      const activePages = groups[bookSpreadIndex] || [];
+      const firstPage = activePages[0] ?? 0;
+      const lastPage = activePages[activePages.length - 1] ?? firstPage;
       if (updateBookmark) {
-        const firstPage = bookSpreadIndex * bookSpreadSize();
-        bookLastReadPage = Math.min(firstPage + bookSpreadSize() - 1, bookPageElements.length - 1);
+        bookLastReadPage = lastPage;
         saveBookProgress(bookLastReadPage);
         updateBookResumeHint();
       }
       bookPageElements.forEach(function (page, index) {
-        const first = bookSpreadIndex * bookSpreadSize();
-        const visible = index >= first && index < first + bookSpreadSize();
+        const visible = activePages.includes(index);
         page.classList.toggle('is-visible', visible);
-        const endingPage = page.classList.contains('book-ending-page');
-        page.classList.toggle('book-left-page', visible && index === first && !bookIsMobile && !endingPage);
-        page.classList.toggle('book-right-page', visible && !bookIsMobile && (index === first + 1 || endingPage));
+        page.classList.toggle('book-left-page', visible && !bookIsMobile &&
+          activePages.length > 1 && index === firstPage);
+        page.classList.toggle('book-right-page', visible && !bookIsMobile &&
+          activePages.length > 1 && index === lastPage);
         page.setAttribute('aria-hidden', String(!visible));
       });
-      const firstNumber = bookSpreadIndex * bookSpreadSize() + 1;
-      const lastNumber = Math.min(bookPageElements.length, firstNumber + bookSpreadSize() - 1);
+      const firstNumber = firstPage + 1;
+      const lastNumber = lastPage + 1;
       bookPageCount.textContent = String(firstNumber).padStart(2,'0') +
         (lastNumber !== firstNumber ? '–' + String(lastNumber).padStart(2,'0') : '') +
         ' / ' + String(bookPageElements.length).padStart(2,'0');
@@ -10501,6 +10546,22 @@
       }
       if (next < 0) { closeBook(); return; }
       if (next >= bookSpreadTotal()) return;
+
+      const spreadGroups = bookSpreadGroups();
+      const currentGroup = spreadGroups[bookSpreadIndex] || [];
+      const nextGroup = spreadGroups[next] || [];
+      const currentIsSpecialLeaf = !bookIsMobile && currentGroup.length === 1 &&
+        isSpecialBookPage(currentGroup[0]);
+      const nextIsSpecialLeaf = !bookIsMobile && nextGroup.length === 1 &&
+        isSpecialBookPage(nextGroup[0]);
+      if (currentIsSpecialLeaf || nextIsSpecialLeaf) {
+        // Full-width feature pages get their own quiet reveal instead of sharing a spread.
+        bookIsTurning = true;
+        bookSpreadIndex = next;
+        showBookSpread(direction, true);
+        bookIsTurning = false;
+        return;
+      }
 
       bookIsTurning = true;
       const spreadSize = bookSpreadSize();
@@ -10671,7 +10732,7 @@
           if (bookIsTurning) return;
           bookBackCover.classList.remove('is-visible');
           bookSpread.style.display = '';
-          bookSpreadIndex = Math.floor(index / bookSpreadSize());
+          bookSpreadIndex = bookSpreadIndexForPage(index);
           showBookSpread(0, true);
           closeBookContents();
           bookHint.textContent = 'Открыта страница ' + String(index + 1).padStart(2, '0') + ' · ' + item.title;
@@ -10757,7 +10818,7 @@
       if (mobileNow !== bookIsMobile) {
         const currentPage = bookLastReadPage;
         bookIsMobile = mobileNow;
-        bookSpreadIndex = Math.floor(currentPage / bookSpreadSize());
+        bookSpreadIndex = bookSpreadIndexForPage(currentPage);
         if (bookOpened) showBookSpread(0, false);
       }
     });
