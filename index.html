@@ -12860,7 +12860,283 @@
       border-radius: 0 0 9px 9px !important;
     }
 
-</style>
+
+    /* ALBUM FINISH — each contact sheet keeps its own composition on both screen sizes. */
+    #book-pages .book-page[data-composition="opening-trio"] .memory-photo-shelf {
+      grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr) !important;
+      grid-auto-rows:clamp(84px,11vw,112px) !important;
+      align-items:stretch !important;
+    }
+    #book-pages .book-page[data-composition="summer-triptych"] .memory-photo-shelf,
+    #book-pages .book-page[data-composition="kitchen-sequence"] .memory-photo-shelf,
+    #book-pages .book-page[data-composition="handmade-evening"] .memory-photo-shelf {
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      grid-auto-rows:auto !important;
+    }
+    #book-pages .book-page[data-composition="summer-triptych"] .memory-photo-button:first-child,
+    #book-pages .book-page[data-composition="kitchen-sequence"] .memory-photo-button:first-child,
+    #book-pages .book-page[data-composition="handmade-evening"] .memory-photo-button:first-child {
+      grid-column:1 / -1 !important;
+    }
+    #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-shelf,
+    #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-shelf {
+      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+      gap:8px !important;
+    }
+    #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-button,
+    #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-button {
+      display:grid !important;
+      grid-template-rows:minmax(0,1fr) 10px 22px !important;
+      height:122px !important;
+      min-height:122px !important;
+      max-height:122px !important;
+      padding:5px !important;
+      gap:3px !important;
+      overflow:hidden !important;
+    }
+    #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-shelf {
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+    #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-button {
+      height:136px !important;
+      min-height:136px !important;
+      max-height:136px !important;
+      padding:6px !important;
+    }
+    #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-button img,
+    #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-button img {
+      width:100% !important;
+      height:100% !important;
+      min-height:0 !important;
+      max-height:none !important;
+      object-fit:contain !important;
+      object-position:center !important;
+    }
+
+    /* Gingerbread page: four neat prints per row on desktop, two on a phone. */
+    #book-pages .book-page[data-composition="gingerbread-contact"] .book-page-heading {
+      padding-top:12px !important;
+      padding-bottom:7px !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .memory-detail {
+      padding-top:8px !important;
+      font-size:.82rem !important;
+      line-height:1.42 !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-shelf {
+      grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+      gap:7px !important;
+      margin-top:9px !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-button {
+      display:grid !important;
+      grid-template-rows:minmax(0,1fr) 9px 20px !important;
+      height:112px !important;
+      min-height:112px !important;
+      max-height:112px !important;
+      padding:4px !important;
+      gap:2px !important;
+      overflow:hidden !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-button img {
+      display:block !important;
+      width:100% !important;
+      height:100% !important;
+      min-height:0 !important;
+      max-height:none !important;
+      object-fit:contain !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .photo-date-label {
+      height:9px !important;
+      min-height:9px !important;
+      max-height:9px !important;
+      line-height:9px !important;
+      font-size:.37rem !important;
+    }
+    #book-pages .book-page[data-composition="gingerbread-contact"] .photo-handwritten-caption {
+      height:20px !important;
+      min-height:20px !important;
+      max-height:20px !important;
+      line-height:1.1 !important;
+      font-size:.47rem !important;
+    }
+
+    /* Quiet physical chest: clearer lid, full-width lower rail, no decorative glow loop. */
+    .final-scene-inner { width:min(100%,760px) !important; }
+    .keepsake-box {
+      width:min(100%,730px) !important;
+      padding:clamp(30px,4vw,44px) clamp(16px,3.5vw,30px) 40px !important;
+      border-radius:8px 8px 16px 16px !important;
+      border-color:rgba(182,154,101,.44) !important;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.18),transparent 9%,rgba(226,205,158,.025) 50%,transparent 91%,rgba(0,0,0,.17)),
+        repeating-linear-gradient(3deg,rgba(225,193,129,.018) 0 1px,transparent 1px 9px),
+        linear-gradient(145deg,#17251b 0%,#0d1711 48%,#19251a 100%) !important;
+      box-shadow:
+        0 28px 64px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(230,211,164,.10),
+        inset 0 0 0 5px rgba(216,184,119,.045),
+        inset 0 0 0 6px rgba(216,184,119,.18) !important;
+    }
+    .keepsake-box::before {
+      top:-23px !important;
+      left:-5px !important;
+      right:-5px !important;
+      height:44px !important;
+      border-color:rgba(226,194,126,.58) !important;
+      border-radius:9px 9px 4px 4px !important;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.22),transparent 18%,rgba(235,204,143,.07) 50%,transparent 82%,rgba(0,0,0,.18)),
+        linear-gradient(180deg,#304333,#1a291d) !important;
+      box-shadow:0 8px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+    .keepsake-box::after {
+      left:12px !important;
+      right:12px !important;
+      bottom:0 !important;
+      width:auto !important;
+      height:9px !important;
+      transform:none !important;
+      border-top:1px solid rgba(215,198,160,.43) !important;
+      border-radius:0 0 9px 9px !important;
+      background:linear-gradient(180deg,rgba(218,190,135,.07),rgba(4,8,5,.24)) !important;
+    }
+    .keepsake-box > .final-scroll-wrap {
+      position:relative;
+      z-index:1;
+      width:min(100%,650px);
+    }
+    .final-scene:before { opacity:.07 !important; }
+    .final-scene:after { display:none !important; }
+    .final-star { animation:none !important; opacity:.14 !important; }
+    .final-snowfall { display:none !important; }
+
+    /* The photo archive remains open underneath the viewer, so closing returns to the same tile. */
+    .book-gallery {
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+    }
+    body.book-gallery-open {
+      overflow:hidden;
+      overscroll-behavior:none;
+    }
+    .lightbox {
+      z-index:10040 !important;
+      overscroll-behavior:contain;
+    }
+    .book-gallery-item:focus-visible,
+    .book-gallery-close:focus-visible,
+    .book-contents-item:focus-visible,
+    .book-contents-close:focus-visible,
+    .lightbox-close:focus-visible,
+    .lightbox-arrow:focus-visible,
+    .lightbox-zoom:focus-visible {
+      outline:2px solid rgba(215,189,125,.78);
+      outline-offset:3px;
+    }
+
+    @media (max-width:760px) {
+      .keepsake-box {
+        padding:30px 13px 36px !important;
+        margin-top:42px !important;
+      }
+      .book-gallery {
+        padding-top:max(12px,env(safe-area-inset-top));
+        padding-right:max(10px,env(safe-area-inset-right));
+        padding-bottom:max(18px,env(safe-area-inset-bottom));
+        padding-left:max(10px,env(safe-area-inset-left));
+        backdrop-filter:none;
+        -webkit-backdrop-filter:none;
+      }
+      .book-gallery-panel {
+        padding:22px 2px max(32px,env(safe-area-inset-bottom));
+      }
+      .lightbox {
+        padding:
+          max(58px,calc(env(safe-area-inset-top) + 48px))
+          max(43px,calc(env(safe-area-inset-right) + 38px))
+          max(58px,calc(env(safe-area-inset-bottom) + 42px))
+          max(43px,calc(env(safe-area-inset-left) + 38px));
+        backdrop-filter:none;
+        -webkit-backdrop-filter:none;
+      }
+      .lightbox-close {
+        top:max(12px,env(safe-area-inset-top));
+        right:max(12px,env(safe-area-inset-right));
+      }
+      .lightbox-zoom {
+        top:max(12px,env(safe-area-inset-top));
+        left:max(12px,env(safe-area-inset-left));
+      }
+      .lightbox-prev { left:max(4px,env(safe-area-inset-left)); }
+      .lightbox-next { right:max(4px,env(safe-area-inset-right)); }
+      .lightbox-counter { bottom:max(14px,env(safe-area-inset-bottom)); }
+      .lightbox-figure img { max-height:calc(100svh - 152px); }
+      #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-shelf {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      }
+      #book-pages .book-page[data-composition="city-contact-sheet"] .memory-photo-button {
+        height:118px !important;
+        min-height:118px !important;
+        max-height:118px !important;
+      }
+      #book-pages .book-page[data-composition="school-contact-sheet"] .memory-photo-button {
+        height:128px !important;
+        min-height:128px !important;
+        max-height:128px !important;
+      }
+      #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-shelf {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      }
+      #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-button {
+        height:116px !important;
+        min-height:116px !important;
+        max-height:116px !important;
+      }
+    }
+
+    @media (max-width:390px) {
+      #book-pages .book-page[data-composition="gingerbread-contact"] .memory-photo-button {
+        height:108px !important;
+        min-height:108px !important;
+        max-height:108px !important;
+      }
+      .lightbox-figure figcaption {
+        font-size:.78rem;
+        line-height:1.4;
+      }
+    }
+
+    /* A paper leaf should turn slowly enough to feel physical. */
+    .book-flip-sheet.flip-forward,
+    .book-flip-sheet.flip-backward {
+      animation-duration:.84s !important;
+      animation-timing-function:cubic-bezier(.42,.02,.24,1) !important;
+    }
+    @media (max-width:760px) {
+      .book-flip-sheet.flip-forward,
+      .book-flip-sheet.flip-backward {
+        animation-duration:.78s !important;
+      }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .final-star,
+      .final-snowfall,
+      .book-gallery-item,
+      .book-gallery-panel,
+      .book-contents-panel,
+      .lightbox {
+        animation:none !important;
+        transition:none !important;
+      }
+      .final-scene:after { display:none !important; }
+      .book-flip-sheet.flip-forward,
+      .book-flip-sheet.flip-backward {
+        animation-duration:1ms !important;
+      }
+    }
+
+  </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -13429,7 +13705,7 @@
     const warmedBookImages = new WeakSet();
     function warmBookNeighborImages() {
       const groups = bookSpreadGroups();
-      [bookSpreadIndex - 1, bookSpreadIndex + 1].forEach(function (spreadIndex) {
+      [bookSpreadIndex - 1, bookSpreadIndex, bookSpreadIndex + 1].forEach(function (spreadIndex) {
         const group = groups[spreadIndex];
         if (!group) return;
         group.forEach(function (pageIndex) {
@@ -14457,7 +14733,11 @@
     });
     document.addEventListener('keydown', function (event) {
       if (!lightbox.classList.contains('open')) return;
-      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'Escape') {
+        event.stopImmediatePropagation();
+        closeLightbox();
+        return;
+      }
       if (event.key === 'ArrowLeft') stepLightbox(-1);
       if (event.key === 'ArrowRight') stepLightbox(1);
     });
@@ -14467,7 +14747,7 @@
       if (event.touches && event.touches.length === 1) swipeStartX = event.touches[0].clientX;
     }, { passive: true });
     lightbox.addEventListener('touchend', function (event) {
-      if (!lightbox.classList.contains('open') || !event.changedTouches || !event.changedTouches.length) return;
+      if (!lightbox.classList.contains('open') || !event.changedTouches || !event.changedTouches.length || lightboxFigure.classList.contains('is-zoomed')) return;
       const deltaX = event.changedTouches[0].clientX - swipeStartX;
       if (Math.abs(deltaX) > 46) stepLightbox(deltaX < 0 ? 1 : -1);
     }, { passive: true });
@@ -14490,9 +14770,8 @@
       button.setAttribute('aria-label', 'Открыть фотографию: ' + (photo.caption || photo.file));
 
       const image = document.createElement('img');
-      // Safari may defer lazy images inside initially hidden book pages forever.
-      // Memory photos must load immediately so their open buttons become available.
-      image.loading = className === 'memory-photo-button' ? 'eager' : 'lazy';
+      // Load memory photos only when their page is current or adjacent to the reader.
+      image.loading = 'lazy';
       image.decoding = 'async';
       image.fetchPriority = className === 'memory-photo-button' ? 'auto' : 'low';
       image.alt = photo.caption || 'Фотография из архива';
@@ -14508,7 +14787,10 @@
       image.addEventListener('load', function () {
         button.disabled = false;
         button.classList.add('is-ready');
-        button.addEventListener('click', function () { openLightbox(photoItems.indexOf(photoItem)); });
+        button.addEventListener('click', function () {
+          const memoryItems = photoItems.filter(function (item) { return item.isMemory; });
+          openLightbox(memoryItems.indexOf(photoItem), memoryItems);
+        });
       }, { once: true });
 
       image.addEventListener('error', function () {
@@ -14672,10 +14954,10 @@
         const frame = document.createElement('span');
         frame.className = 'book-gallery-frame';
         const image = document.createElement('img');
-        // Eager loading avoids Safari's lazy-loading stall inside the hidden overlay.
-        image.loading = 'eager';
+        // Load the first visible rows immediately; later thumbnails wait until they approach the viewport.
+        image.loading = index < 8 ? 'eager' : 'lazy';
         image.decoding = 'async';
-        image.fetchPriority = 'auto';
+        image.fetchPriority = index < 4 ? 'high' : 'auto';
         image.src = item.src;
         image.alt = item.alt;
         const number = document.createElement('span');
@@ -14703,8 +14985,6 @@
         tile.addEventListener('click', function () {
           const indexInArchive = memoryItems.indexOf(item);
           if (indexInArchive >= 0) {
-            bookGallery.classList.remove('open');
-            bookGallery.setAttribute('aria-hidden', 'true');
             openLightbox(indexInArchive, memoryItems);
           }
         });
@@ -14728,23 +15008,38 @@
       search.oninput = filterGalleryItems;
       filterGalleryItems();
     }
-    buildBookGallery();
-    document.getElementById('book-gallery-open').addEventListener('click', function () {
+    const bookGalleryOpenButton = document.getElementById('book-gallery-open');
+    const bookGalleryCloseButton = document.getElementById('book-gallery-close');
+    let bookGalleryReturnFocus = null;
+
+    bookGalleryOpenButton.addEventListener('click', function () {
+      bookGalleryReturnFocus = document.activeElement;
       buildBookGallery();
       bookGallery.classList.add('open');
       bookGallery.setAttribute('aria-hidden', 'false');
-      document.getElementById('book-gallery-close').focus({preventScroll:true});
+      document.body.classList.add('book-gallery-open');
+      bookGalleryCloseButton.focus({ preventScroll: true });
     });
+
     function closeBookGallery() {
+      if (!bookGallery.classList.contains('open')) return;
       bookGallery.classList.remove('open');
       bookGallery.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('book-gallery-open');
+      if (bookGalleryReturnFocus && typeof bookGalleryReturnFocus.focus === 'function') {
+        bookGalleryReturnFocus.focus({ preventScroll: true });
+      }
+      bookGalleryReturnFocus = null;
     }
-    document.getElementById('book-gallery-close').addEventListener('click', closeBookGallery);
-    bookGallery.addEventListener('click', function(event) {
+
+    bookGalleryCloseButton.addEventListener('click', closeBookGallery);
+    bookGallery.addEventListener('click', function (event) {
       if (event.target === bookGallery) closeBookGallery();
     });
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape' && bookGallery.classList.contains('open')) closeBookGallery();
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && bookGallery.classList.contains('open') && !lightbox.classList.contains('open')) {
+        closeBookGallery();
+      }
     });
 
     const envelopeArt = document.getElementById('envelope-art');
