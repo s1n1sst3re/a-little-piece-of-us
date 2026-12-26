@@ -11015,6 +11015,43 @@
     }
 
 
+  
+
+    /* The rear board also has a forward reveal and a matching reverse return. */
+    .book-stage.is-revealing-back-forward .book-back-cover {
+      transform-origin: right center;
+      backface-visibility: hidden;
+      animation: bookBackCoverReveal 390ms cubic-bezier(.22,.72,.2,1) both !important;
+    }
+
+    .book-stage.is-returning-from-back .book-back-cover {
+      transform-origin: right center;
+      pointer-events: none !important;
+      backface-visibility: hidden;
+      animation: bookBackCoverReturn 340ms cubic-bezier(.22,.72,.2,1) both !important;
+    }
+
+    @keyframes bookBackCoverReveal {
+      0% { transform: perspective(1500px) rotateY(-74deg) translateX(16px); opacity: .38; }
+      72% { transform: perspective(1500px) rotateY(5deg) translateX(-1px); opacity: 1; }
+      100% { transform: perspective(1500px) rotateY(0deg) translateX(0); opacity: 1; }
+    }
+
+    @keyframes bookBackCoverReturn {
+      0% { transform: perspective(1500px) rotateY(0deg) translateX(0); opacity: 1; }
+      100% { transform: perspective(1500px) rotateY(-82deg) translateX(20px); opacity: 0; }
+    }
+
+    .book-flip-sheet.flip-forward,
+    .book-flip-sheet.flip-backward {
+      will-change: transform;
+    }
+
+    .book-stage.is-closing .book-cover {
+      will-change: transform;
+    }
+
+
   </style>
 </head>
 <body>
@@ -11713,10 +11750,18 @@
     function turnBook(direction) {
       if (!bookOpened || bookIsTurning) return;
       if (bookBackCover.classList.contains('is-visible')) {
-        if (direction < 0) {
-          bookBackCover.classList.remove('is-visible');
+        if (direction < 0 && !bookIsTurning) {
+          bookIsTurning = true;
+          bookLastTurnDirection = -1;
           bookSpread.style.display = '';
-          showBookSpread(bookSpreadTotal() - 1, false);
+          bookSpreadIndex = bookSpreadTotal() - 1;
+          showBookSpread(-1, false);
+          bookStage.classList.add('is-returning-from-back');
+          window.setTimeout(function () {
+            bookBackCover.classList.remove('is-visible');
+            bookStage.classList.remove('is-returning-from-back');
+            bookIsTurning = false;
+          }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360);
         }
         return;
       }
@@ -11725,10 +11770,14 @@
       if (next >= bookSpreadTotal() && direction > 0) {
         bookLastTurnDirection = direction;
         bookBackCover.classList.add('is-visible');
+        bookStage.classList.add('is-revealing-back-forward');
         bookSpread.style.display = 'none';
         bookPrev.disabled = false;
         bookNext.disabled = true;
         bookHint.textContent = 'Последняя сторона книги. Нажми на обложку, чтобы закрыть её.';
+        window.setTimeout(function () {
+          bookStage.classList.remove('is-revealing-back-forward');
+        }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 410);
         return;
       }
       if (next < 0) {
@@ -11840,6 +11889,8 @@
           'is-closing-forward',
           'is-closing-backward',
           'is-closing-from-back',
+          'is-returning-from-back',
+          'is-revealing-back-forward',
           'is-opening-spread',
           'turning-forward',
           'turning-back',
@@ -12125,6 +12176,7 @@
 
       gesture.lastX = event.clientX;
       gesture.lastTime = performance.now();
+      event.preventDefault();
       if (!gesture.flip) return;
       const rect = bookStage.getBoundingClientRect();
       const pageWidth = Math.max(120, bookIsMobile ? rect.width : rect.width / 2);
