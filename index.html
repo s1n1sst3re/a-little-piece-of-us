@@ -12276,6 +12276,103 @@
     }
     #book-pages .book-page[data-composition="next-chapter"] .memory-copy { margin:0 auto; }
 
+
+    /* FINAL LAYOUT REPAIR — prevent sparse galleries and long copy from drifting. */
+    #book-pages .book-page,
+    #book-pages .book-page-paper,
+    #book-pages .book-page .memory-detail,
+    #book-pages .book-page .memory-photo-shelf,
+    #book-pages .book-page .memory-photo-button {
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    #book-pages .book-page-paper {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 590px !important;
+      overflow: hidden !important;
+    }
+    #book-pages .book-page .memory-detail {
+      display: block !important;
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overflow-wrap: anywhere !important;
+    }
+    #book-pages .book-page .memory-copy {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-wrap: anywhere !important;
+      word-break: normal !important;
+      hyphens: auto;
+    }
+    #book-pages .book-page .memory-photo-shelf {
+      width: 100% !important;
+      max-width: 100% !important;
+      justify-content: center !important;
+      align-items: start !important;
+      grid-auto-flow: row !important;
+    }
+    #book-pages .book-page .memory-photo-button {
+      justify-self: stretch !important;
+      align-self: start !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+    /* A composition may expect two images while only one file exists for that date. */
+    #book-pages .book-page .memory-photo-shelf:has(.memory-photo-button:only-child) {
+      grid-template-columns: minmax(0, min(78%, 360px)) !important;
+      justify-content: center !important;
+      justify-items: center !important;
+    }
+    #book-pages .book-page .memory-photo-shelf:has(.memory-photo-button:only-child) .memory-photo-button {
+      width: 100% !important;
+      justify-self: center !important;
+    }
+    @media (max-width: 760px) {
+      #book-pages .book-page-paper {
+        min-height: 570px !important;
+        height: 100% !important;
+      }
+      #book-pages .book-page .memory-photo-shelf:has(.memory-photo-button:only-child) {
+        grid-template-columns: minmax(0, min(82%, 330px)) !important;
+      }
+    }
+
+    /* Remove the hard vertical colour band from the manuscript; keep a quiet paper grain. */
+    .final-manuscript-paper {
+      background:
+        repeating-linear-gradient(0deg, rgba(112,82,45,.025) 0 1px, transparent 1px 6px),
+        linear-gradient(180deg, #f3ead7 0%, #eee2ca 52%, #e8d9bc 100%) !important;
+      box-shadow:
+        0 18px 30px rgba(0,0,0,.24),
+        inset 0 0 20px rgba(123,86,42,.075),
+        inset 0 1px 0 rgba(255,255,255,.62) !important;
+    }
+    .final-manuscript-paper::before,
+    .final-manuscript-paper::after {
+      background: none !important;
+      opacity: 0 !important;
+    }
+    .final-scene .final-manuscript-paper {
+      transition:
+        max-height 1.35s cubic-bezier(.22,.72,.2,1),
+        opacity .78s ease .14s,
+        transform 1.22s cubic-bezier(.22,.72,.2,1),
+        filter .7s ease !important;
+    }
+    .final-scroll-wrap.is-unrolled .final-manuscript-paper {
+      filter: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .final-scene .final-manuscript-paper { transition: none !important; }
+    }
+
 </style>
 </head>
 <body>
