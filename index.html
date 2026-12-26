@@ -9639,6 +9639,250 @@
     .book-page.book-gingerbread-page .memory-photo-button:nth-child(3n+2) { transform: rotate(.7deg); }
     .book-page.book-gingerbread-page .memory-photo-button:nth-child(3n) { transform: rotate(-.3deg); }
 
+  
+    /* ARCHIVE FINISH — restrained paper, film and chapter details. */
+    .section-head {
+      margin-bottom: clamp(38px, 4.2vw, 52px);
+    }
+    .section-head .section-kicker {
+      font-size: .6rem;
+      letter-spacing: .25em;
+      opacity: .92;
+    }
+    .section-head h2 {
+      margin-top: 13px;
+      margin-bottom: 12px;
+      letter-spacing: .008em;
+      text-wrap: balance;
+    }
+    .section-head .section-desc {
+      max-width: 505px;
+      line-height: 1.82;
+      text-wrap: pretty;
+    }
+
+    /* A fine engraved divider between the archive chapters. */
+    section.letter-section,
+    section.memory-section,
+    section.music-section,
+    section.final-scene {
+      position: relative;
+    }
+    section.letter-section::before,
+    section.memory-section::before,
+    section.music-section::before,
+    section.final-scene::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 24px;
+      left: 50%;
+      width: min(210px, 44vw);
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(215,189,125,.52), transparent);
+      pointer-events: none;
+    }
+    section.letter-section::after,
+    section.memory-section::after,
+    section.music-section::after,
+    section.final-scene::after {
+      content: "✦";
+      position: absolute;
+      z-index: 3;
+      top: 16px;
+      left: 50%;
+      padding: 0 10px;
+      transform: translateX(-50%);
+      color: rgba(215,189,125,.72);
+      background: var(--bg);
+      font: .62rem/1 var(--serif);
+      pointer-events: none;
+    }
+
+    /* Consistent film treatment for the scrapbook photographs. */
+    .book-page .memory-photo-button {
+      border: 1px solid rgba(137,105,61,.38) !important;
+      border-radius: 2px !important;
+      background: linear-gradient(145deg, #fffaf0, #eee3cd) !important;
+      box-shadow: 0 5px 13px rgba(65,46,24,.17), inset 0 0 0 1px rgba(255,255,255,.62) !important;
+    }
+    .book-page .memory-photo-button img {
+      filter: saturate(.96) sepia(.045) contrast(1.025) !important;
+    }
+    .book-page .photo-handwritten-caption {
+      color: #66543b !important;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-style: italic !important;
+    }
+    .book-page .film-stamp {
+      letter-spacing: .17em;
+      opacity: .9;
+    }
+    .photo-card {
+      border-color: rgba(215,189,125,.34);
+      box-shadow: 0 8px 22px rgba(0,0,0,.2), inset 0 0 0 4px rgba(255,248,225,.035);
+    }
+    .photo-card img {
+      filter: saturate(.95) sepia(.045) contrast(1.025);
+    }
+
+    /* The December 26 page: eight complete photos, readable captions, no clipped rows. */
+    .book-page.book-gingerbread-page .book-page-topline {
+      padding-bottom: 8px !important;
+    }
+    .book-page.book-gingerbread-page .book-page-heading {
+      padding: 15px 4px 10px !important;
+    }
+    .book-page.book-gingerbread-page .book-page-heading h3 {
+      margin: 6px 0 5px !important;
+      font-size: clamp(1.28rem, 2.1vw, 1.72rem) !important;
+    }
+    .book-page.book-gingerbread-page .memory-detail {
+      padding-top: 11px !important;
+      font-size: .86rem !important;
+      line-height: 1.48 !important;
+    }
+    .book-page.book-gingerbread-page .memory-detail.has-many-photos .memory-photo-shelf {
+      grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+      gap: 7px !important;
+      margin-top: 11px !important;
+      align-items: start !important;
+    }
+    .book-page.book-gingerbread-page .memory-detail.has-many-photos .memory-photo-button {
+      display: grid !important;
+      grid-template-rows: minmax(0,1fr) 9px 21px !important;
+      align-content: stretch !important;
+      align-items: stretch !important;
+      gap: 2px !important;
+      width: 100% !important;
+      height: 112px !important;
+      min-height: 112px !important;
+      max-height: 112px !important;
+      margin: 0 !important;
+      padding: 5px !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+      border: 1px solid rgba(151,105,61,.42) !important;
+      background: linear-gradient(145deg,#fffaf0,#eee3cd) !important;
+      box-shadow: 0 4px 10px rgba(91,61,31,.16), inset 0 0 0 1px rgba(255,255,255,.58) !important;
+      transform: none !important;
+    }
+    .book-page.book-gingerbread-page .memory-detail.has-many-photos .memory-photo-button img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      border: 1px solid rgba(102,77,47,.2) !important;
+      background: #e8ddc6 !important;
+      filter: saturate(.96) sepia(.045) contrast(1.025) !important;
+    }
+    .book-page.book-gingerbread-page .photo-date-label {
+      display: block !important;
+      height: 9px !important;
+      min-height: 9px !important;
+      max-height: 9px !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      font-size: .43rem !important;
+      line-height: 9px !important;
+      letter-spacing: .035em !important;
+      white-space: nowrap !important;
+      text-overflow: ellipsis !important;
+    }
+    .book-page.book-gingerbread-page .photo-handwritten-caption {
+      display: -webkit-box !important;
+      height: 21px !important;
+      min-height: 21px !important;
+      max-height: 21px !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      font-size: .54rem !important;
+      line-height: 1.08 !important;
+      white-space: normal !important;
+      text-align: center !important;
+      -webkit-box-orient: vertical !important;
+      -webkit-line-clamp: 2 !important;
+    }
+    .book-page.book-gingerbread-page .memory-photo-button .film-stamp {
+      right: 8px !important;
+      bottom: 34px !important;
+      font-size: .38rem !important;
+    }
+    .book-page.book-gingerbread-page .photo-mount-corner {
+      width: 11px !important;
+      height: 11px !important;
+    }
+
+    @media (max-width: 760px) {
+      .section-head {
+        margin-bottom: 32px;
+      }
+      .section-head h2 {
+        font-size: clamp(1.9rem, 8vw, 2.8rem);
+      }
+      section.letter-section::before,
+      section.memory-section::before,
+      section.music-section::before,
+      section.final-scene::before {
+        top: 17px;
+        width: min(150px, 42vw);
+      }
+      section.letter-section::after,
+      section.memory-section::after,
+      section.music-section::after,
+      section.final-scene::after {
+        top: 9px;
+      }
+      .book-page.book-gingerbread-page .book-page-heading {
+        padding: 12px 3px 8px !important;
+      }
+      .book-page.book-gingerbread-page .book-page-heading h3 {
+        font-size: 1.22rem !important;
+      }
+      .book-page.book-gingerbread-page .memory-detail {
+        padding-top: 9px !important;
+        font-size: .8rem !important;
+        line-height: 1.4 !important;
+      }
+      .book-page.book-gingerbread-page .memory-detail.has-many-photos .memory-photo-shelf {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+        gap: 6px !important;
+        margin-top: 9px !important;
+      }
+      .book-page.book-gingerbread-page .memory-detail.has-many-photos .memory-photo-button {
+        grid-template-rows: minmax(0,1fr) 8px 19px !important;
+        height: 101px !important;
+        min-height: 101px !important;
+        max-height: 101px !important;
+        padding: 4px !important;
+      }
+      .book-page.book-gingerbread-page .photo-date-label {
+        height: 8px !important;
+        min-height: 8px !important;
+        max-height: 8px !important;
+        line-height: 8px !important;
+        font-size: .39rem !important;
+      }
+      .book-page.book-gingerbread-page .photo-handwritten-caption {
+        height: 19px !important;
+        min-height: 19px !important;
+        max-height: 19px !important;
+        font-size: .49rem !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-page .memory-photo-button,
+      .book-page .memory-photo-button img {
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -9695,10 +9939,10 @@
         <div class="hero-actions">
           <a class="button" href="#letter">прочитать письмо <span class="arrow">↓</span></a>
         </div>
-        <div class="archive-note" aria-label="21 страница воспоминаний">
+        <div class="archive-note" aria-label="22 страницы воспоминаний">
           <span class="archive-caption">ЛИЧНЫЙ АРХИВ</span>
           <div class="archive-value-row">
-            <strong>21</strong>
+            <strong>22</strong>
             <span>страница</span>
           </div>
           <span class="archive-subnote">маленькие моменты, сохранённые здесь</span>
@@ -9996,7 +10240,7 @@
       { group: 'moments', date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместный зимний кадр', text: 'Наше совместное фото и ты в новогодней шапочке.' },
       { group: 'dates', date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя. Небольшой зимний знак, который захотелось сохранить отдельной страницей.' },
       { group: 'dates', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'сердце, сделанное из снега', text: 'Сделал сердце из снега и хотел подарить его тебе. Ещё один маленький зимний жест, который теперь остался здесь.' },
-      { group: 'moments', date: '26.12.2026', title: 'Имбирное печенье', subtitle: 'домашняя выпечка к Новому году', text: '26 декабря мы вместе готовили имбирное печенье. На кухне постепенно появились ингредиенты, раскатанное тесто и формочки. Мы вырезали фигурки, а после занялись глазурью и украшением. Стол стал немного похож на мастерскую перед праздником: мука, посуда, заготовки и следы всего процесса. Получился домашний предновогодний вечер, который захотелось сохранить целиком.' },
+      { group: 'moments', date: '26.12.2026', title: 'Имбирное печенье', subtitle: 'домашняя выпечка к Новому году', text: 'мы вместе готовили имбирное печенье, оно получилось очень вкусное и ты еще с фингалом была блин..' },
       { group: 'ending', date: '31.12.2026', title: 'Продолжение следует…', subtitle: 'новая глава — 2027', text: 'Эта глава заканчивается здесь, но календарь продолжается. Пусть в 2027 году будет больше спокойных, светлых дней, маленьких радостей и моментов, которые однажды тоже захочется сохранить.', isEnding: true }
     ];
 
@@ -10713,7 +10957,9 @@
       { date: '26.12.2026', file: '26december2026 5.jpg', caption: '26 декабря 2026 · раскатываем тесто' },
       { date: '26.12.2026', file: '26december2026 4.jpg', caption: '26 декабря 2026 · глазурь и украшение печенья' },
       { date: '26.12.2026', file: '26december2026 2.jpg', caption: '26 декабря 2026 · небольшой кадр вместе' },
-      { date: '26.12.2026', file: '26december2026.jpg', caption: '26 декабря 2026 · фотография на память' }
+      { date: '26.12.2026', file: '26december2026.jpg', caption: '26 декабря 2026 · фотография на память' },
+      { date: '26.12.2026', file: '26december2026 7.jpg', caption: '26 декабря 2026 · ещё один кадр этого вечера' },
+      { date: '26.12.2026', file: '26december2026 8.jpg', caption: '26 декабря 2026 · ещё одна деталь приготовления' }
     ];
 
     const randomPhotoManifest = [
