@@ -12846,6 +12846,20 @@
       .envelope-art { transition:none !important; }
     }
 
+
+    /* FIX: the chest's lower rail must span the full inner width.
+       Reset width/transform inherited from the earlier centered accent rule. */
+    .keepsake-box::after {
+      left: 12px !important;
+      right: 12px !important;
+      width: auto !important;
+      transform: none !important;
+      bottom: 0 !important;
+      height: 9px !important;
+      border-top: 1px solid rgba(215,198,160,.43) !important;
+      border-radius: 0 0 9px 9px !important;
+    }
+
 </style>
 </head>
 <body>
