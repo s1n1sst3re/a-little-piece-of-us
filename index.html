@@ -12018,6 +12018,7 @@
 
     function startBookDragFlip(direction) {
       if (!bookOpened || bookIsTurning || bookBackCover.classList.contains('is-visible')) return null;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
       const plan = getBookFlipPlan(direction);
       if (!plan) return null;
 
@@ -12098,6 +12099,7 @@
         pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
+        startTime: performance.now(),
         lastX: event.clientX,
         lastTime: performance.now(),
         direction: 0,
@@ -12121,6 +12123,8 @@
         gesture.flip = startBookDragFlip(gesture.direction);
       }
 
+      gesture.lastX = event.clientX;
+      gesture.lastTime = performance.now();
       if (!gesture.flip) return;
       const rect = bookStage.getBoundingClientRect();
       const pageWidth = Math.max(120, bookIsMobile ? rect.width : rect.width / 2);
@@ -12148,11 +12152,14 @@
       bookSuppressClickUntil = Date.now() + 550;
       if (!gesture.flip) {
         if (!cancelled) {
-          const elapsed = Math.max(1, performance.now() - gesture.lastTime);
+          const elapsed = Math.max(1, performance.now() - gesture.startTime);
           const travel = gesture.direction > 0
             ? gesture.startX - gesture.lastX
             : gesture.lastX - gesture.startX;
-          if (Math.abs(travel) > 24 || elapsed < 90) turnBook(gesture.direction);
+          const speed = Math.abs(travel) / elapsed;
+          if (Math.abs(travel) >= 30 && (Math.abs(travel) >= 58 || speed >= .55)) {
+            turnBook(gesture.direction);
+          }
         }
         return;
       }
@@ -12161,9 +12168,16 @@
       const travel = gesture.direction > 0
         ? Math.max(0, gesture.startX - endX)
         : Math.max(0, endX - gesture.startX);
-      const elapsed = Math.max(1, performance.now() - gesture.lastTime + 1);
+      const elapsed = Math.max(1, performance.now() - gesture.startTime);
       const velocity = travel / elapsed;
-      const progress = gesture.flip.progress;
+      const rect = bookStage.getBoundingClientRect();
+      const pageWidth = Math.max(120, bookIsMobile ? rect.width : rect.width / 2);
+      const progress = Math.max(0, Math.min(.96, travel / pageWidth));
+      gesture.flip.progress = progress;
+      const angle = gesture.direction > 0 ? -progress * 176 : progress * 176;
+      const lift = Math.sin(progress * Math.PI) * 8;
+      gesture.flip.sheet.style.transform =
+        'rotateY(' + angle.toFixed(2) + 'deg) translateZ(' + lift.toFixed(2) + 'px)';
       const commit = !cancelled && (
         progress >= .26 || (progress >= .10 && velocity >= .55)
       );
