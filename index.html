@@ -9612,7 +9612,34 @@
       .mini-progress-area { flex: 1 1 100%; width: 100%; }
     }
 
-</style>
+
+    /* 26 DECEMBER — a warmer gingerbread page inside the existing scrapbook */
+    .book-page.book-gingerbread-page .book-page-paper {
+      background:
+        radial-gradient(ellipse at 88% 12%, rgba(177,119,66,.13), transparent 38%),
+        radial-gradient(ellipse at 12% 90%, rgba(143,91,47,.08), transparent 42%),
+        repeating-linear-gradient(0deg, rgba(104,78,43,.025) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #f3ead8, #e5d6b9 58%, #efe2cb);
+      box-shadow: inset 0 0 32px rgba(139,91,46,.12), 0 3px 8px rgba(0,0,0,.16);
+    }
+    .book-page.book-gingerbread-page .book-page-ornament { color: #a87543; }
+    .book-page.book-gingerbread-page .book-page-subtitle { color: #967146; }
+    .book-page.book-gingerbread-page .memory-detail.has-many-photos .memory-photo-shelf {
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .book-page.book-gingerbread-page .memory-detail.has-many-photos .memory-photo-button {
+      height: 105px;
+      padding: 5px 5px 21px;
+      border-color: rgba(151,105,61,.38);
+      box-shadow: 0 4px 11px rgba(91,61,31,.18);
+    }
+    .book-page.book-gingerbread-page .memory-photo-button:nth-child(3n+1) { transform: rotate(-.8deg); }
+    .book-page.book-gingerbread-page .memory-photo-button:nth-child(3n+2) { transform: rotate(.7deg); }
+    .book-page.book-gingerbread-page .memory-photo-button:nth-child(3n) { transform: rotate(-.3deg); }
+
+  </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -9759,7 +9786,7 @@
         </button>
         <div class="book-controls" id="book-controls" hidden>
           <button class="book-nav-button" id="book-prev" type="button" aria-label="Предыдущие страницы или закрыть книгу">←</button>
-          <span class="book-page-count" id="book-page-count">01 / 21</span>
+          <span class="book-page-count" id="book-page-count">01 / 22</span>
           <button class="book-nav-button" id="book-next" type="button" aria-label="Следующие страницы">→</button>
           <button class="book-contents-button" id="book-contents-open" type="button">Содержание</button>
           <button class="book-gallery-button" id="book-gallery-open" type="button">Все фотографии</button>
@@ -9916,7 +9943,7 @@
           <article class="final-manuscript-paper" id="final-manuscript-paper" aria-label="Новогоднее письмо" aria-hidden="true" inert>
             <div class="final-manuscript-rod final-manuscript-rod-top" aria-hidden="true"></div>
             <div class="final-manuscript-content">
-              <span class="final-archive-stamp">ЛИСТ 21 · ЗИМА 2027</span>
+              <span class="final-archive-stamp">ЛИСТ 22 · ЗИМА 2027</span>
               <div class="final-kicker">a little christmas keepsake</div>
               <h2>Пусть новый год принесёт чудеса</h2>
               <p>Моя любимая Арина, я собрал здесь маленькую коробочку воспоминаний — с прогулками, смешными моментами и днями, которые хочется бережно хранить. Пусть в новом году у тебя будет больше света, уюта и приятных неожиданностей.</p>
@@ -9969,6 +9996,7 @@
       { group: 'moments', date: '26.11.2026', title: 'Новогодняя шапочка', subtitle: 'совместный зимний кадр', text: 'Наше совместное фото и ты в новогодней шапочке.' },
       { group: 'dates', date: '01.12.2026', title: 'Сердце на снегу', subtitle: 'первый зимний знак', text: 'Я нарисовал на снегу сердце и написал твоё имя. Небольшой зимний знак, который захотелось сохранить отдельной страницей.' },
       { group: 'dates', date: '11.12.2026', title: 'Снежное сердце', subtitle: 'сердце, сделанное из снега', text: 'Сделал сердце из снега и хотел подарить его тебе. Ещё один маленький зимний жест, который теперь остался здесь.' },
+      { group: 'moments', date: '26.12.2026', title: 'Имбирное печенье', subtitle: 'домашняя выпечка к Новому году', text: '26 декабря мы вместе готовили имбирное печенье. На кухне постепенно появились ингредиенты, раскатанное тесто и формочки. Мы вырезали фигурки, а после занялись глазурью и украшением. Стол стал немного похож на мастерскую перед праздником: мука, посуда, заготовки и следы всего процесса. Получился домашний предновогодний вечер, который захотелось сохранить целиком.' },
       { group: 'ending', date: '31.12.2026', title: 'Продолжение следует…', subtitle: 'новая глава — 2027', text: 'Эта глава заканчивается здесь, но календарь продолжается. Пусть в 2027 году будет больше спокойных, светлых дней, маленьких радостей и моментов, которые однажды тоже захочется сохранить.', isEnding: true }
     ];
 
@@ -10002,7 +10030,7 @@
 
     memories.forEach(function (item, index) {
       const page = document.createElement('article');
-      page.className = 'book-page' + (item.isEnding ? ' book-ending-page' : '');
+      page.className = 'book-page' + (item.date === '26.12.2026' ? ' book-gingerbread-page' : '') + (item.isEnding ? ' book-ending-page' : '');
       page.setAttribute('data-memory-date', item.date);
       page.setAttribute('aria-label', 'Страница ' + String(index + 1) + ': ' + item.title);
 
@@ -10041,7 +10069,7 @@
         'память о сентябре', 'школьная история', 'маленький подарок',
         'вещь со своей историей', 'деталь одного дня', 'вечер на кухне',
         'сделано своими руками', 'рисунок на двоих', 'первые зимние детали',
-        'на снегу осталось', 'маленькое зимнее сердце', 'место для продолжения'
+        'на снегу осталось', 'маленькое зимнее сердце', 'имбирная история декабря', 'место для продолжения'
       ][index] || 'на память';
 
       const dateSeal = document.createElement('span');
@@ -10678,7 +10706,14 @@
       { date: '26.11.2026', file: '26november2026 2.jpg', caption: '26 ноября 2026 · новогодняя шапочка' },
 
       { date: '01.12.2026', file: '1december2026.jpg', caption: '1 декабря 2026 · сердце на снегу' },
-      { date: '11.12.2026', file: '11december2026.jpg', caption: '11 декабря 2026 · снежное сердце' }
+      { date: '11.12.2026', file: '11december2026.jpg', caption: '11 декабря 2026 · снежное сердце' },
+
+      { date: '26.12.2026', file: '26december2026 6.jpg', caption: '26 декабря 2026 · ингредиенты и начало приготовления' },
+      { date: '26.12.2026', file: '26december2026 3.jpg', caption: '26 декабря 2026 · тесто и формочки' },
+      { date: '26.12.2026', file: '26december2026 5.jpg', caption: '26 декабря 2026 · раскатываем тесто' },
+      { date: '26.12.2026', file: '26december2026 4.jpg', caption: '26 декабря 2026 · глазурь и украшение печенья' },
+      { date: '26.12.2026', file: '26december2026 2.jpg', caption: '26 декабря 2026 · небольшой кадр вместе' },
+      { date: '26.12.2026', file: '26december2026.jpg', caption: '26 декабря 2026 · фотография на память' }
     ];
 
     const randomPhotoManifest = [
