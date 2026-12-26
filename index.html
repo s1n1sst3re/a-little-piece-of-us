@@ -12261,6 +12261,21 @@
       .book-flip-sheet.flip-backward::after { animation-duration:0ms !important; }
     }
 
+
+    /* Keep the final page's established centered, dedication-like composition. */
+    #book-pages .book-page[data-composition="next-chapter"] .book-page-heading { text-align:center !important; }
+    #book-pages .book-page[data-composition="next-chapter"] .book-page-ornament {
+      display:flex !important; align-items:center; justify-content:center;
+    }
+    #book-pages .book-page[data-composition="next-chapter"] .book-page-heading h3 {
+      max-width:440px; margin:15px auto 12px !important;
+      font-size:clamp(1.8rem,3.8vw,2.45rem) !important; line-height:1.16;
+    }
+    #book-pages .book-page[data-composition="next-chapter"] .memory-detail {
+      border-top:0 !important; text-align:center;
+    }
+    #book-pages .book-page[data-composition="next-chapter"] .memory-copy { margin:0 auto; }
+
 </style>
 </head>
 <body>
