@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'little-piece-';
-const CACHE = `${CACHE_PREFIX}v124`;
+const CACHE = `${CACHE_PREFIX}v125`;
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {
