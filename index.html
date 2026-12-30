@@ -13272,12 +13272,10 @@
 
     /* Let loaded photographs fade in without shifting or enlarging their mounts. */
     .memory-photo-button {
-      transform: none !important;
       transition: opacity .28s ease, border-color .25s ease !important;
     }
     .memory-photo-button.is-ready {
       opacity: 1 !important;
-      transform: none !important;
     }
     .memory-photo-button img,
     .memory-photo-button:hover img {
@@ -15194,6 +15192,8 @@
             wrap.append(playButton, video, note);
             video.addEventListener('error', function () {
               note.textContent = 'Видео пока не удалось загрузить.';
+              source.removeAttribute('src');
+              video.load();
               playButton.hidden = false;
               video.hidden = true;
             });
@@ -15282,6 +15282,15 @@
         image.width = 800;
         image.height = 1000;
         image.alt = item.alt;
+        let galleryRetriedOriginal = false;
+        image.addEventListener('error', function () {
+          if (!galleryRetriedOriginal && image.srcset) {
+            galleryRetriedOriginal = true;
+            image.removeAttribute('srcset');
+            image.removeAttribute('sizes');
+            image.src = item.src;
+          }
+        });
         applyResponsivePhotoSource(image, item);
         const number = document.createElement('span');
         number.className = 'book-gallery-number';
