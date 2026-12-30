@@ -13136,6 +13136,99 @@
       }
     }
 
+    /* Mobile readers should scroll the page, not discover a hidden inner pane. */
+    #book-pages .book-page .memory-detail {
+      width:auto !important;
+    }
+    @media (max-width:760px) {
+      #memory-book-stage {
+        height:auto !important;
+        min-height:0 !important;
+        max-height:none !important;
+        overflow:visible !important;
+      }
+      #memory-book-stage #book-spread {
+        height:auto !important;
+        min-height:0 !important;
+        max-height:none !important;
+        overflow:visible !important;
+      }
+      #book-pages {
+        height:auto !important;
+        min-height:0 !important;
+      }
+      #book-pages .book-page {
+        height:auto !important;
+        min-height:0 !important;
+        overflow:visible !important;
+      }
+      #book-pages .book-page-paper {
+        height:auto !important;
+        min-height:570px !important;
+        max-height:none !important;
+        overflow:visible !important;
+      }
+      #book-pages .book-page .memory-detail {
+        width:auto !important;
+        height:auto !important;
+        min-height:0 !important;
+        max-height:none !important;
+        flex:0 0 auto !important;
+        overflow:visible !important;
+      }
+    }
+
+    /* Keep the cover hinge still when the reader requests reduced motion. */
+    @media (prefers-reduced-motion:reduce) {
+      .book-cover,
+      .book-stage.is-opening .book-cover,
+      .book-stage.is-closing .book-cover {
+        animation:none !important;
+        transition:none !important;
+      }
+    }
+
+    /* A quiet chapter rail keeps the archive easy to navigate after the hero. */
+    .topbar {
+      position:fixed !important;
+      transition:background-color .24s ease, border-color .24s ease, padding .24s ease;
+    }
+    .topbar.is-scrolled {
+      padding-top:12px !important;
+      padding-bottom:12px !important;
+      border-bottom:1px solid rgba(182,154,101,.18);
+      background:rgba(8,16,12,.96);
+    }
+    .nav a {
+      position:relative;
+      padding:5px 0;
+      transition:color .2s ease;
+    }
+    .nav a[aria-current="location"] { color:var(--accent-soft); }
+    .nav a[aria-current="location"]::after {
+      position:absolute;
+      right:0;
+      bottom:0;
+      left:0;
+      height:1px;
+      background:currentColor;
+      content:"";
+    }
+    @media (max-width:620px) {
+      .topbar { padding-right:16px; padding-left:16px; }
+      .nav { gap:clamp(7px,2.2vw,12px); }
+      .nav a { font-size:.56rem; letter-spacing:.045em; }
+    }
+    @media (max-width:370px) {
+      .topbar { justify-content:center; }
+      .topbar .brand { display:none; }
+      .nav { width:100%; justify-content:space-between; }
+      .nav a { font-size:.54rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .topbar,.nav a { transition:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -13159,8 +13252,10 @@
     <a class="brand" href="#" aria-label="На главную">A little piece of us</a>
     <nav class="nav" aria-label="Навигация">
       <a href="#letter">письмо</a>
-      <a href="#memories">воспоминания</a>
+      <a href="#memories">книга</a>
       <a href="#winter">зима</a>
+      <a href="#music">музыка</a>
+      <a href="#final-scroll-wrap">финал</a>
     </nav>
   </header>
 
@@ -14160,7 +14255,7 @@
       bookContents.classList.add('open');
       bookContents.setAttribute('aria-hidden', 'false');
       document.body.classList.add('book-contents-open');
-      bookContentsClose.focus({ preventScroll: true });
+      focusModalStart(bookContents, bookContentsClose);
     }
     function closeBookContents() {
       if (!bookContents.classList.contains('open')) return;
@@ -14694,7 +14789,7 @@
       document.body.style.overflow = 'hidden';
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
-      document.getElementById('lightbox-close').focus({ preventScroll: true });
+      focusModalStart(lightbox, document.getElementById('lightbox-close'));
     }
 
     function closeLightbox() {
@@ -15018,7 +15113,7 @@
       bookGallery.classList.add('open');
       bookGallery.setAttribute('aria-hidden', 'false');
       document.body.classList.add('book-gallery-open');
-      bookGalleryCloseButton.focus({ preventScroll: true });
+      focusModalStart(bookGallery, bookGalleryCloseButton);
     });
 
     function closeBookGallery() {
@@ -15041,6 +15136,57 @@
         closeBookGallery();
       }
     });
+
+    function focusModalStart(dialog, target) {
+      if (!dialog || !target) return;
+      const moveFocus = function () {
+        if (dialog.classList.contains('open')) target.focus({ preventScroll: true });
+      };
+      moveFocus();
+      // Keyboard activation can restore focus to the activating button after its click event.
+      window.setTimeout(moveFocus, 50);
+    }
+
+    function getOpenModalDialog() {
+      if (lightbox.classList.contains('open')) return lightbox;
+      if (bookGallery.classList.contains('open')) return bookGallery;
+      if (bookContents.classList.contains('open')) return bookContents;
+      return null;
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      const dialog = getOpenModalDialog();
+      if (!dialog) return;
+
+      const focusable = Array.from(dialog.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), ' +
+        'textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(function (element) {
+        return !element.hidden && element.getAttribute('aria-hidden') !== 'true' &&
+          !element.closest('[inert]') && element.getClientRects().length > 0 &&
+          getComputedStyle(element).visibility !== 'hidden';
+      });
+
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!dialog.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus({ preventScroll: true });
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    }, true);
 
     const envelopeArt = document.getElementById('envelope-art');
     const letterToggle = document.getElementById('letter-toggle');
@@ -15185,7 +15331,8 @@
       '.winter > .section-kicker',
       '.winter > h2',
       '.winter-tree-stage',
-      '.winter-copy'
+      '.winter-copy',
+      '.music-section-inner'
     ];
     const siteRevealTargets = document.querySelectorAll(siteRevealSelectors.join(','));
     const reduceSiteMotion = window.matchMedia &&
@@ -15207,6 +15354,50 @@
       });
     }
 
+    const siteTopbar = document.querySelector('.topbar');
+    const chapterLinks = Array.from(document.querySelectorAll('.topbar .nav a[href^="#"]'));
+    const chapterSections = chapterLinks.map(function (link) {
+      return document.querySelector(link.getAttribute('href'));
+    }).filter(Boolean);
+    if (siteTopbar && 'IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          siteTopbar.classList.toggle('is-scrolled', !entry.isIntersecting);
+        });
+      }, { threshold: 0.02 });
+      const heroSection = document.querySelector('.hero');
+      if (heroSection) heroObserver.observe(heroSection);
+
+      let chapterUpdatePending = false;
+      const updateActiveChapter = function () {
+        chapterUpdatePending = false;
+        let activeSection = null;
+        const atPageEnd = window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 3;
+        if (atPageEnd) {
+          activeSection = chapterSections[chapterSections.length - 1] || null;
+        } else {
+          const readingLine = window.innerHeight * .34;
+          chapterSections.forEach(function (section) {
+            if (section.getBoundingClientRect().top <= readingLine) activeSection = section;
+          });
+        }
+        chapterLinks.forEach(function (link) {
+          if (activeSection && link.getAttribute('href') === '#' + activeSection.id) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+      window.addEventListener('scroll', function () {
+        if (chapterUpdatePending) return;
+        chapterUpdatePending = true;
+        window.requestAnimationFrame(updateActiveChapter);
+      }, { passive: true });
+      updateActiveChapter();
+    }
+
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
@@ -15221,10 +15412,16 @@
   if (!root || root.dataset.mounted === 'true') return;
   root.dataset.mounted = 'true';
 
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+  const compactScreen = window.matchMedia &&
+    window.matchMedia('(max-width: 620px)').matches;
+
   const layers = [
-    { selector: '.ambient-snow-far', count: 22, minDuration: 28, maxDuration: 43, minSize: 1, maxSize: 2, symbols: [''] },
-    { selector: '.ambient-snow-mid', count: 15, minDuration: 21, maxDuration: 34, minSize: 7, maxSize: 11, symbols: ['·', '✧', '❄'] },
-    { selector: '.ambient-snow-near', count: 7, minDuration: 17, maxDuration: 25, minSize: 12, maxSize: 18, symbols: ['❄', '✧'] }
+    { selector: '.ambient-snow-far', count: compactScreen ? 10 : 22, minDuration: 28, maxDuration: 43, minSize: 1, maxSize: 2, symbols: [''] },
+    { selector: '.ambient-snow-mid', count: compactScreen ? 7 : 15, minDuration: 21, maxDuration: 34, minSize: 7, maxSize: 11, symbols: ['·', '✧', '❄'] },
+    { selector: '.ambient-snow-near', count: compactScreen ? 3 : 7, minDuration: 17, maxDuration: 25, minSize: 12, maxSize: 18, symbols: ['❄', '✧'] }
   ];
   layers.forEach(function (layer) {
     const target = root.querySelector(layer.selector);
