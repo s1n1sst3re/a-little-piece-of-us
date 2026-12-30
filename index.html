@@ -14867,31 +14867,6 @@
     const photoItems = [];
     let activePhotoIndex = 0;
 
-    // Responsive WebP variants are generated from the originals by the media workflow.
-    // If they are not available yet, the original image remains the safe fallback.
-    const responsivePhotoManifestPromise = fetch('./assets/photos/optimized/manifest.json', {
-      cache: 'no-cache'
-    }).then(function (response) {
-      return response.ok ? response.json() : {};
-    }).catch(function () {
-      return {};
-    });
-
-    function applyResponsivePhotoSource(image, item) {
-      responsivePhotoManifestPromise.then(function (manifest) {
-        if (!image.isConnected) return;
-        const variant = manifest && manifest[item.file];
-        if (variant && variant.srcset) {
-          item.srcset = variant.srcset;
-          item.sizes = variant.sizes || '(max-width: 760px) 82vw, (max-width: 1080px) 42vw, 420px';
-          image.srcset = item.srcset;
-          image.sizes = item.sizes;
-        }
-        image.src = item.src;
-      }).catch(function () {
-        if (image.isConnected) image.src = item.src;
-      });
-    }
     const lightbox = document.getElementById('photo-lightbox');
     const lightboxImage = document.getElementById('lightbox-image');
     const lightboxCaption = document.getElementById('lightbox-caption');
@@ -15061,8 +15036,6 @@
       const photoItem = {
         file: photo.file,
         src: './assets/photos/' + encodeURIComponent(photo.file),
-        srcset: '',
-        sizes: '',
         alt: photo.caption || 'Фотография из архива',
         label: photo.caption || photo.file,
         date: photo.date || '',
@@ -15078,16 +15051,7 @@
         });
       }, { once: true });
 
-      let retriedOriginal = false;
       image.addEventListener('error', function () {
-        // A missing/unavailable optimized variant must never hide a valid original.
-        if (!retriedOriginal && image.srcset) {
-          retriedOriginal = true;
-          image.removeAttribute('srcset');
-          image.removeAttribute('sizes');
-          image.src = photoItem.src;
-          return;
-        }
         const failedIndex = photoItems.indexOf(photoItem);
         if (failedIndex >= 0) photoItems.splice(failedIndex, 1);
         button.remove();
@@ -15128,7 +15092,7 @@
         });
       }
       container.appendChild(button);
-      applyResponsivePhotoSource(image, photoItem);
+      image.src = photoItem.src;
     }
 
     function mountMemoryPhotos() {
@@ -15282,16 +15246,7 @@
         image.width = 800;
         image.height = 1000;
         image.alt = item.alt;
-        let galleryRetriedOriginal = false;
-        image.addEventListener('error', function () {
-          if (!galleryRetriedOriginal && image.srcset) {
-            galleryRetriedOriginal = true;
-            image.removeAttribute('srcset');
-            image.removeAttribute('sizes');
-            image.src = item.src;
-          }
-        });
-        applyResponsivePhotoSource(image, item);
+        image.src = item.src;
         const number = document.createElement('span');
         number.className = 'book-gallery-number';
         number.textContent = String(index + 1).padStart(2, '0');
