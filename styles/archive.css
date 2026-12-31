@@ -1,6 +1,14 @@
 /* The index and photo archive are two views of the same book. */
-body:has(.book-contents.open,.book-gallery.open,.lightbox.open) { overflow: hidden }
+html.dialog-active { overflow: hidden; overscroll-behavior: none }
+dialog::backdrop { background: transparent }
 .book-gallery, .book-contents, .lightbox {
+  margin: 0;
+  border: none;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  color: var(--ink);
   --dialog-edge: max(1rem,env(safe-area-inset-left),env(safe-area-inset-right));
   --dialog-top: max(.75rem,env(safe-area-inset-top));
   --dialog-bottom: max(1rem,env(safe-area-inset-bottom));
@@ -238,13 +246,26 @@ body:has(.book-contents.open,.book-gallery.open,.lightbox.open) { overflow: hidd
 .lightbox-figure.is-error img { display: none }
 #lightbox-retry { place-self: center; text-decoration: underline; text-underline-offset: .3rem; padding: 1rem; color: var(--gold) }
 .lightbox-figure.is-zoomed .lightbox-viewport {
-  display: block;
+  display: flex;
+  align-items: flex-start;
   overflow: auto;
   overscroll-behavior: contain;
   touch-action: pan-x pan-y pinch-zoom;
   cursor: grab;
 }
-.lightbox-figure.is-zoomed img { max-width: none; width: 200%; height: 200% }
+.lightbox-figure.is-zoomed img { flex: none; max-width: none; height: auto; margin: auto }
+.lightbox-figure.is-zoomed .lightbox-viewport:active { cursor: grabbing }
+.lightbox button:disabled { opacity: .48 }
+:is(.memory-photo-button, .book-gallery-frame, .tree-ornament).has-error img { opacity: 0 }
+:is(.memory-photo-button, .book-gallery-frame, .tree-ornament).has-error::after {
+  content: "↻";
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  translate: -50% -50%;
+  color: var(--wine);
+  font-size: 1.5rem;
+}
 @media (min-width: 760px), (orientation: landscape) and (max-height: 550px) {
   .lightbox {
     grid-template-columns: auto minmax(0,1fr) auto;

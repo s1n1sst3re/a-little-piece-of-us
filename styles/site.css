@@ -76,6 +76,17 @@ body {
   overflow-wrap: anywhere;
 }
 [hidden], [data-sealed] #letter ~ *, [data-sealed] .footer { display: none !important }
+.startup-error {
+  position: sticky;
+  top: 0;
+  color: var(--ivory);
+  background: var(--wine);
+  text-align: center;
+  padding: .6rem;
+  z-index: 60;
+  font: 1rem/1.5 var(--sans);
+}
+.startup-error button { min-height: 44px; text-decoration: underline }
 h1, h2, h3, p, figure { margin: 0 }
 h1, h2, h3 { font: var(--heading); text-wrap: balance; color: var(--pine); letter-spacing: -.035em }
 p { text-wrap: pretty }
@@ -318,15 +329,21 @@ a { color: inherit; text-decoration: none }
 
 /* Letter. Flap and insert share a hinge, the reading surface remains flat. */
 .letter-section {
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0,1fr);
   background: var(--pine);
   color: #f4eddb;
   padding: clamp(2.5rem, 5vw, 5rem) var(--edge) var(--section);
   text-align: center;
 }
+[data-sealed] .letter-section { min-height: calc(100svh - var(--bar)) }
+.is-extracting .letter-paper, .is-extracting .letter-continue { visibility: hidden }
+.letter-stage { overflow-anchor: none }
 .letter-section h2 { color: var(--ivory) }
 .letter-section .section-kicker { color: var(--gold) }
 .letter-section .section-desc { color: #e2e4d7 }
-.letter-stage { display: grid; place-items: center; padding-top: 1.25rem }
+.letter-stage { display: grid; grid-template-columns: minmax(0,1fr); place-items: center; padding-top: 1.25rem }
 .envelope-art, .letter-paper { grid-area: 1 / 1 }
 .envelope-art {
   position: relative;

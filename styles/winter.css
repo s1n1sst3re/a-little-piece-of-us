@@ -134,19 +134,41 @@
   z-index: 1;
   pointer-events: none;
 }
-.mini-vinyl-stage::after {
-  content: "";
+.mini-tonearm {
   position: absolute;
-  top: 13%;
-  right: 12%;
-  width: 4%;
+  top: 16%;
+  right: 12.5%;
+  width: 2.4%;
   height: 61%;
+  z-index: 2;
   border-radius: 3px;
   background: linear-gradient(90deg,#ac8253,#fae8b1 38%,#b48c5d 84%);
   box-shadow: 2px 3px 4px #2a1019a3;
   transform-origin: 50% 0;
   transform: rotate(0);
   transition: transform .68s var(--hinge);
+}
+.mini-tonearm::before, .mini-tonearm::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  box-shadow: 1px 3px 4px #180d0880;
+}
+.mini-tonearm::before {
+  width: 425%;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 42%,#faf0c8 2%,#c7a466 22%,#543d29 31%,#2d2421 33% 48%,#ac8253 49%,#fae8b1 56%,#9e7a4f 69%);
+}
+.mini-tonearm::after {
+  bottom: -7%;
+  width: 224%;
+  height: 21%;
+  transform: translate(-70%,0) rotate(13deg);
+  border-radius: 2px 2px 5px 5px;
+  border-bottom: 4px solid #ddb379;
+  background: #22231f;
 }
 .mini-vinyl-groove { position: absolute; inset: 13%; border: 1px solid #ffffff2e; border-radius: 50% }
 .mini-vinyl-label {
@@ -159,7 +181,7 @@
 }
 .mini-vinyl-label img { width: 100%; height: 100%; object-fit: cover }
 .mini-vinyl-spindle { position: absolute; inset: 47%; background: #efd595; border-radius: 50%; border: 2px solid #433523 }
-.music-mini-player.is-playing .mini-vinyl-stage::after { transform: rotate(24deg) }
+.music-mini-player.is-playing .mini-tonearm { transform: rotate(var(--needle,24deg)) }
 .mini-track-meta { display: grid; grid-area: info; gap: .12rem }
 .mini-track-meta strong { font: 600 clamp(2.05rem,5vw,3rem)/1 var(--title); letter-spacing: -.025em }
 .mini-track-meta small { font: 600 1rem/1.3 var(--sans); color: var(--pine) }
@@ -357,7 +379,9 @@
 }
 .final-scroll-roll-cap-left { left: -3% }
 .final-scroll-roll-cap-right { right: -3% }
-.final-scroll-thread { height: 3rem; width: 2px; background: #e1bb74; transition: height var(--lift) var(--hinge) }
+.final-scroll-roll, .final-scroll-thread, .final-scroll-tassel { touch-action: pan-x pinch-zoom }
+.final-scroll-thread { height: calc(3rem + var(--pull,0px)); width: 2px; background: #e1bb74; transition: height var(--lift) var(--hinge) }
+.final-scroll-thread[style*="--pull"] { transition: none }
 .final-scroll-tassel {
   position: relative;
   width: 1.18rem;
