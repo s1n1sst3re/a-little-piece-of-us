@@ -13480,7 +13480,38 @@
       #book-pages > .book-page.book-feature-arrive-backward { animation:none !important; }
     }
 
-  </style>
+  
+/* Winter edition: editorial surfaces and independent, object-specific motion. */
+:root{--bg:#101e18;--panel:#1b2c23;--panel2:#26392d;--text:#fff3dc;--muted:#c9cdbd;--pink:#e3c18a;--soft:#f4dfb6;--line:rgba(222,194,143,.28)}
+body{background:radial-gradient(ellipse at 50% 0%,#354b36 0%,transparent 38rem),linear-gradient(180deg,#101e18,#19271f 55%,#101a16)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 12% 18%,#ffe4a8 0 2px,transparent 4px),radial-gradient(circle at 82% 23%,#f8d49a 0 2px,transparent 5px),radial-gradient(circle at 70% 8%,#fff1c8 0 1px,transparent 4px),radial-gradient(ellipse at 50% 12%,#b9904830,transparent 55%);animation:winterLantern 5s ease-in-out infinite alternate}
+.hero-inner{padding-block:clamp(28px,6vw,80px)}
+.hero h1{font-size:clamp(2.6rem,8vw,7rem);line-height:.98;letter-spacing:-.025em;text-shadow:0 3px 24px #0005}
+.hero .eyebrow,.section-kicker{letter-spacing:.18em;color:#e3c18a}
+.hero-copy{max-width:36rem;margin-inline:auto}
+.archive-note{border:1px solid #d5b67c55;background:#14251eaa;border-radius:4px;padding:18px 24px}
+.section-head h2{letter-spacing:-.025em;line-height:1.08}
+.letter-section,.music-section,.winter{border-block-start:1px solid #d5b67c26}
+.envelope-back,.envelope-front{background-color:#294536}
+.envelope-seal{background-color:#8a3543;box-shadow:0 3px 8px #0005,inset 0 0 0 2px #c88d7555}
+.letter-paper{background-color:#fff1d7;color:#47382d}
+.book-cover{background-color:#652f3b;background-image:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 4px),linear-gradient(125deg,#793b46,#43212d);box-shadow:0 22px 40px #0005,inset 0 0 0 1px #e0b77855}
+.music-mini-player{border:1px solid #d5b67c55;background-color:#17271f;border-radius:12px;box-shadow:0 16px 35px #0003}
+.keepsake-box{border-color:#b99561;background-color:#563b2c}
+.winter-tree-stage{background:radial-gradient(ellipse,#bca16a20,transparent 65%)}
+.button{background:linear-gradient(135deg,#f3d9a5,#c6a16b);color:#18251c;box-shadow:0 5px 16px #0003}
+.button:active{transform:translateY(2px);box-shadow:0 2px 6px #0003}
+@keyframes winterLantern{from{opacity:.55}to{opacity:1}}
+@keyframes bookLeafArchiveForward{0%{transform:rotateY(0)}18%{transform:rotateY(-18deg)}55%{transform:rotateY(-105deg)}84%{transform:rotateY(-169deg)}100%{transform:rotateY(-180deg)}}
+@keyframes bookLeafArchiveBackward{0%{transform:rotateY(0)}18%{transform:rotateY(18deg)}55%{transform:rotateY(105deg)}84%{transform:rotateY(169deg)}100%{transform:rotateY(180deg)}}
+.book-flip-sheet.flip-forward,.book-flip-sheet.flip-backward{animation-timing-function:cubic-bezier(.3,.08,.23,1)!important}
+.music-mini-player .mini-vinyl{animation-play-state:paused}
+.music-mini-player.is-playing .mini-vinyl{animation-play-state:running}
+@media(max-width:760px){.hero-inner{padding-inline:16px}.hero h1{font-size:clamp(2.4rem,10vw,4.2rem)}.hero-copy{line-height:1.65}.archive-note{padding:14px 18px}.section-head h2{font-size:clamp(1.8rem,7vw,2.7rem)}.music-mini-player{max-width:100%}.hero::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}.button:active{transform:none}}
+
+</style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
