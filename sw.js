@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'little-piece-';
-const CACHE = `${CACHE_PREFIX}v126`;
+const CACHE = `${CACHE_PREFIX}v127`;
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {
@@ -37,7 +37,8 @@ self.addEventListener('fetch', event => {
 
     const exactMatch = await cache.match(request);
     const appShellMatch = isNavigation ? await cache.match(normalizedRequest) : undefined;
-    if (exactMatch || appShellMatch) return exactMatch || appShellMatch;
+    // Always check the network for HTML so deployed fixes reach returning readers.
+    if (!isNavigation && (exactMatch || appShellMatch)) return exactMatch || appShellMatch;
 
     try {
       const response = await fetch(request);
@@ -47,6 +48,7 @@ self.addEventListener('fetch', event => {
       return response;
     } catch (error) {
       if (isNavigation) {
+        if (exactMatch || appShellMatch) return exactMatch || appShellMatch;
         const offlineShell = await cache.match(new URL('./', self.registration.scope).href);
         if (offlineShell) return offlineShell;
       }
