@@ -1,0 +1,277 @@
+/* The index and photo archive are two views of the same book. */
+body:has(.book-contents.open,.book-gallery.open,.lightbox.open) { overflow: hidden }
+.book-gallery, .book-contents, .lightbox {
+  --dialog-edge: max(1rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  --dialog-top: max(.75rem,env(safe-area-inset-top));
+  --dialog-bottom: max(1rem,env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  height: 100dvh;
+  display: none;
+  z-index: 40;
+  background: #051d19b8;
+  overscroll-behavior: contain;
+}
+.book-gallery.open, .book-contents.open, .lightbox.open { display: grid }
+.book-gallery-panel, .book-contents-panel {
+  background: var(--paper) var(--fiber);
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-self: stretch;
+  justify-self: center;
+  width: 100%;
+  padding: var(--dialog-top) var(--dialog-edge) var(--dialog-bottom);
+  scroll-padding-block: 4.5rem 1rem;
+}
+.book-contents-panel { max-width: 41rem; text-align: center }
+.book-gallery-close, .book-contents-close, .lightbox-close, .lightbox-arrow {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font: 1.8rem/1 var(--sans);
+  color: var(--ivory);
+  background: var(--pine);
+  transition: background var(--fast), color var(--fast);
+}
+.book-gallery-close, .book-contents-close {
+  position: sticky;
+  top: var(--dialog-top);
+  margin-left: auto;
+  z-index: 3;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.book-gallery-header { text-align: center; display: contents }
+.book-gallery-panel { --pad: var(--dialog-edge); max-width: 86rem; padding-inline: var(--pad) }
+.book-gallery-overline, .book-contents-kicker {
+  position: absolute;
+  top: calc(var(--dialog-top) + .94rem);
+  left: var(--dialog-edge);
+  max-width: calc(100% - var(--dialog-edge) * 2 - 54px);
+  text-align: left;
+  letter-spacing: .12em;
+  font-size: .64rem;
+}
+.book-gallery-heading, .book-contents-panel h2 { margin-top: 1.2rem }
+.book-gallery-heading h2, .book-contents-panel h2 { font-size: clamp(2.13rem, 7vw, 3.9rem) }
+.book-gallery-eyebrow { display: none }
+.book-contents-panel p, .book-gallery-heading p {
+  margin: .64rem auto 1rem;
+  color: var(--muted);
+  max-width: 23rem;
+  font-size: 1.075rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.book-gallery-meta {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  margin: 1.5rem 0 .75rem;
+  font: var(--caption);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ochre);
+}
+.book-gallery-meta-line { height: 1px; background: var(--line); flex: 1 }
+.book-gallery-toolbar, .book-gallery-filters, .book-gallery-search, .book-gallery-filter { display: flex; align-items: center }
+.book-gallery-toolbar { flex-wrap: wrap; gap: .8rem 1.5rem; justify-content: space-between; margin-block: 0 1.4rem }
+.book-gallery-filters { gap: .33rem; flex-wrap: wrap; justify-content: space-between; flex: 1 1 18rem; max-width: 23rem }
+.book-gallery-filter {
+  gap: .36rem;
+  font: 600 .92rem/1 var(--sans);
+  min-height: 44px;
+  padding: 0 .6rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  flex: 1;
+  justify-content: center;
+}
+.book-gallery-filter small { font-size: .6875rem; color: var(--ochre); font-weight: 500 }
+.book-gallery-filter.is-active { color: var(--ivory); background: var(--pine); border-color: var(--pine) }
+.book-gallery-filter.is-active small { color: var(--gold) }
+.book-gallery-search {
+  flex: 1 1 17rem;
+  max-width: 28rem;
+  border-bottom: 1px solid #977b57;
+  gap: .7rem;
+  padding: 0 .4rem;
+  color: var(--ink);
+  font: 1rem/1.35 var(--sans);
+}
+.book-gallery-search span { font-size: 1.75rem; color: var(--wine) }
+.book-gallery-search input { font: inherit; background: transparent; border: 0; min-height: 46px; width: 100% }
+.book-gallery-search input::placeholder { opacity: 1; color: var(--muted) }
+.book-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem),1fr));
+  gap: clamp(.85rem,2vw,2rem);
+}
+.book-gallery-item {
+  display: flex;
+  text-align: left;
+  flex-direction: column;
+  padding: clamp(.38rem,1vw,.72rem);
+  background: #fffef9;
+  box-shadow: 0 0 0 1px #432b0614, 0 4px 12px -6px #432b0633;
+  border: none;
+  scroll-margin-top: 3rem;
+}
+.book-gallery-frame { display: block; position: relative; width: 100%; aspect-ratio: 1; background: #e6decb; overflow: hidden }
+.book-gallery-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--lift) var(--settle) }
+.book-gallery-number, .book-gallery-view {
+  position: absolute;
+  color: white;
+  background: #092d28de;
+  font: var(--caption);
+  letter-spacing: .05em;
+  text-align: center;
+  min-width: 1.6rem;
+  padding: .2rem .34rem;
+}
+.book-gallery-number { left: 0; bottom: 0 }
+.book-gallery-view { right: 0; top: 0; font-size: .875rem; opacity: 0; transition: opacity var(--fast) }
+.book-gallery-caption { display: grid; gap: .28rem; padding: .68rem .08rem .36rem }
+.book-gallery-date { font: 500 .75rem/1.25 var(--sans); color: var(--muted) }
+.book-gallery-title { font: 600 clamp(1.13rem,2vw,1.42rem)/1.1 var(--hand); color: var(--ink) }
+.book-gallery-footnote { text-align: center; padding: 2rem 0 1rem; color: var(--ochre); letter-spacing: .13em; font: var(--caption) }
+.book-gallery-empty { text-align: center; padding: 4rem 1rem; text-wrap: balance; color: var(--muted) }
+.book-gallery-empty::before { content: ""; height: 5rem; background: url("../assets/art/mark.svg") center/contain no-repeat; display: block; margin-bottom: 1rem }
+.book-contents-list { display: grid; text-align: left }
+.book-contents-group {
+  font: var(--caption);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--wine);
+  margin-top: 1.6rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid #a68d67;
+}
+.book-contents-item {
+  display: grid;
+  align-items: center;
+  gap: clamp(.45rem,2vw,1rem);
+  grid-template-columns: auto auto minmax(0,1fr) auto;
+  min-height: 4.8rem;
+  text-align: left;
+  padding: .82rem .22rem;
+  border-bottom: 1px solid var(--line);
+  transition: background var(--fast);
+}
+.book-contents-item.is-current { background: #e6e5d2; box-shadow: inset 3px 0 var(--wine) }
+.book-contents-number { font: 600 1.16rem/1 var(--title); color: var(--ochre); padding-left: .27rem }
+.book-contents-preview {
+  width: clamp(2.5rem,11vw,3.8rem);
+  aspect-ratio: 1;
+  position: relative;
+  background: var(--ivory);
+  outline: 1px solid #90724048;
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+}
+.book-contents-preview img { width: 100%; height: 100%; object-fit: cover; position: absolute }
+.book-contents-photo-count { position: absolute; bottom: -3px; right: -3px; color: var(--ivory); background: var(--pine); font: var(--caption); padding: 1px 5px }
+.book-contents-detail { display: grid; gap: .36rem }
+.book-contents-detail strong { font: 600 clamp(1.22rem,4.6vw,1.54rem)/1.05 var(--title) }
+.book-contents-detail small { color: var(--muted); font: 500 .76rem/1.3 var(--sans); font-variant-numeric: tabular-nums }
+.book-contents-arrow { color: var(--wine) }
+@media (max-width: 480px) {
+  .book-gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem .61rem }
+}
+@media (min-width: 761px) {
+  .book-gallery-panel, .book-contents-panel { --dialog-edge: clamp(2rem,4vw,4rem); --dialog-top: 1.4rem; --dialog-bottom: 3rem }
+  .book-contents-panel { justify-self: end; --dialog-edge: 2rem }
+  .book-gallery-panel { --pad: var(--dialog-edge) }
+  .book-gallery-toolbar { margin-bottom: 2.4rem }
+}
+
+/* Photo viewer: caption and controls always stay outside the zoomable surface. */
+.lightbox {
+  background: #0a1613;
+  color: var(--ivory);
+  z-index: 50;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  grid-template-areas: "zoom zoom close" "photo photo photo" "prev number next";
+  padding: var(--dialog-top) var(--dialog-edge) var(--dialog-bottom);
+  gap: .65rem;
+}
+.lightbox-close, .lightbox-arrow, .lightbox-zoom { background: #1c302c; color: var(--ivory); border: 1px solid #f6e5bb70; align-self: center }
+.lightbox-close { grid-area: close; justify-self: end }
+.lightbox-zoom { grid-area: zoom; justify-self: start; font: 600 .9rem/1 var(--sans); min-height: 46px; padding: .75rem 1rem; border-radius: 3px }
+.lightbox-prev { grid-area: prev; justify-self: start }
+.lightbox-next { grid-area: next; justify-self: end }
+.lightbox-counter { grid-area: number; place-self: center; font: 500 .9rem/1.4 var(--sans); font-variant-numeric: tabular-nums }
+.lightbox-figure {
+  grid-area: photo;
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  gap: .9rem;
+  min-height: 0;
+  min-width: 0;
+}
+.lightbox-viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+}
+.lightbox-viewport img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .22s; min-height: 0; -webkit-user-drag: none }
+.lightbox-viewport img.is-loaded { opacity: 1 }
+.lightbox-figure figcaption { text-align: center; text-wrap: balance; font-size: 1.06rem; max-height: 22vh; overflow-y: auto }
+.lightbox-figure.is-loading .lightbox-viewport::after {
+  content: "Загрузка…";
+  position: absolute;
+  inset: 44% 0 auto;
+  text-align: center;
+  color: var(--gold);
+  font: 1rem/1.5 var(--sans);
+}
+.lightbox-figure.is-error img { display: none }
+#lightbox-retry { place-self: center; text-decoration: underline; text-underline-offset: .3rem; padding: 1rem; color: var(--gold) }
+.lightbox-figure.is-zoomed .lightbox-viewport {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+  cursor: grab;
+}
+.lightbox-figure.is-zoomed img { max-width: none; width: 200%; height: 200% }
+@media (min-width: 760px), (orientation: landscape) and (max-height: 550px) {
+  .lightbox {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    grid-template-areas: "zoom photo close" "prev photo next" "number photo .";
+    gap: 1.3rem;
+  }
+  .lightbox-zoom { width: 6.5rem; padding-inline: .5rem; font-size: .8rem }
+  .lightbox-close, .lightbox-next { margin-left: calc(6.5rem - 46px) }
+  .lightbox-counter { justify-self: start }
+}
+@media (hover: hover) {
+  .book-gallery-item:is(:hover,:focus-visible) .book-gallery-view { opacity: 1 }
+  .book-gallery-item:hover img { transform: scale(1.04) }
+  .book-contents-item:hover { background: #ebdfc4 }
+  .book-gallery-filter:not(.is-active):hover { background: #f0dfc7 }
+  :is(.book-gallery-close,.book-contents-close,.lightbox-arrow,.lightbox-close,.lightbox-zoom):hover { background: var(--wine) }
+}
+@keyframes openIndex {
+  from { transform: translateX(7%); opacity: .4 }
+  to { transform: none; opacity: 1 }
+}
+@keyframes liftArchive {
+  from { transform: translateY(28px); opacity: .65 }
+  to { transform: none; opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book-contents.open .book-contents-panel { animation: openIndex .3s var(--settle) }
+  .book-gallery.open .book-gallery-panel { animation: liftArchive .34s var(--settle) }
+}

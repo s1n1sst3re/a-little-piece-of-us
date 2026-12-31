@@ -1,0 +1,568 @@
+/* Bookcase and reading surface. Only a temporary leaf enters 3D. */
+.memory-section {
+  --leather: #123e35;
+  --lining: #102f29;
+  --trim: #ceaa67;
+  --cloth: repeating-linear-gradient(90deg, #fff1 0, transparent 1px 3px),
+           repeating-linear-gradient(0deg,#020b0929 0,transparent 1px 3px);
+  --page-turn: 780ms;
+  padding: var(--section) max(.6rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  background: #e8dfca var(--fiber);
+}
+.memory-section .section-head { padding-inline: 1rem }
+.book-stage {
+  margin: 0 auto;
+  max-width: 35rem;
+  display: grid;
+  grid-template-areas: "controls" "cover" "progress" "hint";
+  grid-template-columns: minmax(0,1fr);
+  place-items: center;
+  scroll-margin-top: .5rem;
+}
+.book-stage:focus, .book-spread:focus:not(:focus-visible), .memory-section:focus { outline: none }
+.book-cover-wrap, .book-spread, .book-back-cover { grid-area: cover }
+.book-cover-wrap { position: relative; z-index: 3; width: min(81%, 21rem) }
+.book-cover, .book-back-cover {
+  --inner: max(1.05rem, 6%);
+  position: relative;
+  width: 100%;
+  aspect-ratio: .705;
+  padding: 12% 9% 12% 13%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(.85rem,2.4vw,1.3rem);
+  border-radius: 6px 12px 12px 6px;
+  color: #f5d69c;
+  text-shadow: 0 1px 1px #041e18;
+  background: var(--cloth), var(--leather);
+  box-shadow: inset 1px 1px 0 #e7d5a74a, inset -2px -2px 3px #0115108c,
+    2px 2px #c4ab80, 4px 3px #f4e3bf, 5px 4px #a59274, 7px 5px #f7e7c7,
+    9px 7px var(--lining), 10px 9px 2px #0001, 0 6px 5px #24170426, 9px 22px 30px -12px #23190961;
+}
+.book-cover { transform-origin: 2% 50% }
+.book-cover::before, .back-cover-frame {
+  content: "";
+  position: absolute;
+  inset: var(--inner) var(--inner) var(--inner) 10.5%;
+  border: 1px solid var(--trim);
+  outline: 1px solid #dcb77175;
+  outline-offset: -5px;
+}
+.book-cover::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 16%;
+  height: 12%;
+  width: 7%;
+  background: linear-gradient(90deg,#842937 12%,#ae3f47 15% 84%,#7b2033 88%);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+}
+.book-cover-spine, .back-cover-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8%;
+  background: linear-gradient(90deg,#001f18aa, #fff2 38%, transparent 65%, #001a138f 87%, #fff3);
+  border-radius: 6px 0 0 6px;
+}
+.book-cover-corner {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border-color: var(--trim);
+  border-style: solid;
+  border-width: 0;
+}
+.book-cover-corner.tl { top: var(--inner); left: 10.5%; border-width: 3px 0 0 3px }
+.book-cover-corner.tr { top: var(--inner); right: var(--inner); border-width: 3px 3px 0 0 }
+.book-cover-corner.bl { bottom: var(--inner); left: 10.5%; border-width: 0 0 3px 3px }
+.book-cover-corner.br { bottom: var(--inner); right: var(--inner); border-width: 0 3px 3px 0 }
+.book-cover-ornament, .back-cover-symbol {
+  width: 38%;
+  aspect-ratio: 1.35;
+  background: url("../assets/art/binding.svg") center/contain no-repeat;
+  color: transparent;
+  text-shadow: none;
+  margin-top: .65rem;
+}
+.book-cover-kicker, .book-cover-caption, .book-cover-year {
+  font: 600 clamp(.55rem,2.2vw,.68rem)/1.4 var(--sans);
+  letter-spacing: .14em;
+  text-wrap: balance;
+}
+.book-cover-kicker { text-transform: uppercase; color: #e6ca8f }
+.book-cover strong {
+  font: 600 clamp(1.72rem,7.3vw,2.68rem)/1 var(--title);
+  letter-spacing: -.025em;
+  text-transform: lowercase;
+  color: #ffebc1;
+  padding-bottom: .14em;
+}
+.book-cover strong::first-letter { text-transform: uppercase }
+.book-cover-rule, .back-cover-rule { width: 34%; border-top: 1px solid var(--trim) }
+.book-cover-year { font-family: var(--body); font-size: .86rem; letter-spacing: .15em }
+.book-cover-open, .back-cover-hint {
+  font: 600 clamp(1rem, 4vw, 1.28rem)/1.15 var(--hand);
+  color: var(--ivory);
+  text-align: center;
+}
+.book-cover-open b { color: var(--gold); font-weight: normal }
+.book-back-cover { width: min(81%,21rem); padding: 2rem 1.8rem; transform-origin: 98% 50% }
+.back-cover-spine { left: auto; right: 0; transform: scaleX(-1) }
+.back-cover-frame { left: var(--inner); right: 10.5% }
+.back-cover-message { font: 600 clamp(2rem,7vw,2.5rem)/1.08 var(--title) }
+.back-cover-signature { font: 600 1.65rem/1.1 var(--hand) }
+.book-stage:not(.is-open) :is(.book-spread,.book-reading-progress,.book-hint),
+.book-stage.is-open:not(.is-opening,.is-closing,.is-closing-from-back) .book-cover-wrap,
+.book-back-cover:not(.is-visible) { display: none }
+
+/* Stick the entire toolbar together. Its size does not depend on the folio. */
+.book-controls {
+  grid-area: controls;
+  justify-self: stretch;
+  position: sticky;
+  top: var(--bar);
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 2px;
+  margin-block: 0 .75rem;
+  border-block: 1px solid #85734655;
+  background: #e8dfca var(--fiber);
+  font: 600 .875rem/1.3 var(--sans);
+  color: var(--pine);
+}
+.book-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 4px;
+  transition: color var(--fast), background var(--fast);
+}
+.book-controls .book-nav-button {
+  background: var(--pine);
+  color: var(--ivory);
+  font: 1.45rem/1 var(--sans);
+  border-radius: 50%;
+  width: 44px;
+}
+.book-controls button:disabled { opacity: .53 }
+.book-page-count { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; font-size: clamp(.72rem,3.3vw,.875rem) }
+.book-contents-button { margin-left: auto }
+.book-close-button { color: var(--wine) }
+.book-controls .icon { width: 1.3rem; height: 1.3rem }
+.book-reading-progress {
+  grid-area: progress;
+  justify-self: stretch;
+  height: 3px;
+  margin: 1.5rem 1rem 0;
+  background: #897a5630;
+}
+.book-reading-progress span { height: 100%; background: var(--wine); display: block; transition: width var(--lift) var(--settle) }
+.book-hint { grid-area: hint; font: 500 .875rem/1.5 var(--sans); text-align: center; margin: .875rem 0 0; padding: 0 1rem; color: var(--muted) }
+@media (max-width: 760px) {
+  .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .book-page-count { min-width: 3.75rem; margin-inline: 1.4vw }
+}
+@media (max-width: 360px) {
+  .book-page-count { margin-inline: 0 }
+  .book-controls { padding-inline: 0 }
+}
+@media (min-width: 761px) {
+  .memory-section { --page-turn: 840ms; padding-inline: max(1.5rem,4vw,env(safe-area-inset-left),env(safe-area-inset-right)) }
+  .book-stage { max-width: clamp(56rem,116svh,70rem) }
+  .book-controls { gap: .75rem; padding: .5rem .75rem; font-size: clamp(.82rem,1.42vw,.94rem) }
+  .book-controls button:not(.book-nav-button) { padding-inline: .5rem }
+  .book-page-count { min-width: 5.85rem }
+  .book-close-button .icon { display: none }
+}
+@media (hover: hover) {
+  .book-controls button:hover:enabled { color: var(--ivory); background: var(--wine) }
+  .book-cover-wrap:hover .book-cover:not(:disabled) { transform: perspective(1000px) rotateY(-5deg) }
+  .book-cover { transition: transform var(--lift) var(--settle) }
+}
+@media (max-height: 480px) {
+  .book-controls { position: relative; top: auto }
+}
+
+/* The open album is a normal flow document, without a scaled or fixed canvas. */
+.book-spread {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+  border: 5px solid var(--leather);
+  border-radius: 4px 9px 9px 4px;
+  background: var(--lining);
+  box-shadow: 0 2px #c1ac82,0 4px #f8eaca,0 6px #bba67e,0 9px var(--lining),0 16px 21px -9px #4335166b;
+  scroll-margin-top: 4.5rem;
+}
+.book-pages {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  background: var(--ivory);
+  border-radius: 2px 5px 5px 2px;
+}
+.book-page { min-width: 0; display: none }
+.book-page.is-visible { display: flex }
+.book-page-paper {
+  --pad: clamp(.875rem,4vw,1.65rem);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(32rem, 147vw, 42rem);
+  padding: calc(var(--pad) + .25rem) var(--pad) var(--pad);
+  container-type: inline-size;
+  background: var(--ivory) var(--fiber);
+  box-shadow: inset 8px 0 13px -11px #7f603c85;
+  border-radius: inherit;
+}
+.paper-tone-1 { background-color: #fcf4e3 }
+.paper-tone-2 { background-color: #f6f1e5 }
+.paper-tone-3 { background-color: #fff7ea }
+.book-page-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem;
+  font: var(--caption);
+  color: var(--ochre);
+  letter-spacing: .09em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .62rem;
+}
+.book-page-folio { color: var(--wine); font-variant-numeric: tabular-nums }
+.book-page-heading { padding-top: clamp(1rem,5cqw,1.6rem) }
+.book-page-heading h3 {
+  font: 600 clamp(1.92rem, 10.25cqw, 2.8rem)/1.02 var(--title);
+  color: var(--pine);
+  letter-spacing: -.035em;
+}
+.book-page-subtitle { font: italic 1rem/1.35 var(--body); color: var(--ochre); margin-top: .42rem }
+.book-page-ornament, .book-ephemera, .book-date-seal, .book-archive-stamp, .book-pressed-flower { display: none }
+.book-handwritten-note {
+  order: 4;
+  align-self: flex-end;
+  font: 600 clamp(1.14rem, 6cqw, 1.48rem)/1.2 var(--hand);
+  color: var(--wine);
+  margin-top: auto;
+  padding: 1rem .25rem .25rem;
+  text-align: right;
+}
+.book-handwritten-note::before { content: "— "; color: var(--ochre) }
+.memory-detail { display: flex; flex-direction: column; min-width: 0; gap: 1.2rem; margin-top: 1rem }
+.memory-copy { color: #302f26; font: clamp(1.0625rem, 4.75cqw, 1.16rem)/1.5 var(--body); white-space: pre-line }
+.memory-photo-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  justify-items: center;
+  align-items: center;
+  gap: clamp(.58rem,3.35cqw,1.1rem);
+}
+.memory-photo-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: clamp(.35rem,1.8cqw,.6rem);
+  background: #fffef9;
+  box-shadow: 0 0 0 1px #66461119,0 2px 2px #39260d12,0 5px 9px -5px #5f47254a;
+  color: #323429;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  transition: box-shadow var(--fast);
+}
+.memory-photo-button img {
+  flex: none;
+  width: 100%;
+  height: auto;
+  max-height: 23rem;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  background: #eee8dc;
+}
+.photo-date-label { margin-top: .46rem; font: 500 .6875rem/1.3 var(--sans); color: var(--muted); text-align: center }
+.photo-handwritten-caption { font: 600 clamp(1.0625rem, 5.25cqw, 1.32rem)/1.13 var(--hand); padding: .12em 0; text-align: center }
+.film-stamp, .photo-mount-corner { display: none }
+.photo-layout-single { grid-template-columns: 1fr; margin-top: .32rem }
+.photo-layout-single .memory-photo-button { width: min(71%,15rem) }
+.photo-layout-single .memory-photo-button::before, .taped::after {
+  content: "";
+  width: 35%;
+  height: 1.14rem;
+  position: absolute;
+  left: 34%;
+  top: -.5rem;
+  transform: rotate(-4deg);
+  background: #d3b46e7a;
+  clip-path: polygon(0 0,100% 0,98% 27%,100% 50%,98% 65%,100% 100%,0 100%,2% 70%,0 58%,2% 20%);
+}
+.memory-video { text-align: center; display: grid; justify-items: center; gap: .4rem }
+.memory-video-play {
+  border-radius: 3px;
+  min-height: 46px;
+  padding: .75rem 1.2rem;
+  font: 600 .94rem/1.25 var(--sans);
+  background: var(--pine);
+  color: var(--ivory);
+}
+.memory-video small { font: .8rem/1.4 var(--sans); color: var(--muted) }
+.memory-video video { width: min(100%,16rem); aspect-ratio: 464 / 848; max-height: 60vh; background: #09140f }
+
+@media (min-width: 761px) {
+  .book-spread { border-width: 9px; border-radius: 10px }
+  .book-pages { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .book-page-paper { --pad: clamp(1.35rem, 2vw, 2.15rem); min-height: clamp(37rem,calc(100svh - 12rem),46rem) }
+  .book-left-page .book-page-paper { box-shadow: inset -16px 0 22px -18px #7f603c8f }
+  .book-right-page .book-page-paper { box-shadow: inset 16px 0 22px -18px #7f603c8f }
+  .book-gutter {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 1px;
+    background: #6a482b69;
+    pointer-events: none;
+  }
+  .book-gingerbread-page, .book-ending-page { grid-column: 1 / -1 }
+  .book-pages:has(.book-gingerbread-page.is-visible,.book-ending-page.is-visible) + .book-gutter { display: none }
+  .book-page-heading h3 { font-size: clamp(2rem,8.7cqw,2.68rem) }
+  .book-page-heading { padding-top: 1rem }
+  .memory-detail { margin-top: .75rem; gap: .85rem }
+  .memory-photo-shelf { width: min(100%,24rem); align-self: center }
+  .book-gingerbread-page .memory-photo-shelf { width: 100% }
+  .memory-photo-button { padding: .36rem }
+  .photo-handwritten-caption { font-size: 1.16rem }
+  .book-handwritten-note { padding-top: .72rem }
+}
+
+/* Individual leaves. Sizes follow the aspect ratios of the actual prints.
+   The same selectors apply inside the temporary front and back faces. */
+[data-composition="opening-trio"] .memory-photo-shelf {
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+}
+[data-composition="opening-trio"] .memory-photo-button:first-child { grid-row: span 2 }
+[data-composition="opening-trio"] .memory-photo-button:last-child { width: 92%; justify-self: start }
+[data-composition="opening-trio"] .memory-copy::first-letter,
+[data-composition="birthday-letter"] .memory-copy::first-letter {
+  float: left;
+  font: 600 3.5rem/.85 var(--title);
+  color: var(--wine);
+  margin: .05em .12em 0 0;
+}
+:is([data-composition="quiet-note"],[data-composition="birthday-letter"],.book-ending-page) .book-page-heading {
+  text-align: center;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+[data-composition="quiet-note"] .memory-copy {
+  text-align: center;
+  font: 600 clamp(1.7rem,8.5cqw,2.4rem)/1.2 var(--title);
+  color: var(--pine);
+  padding-inline: 5%;
+}
+[data-composition="quiet-note"] .book-ephemera {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  margin: 1.15rem auto .3rem;
+  background: url("../assets/art/mark.svg") center/contain no-repeat;
+}
+[data-composition="summer-triptych"] .memory-photo-button:last-child {
+  grid-column: span 2;
+  width: 81%;
+}
+[data-composition="summer-triptych"] .memory-photo-shelf { width: min(92%,20rem); align-self: center }
+[data-composition="summer-triptych"] .memory-photo-button:nth-child(2) { margin-top: 1rem }
+[data-composition="birthday-letter"] .memory-copy {
+  line-height: 1.8;
+  padding: .6rem 4%;
+  font-size: clamp(1.125rem,5cqw,1.3rem);
+}
+[data-composition="birthday-letter"] .book-pressed-flower {
+  display: block;
+  order: 2;
+  width: 6rem;
+  height: 6rem;
+  margin: 1rem 5% 0 auto;
+  background: url("../assets/art/sprig.svg") center/contain no-repeat;
+}
+[data-composition="birthday-letter"] .book-handwritten-note { align-self: flex-start }
+[data-composition="first-chapter"] .book-page-heading { text-align: center }
+[data-composition="first-chapter"] .book-page-ornament {
+  display: block;
+  margin: .18rem auto .66rem;
+  color: var(--wine);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+[data-composition="first-chapter"] .memory-copy { text-align: center }
+[data-composition="city-contact-sheet"] .memory-photo-shelf {
+  align-items: start;
+  gap: .75rem .52rem;
+}
+[data-composition="city-contact-sheet"] .memory-photo-button { padding: .32rem }
+[data-composition="city-contact-sheet"] .photo-handwritten-caption { font-size: 1rem }
+[data-composition="birthday-reel"] .memory-photo-shelf { padding: .75rem; background: #e7dcc6 }
+[data-composition="birthday-reel"] .memory-photo-button { box-shadow: none }
+[data-composition="birthday-reel"] .memory-video { padding: .25rem 0 }
+[data-composition="found-keepsake"] .memory-photo-shelf,
+[data-composition="small-gift"] .memory-photo-shelf,
+[data-composition="gift-story"] .memory-photo-shelf {
+  grid-template-columns: minmax(0,1.32fr) minmax(0,1fr);
+}
+[data-composition="found-keepsake"] .memory-photo-button:first-child { margin-bottom: 20% }
+[data-composition="found-keepsake"] .memory-photo-button:last-child { margin-top: 25% }
+[data-composition="single-snapshot"] .memory-photo-button {
+  width: min(74%, 16rem);
+  margin-right: 10%;
+}
+[data-composition="single-snapshot"] .book-handwritten-note { padding-right: 2% }
+[data-composition="september-pair"] .memory-photo-shelf { grid-template-columns: 1fr; gap: .75rem }
+[data-composition="september-pair"] .memory-photo-button { width: min(77%,15rem); justify-self: start }
+[data-composition="september-pair"] .memory-photo-button + .memory-photo-button { justify-self: end }
+[data-composition="school-contact-sheet"] .memory-photo-shelf { align-items: start }
+[data-composition="school-contact-sheet"] .memory-photo-button { padding: .4rem }
+[data-composition="school-contact-sheet"] .memory-photo-button img { aspect-ratio: 4/3; background: #faf4e9 }
+[data-composition="small-gift"] .memory-photo-shelf { align-items: end; padding-top: .5rem }
+[data-composition="small-gift"] .memory-photo-button:first-child { align-self: start }
+[data-composition="small-gift"] .memory-photo-button + .memory-photo-button { margin-top: 30% }
+[data-composition="gift-story"] .memory-photo-shelf { align-items: start; padding: 1em .75em; border-block: 1px solid var(--line) }
+[data-composition="gift-story"] .book-handwritten-note { align-self: center }
+[data-composition="october-detail"] .memory-photo-button { width: min(66%, 14.5rem); margin-left: 12% }
+[data-composition="october-detail"] .memory-photo-button::before { transform: rotate(6deg) }
+[data-composition="october-detail"] .book-handwritten-note { align-self: flex-start }
+[data-composition="kitchen-sequence"] .memory-photo-shelf {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+}
+[data-composition="kitchen-sequence"] .memory-photo-button:last-child { grid-row: span 2 }
+[data-composition="handmade-evening"] .memory-photo-button:first-child { grid-column: span 2; width: min(87%,15rem) }
+[data-composition="shared-drawing"] .memory-photo-shelf {
+  padding: .75rem;
+  background: #f0e5c9;
+  border: 1px dashed #aa9567;
+}
+[data-composition="shared-drawing"] .book-page-heading { text-align: center }
+[data-composition="winter-portrait-pair"] .memory-photo-button:last-child { margin-top: 3rem }
+[data-composition="winter-portrait-pair"] .book-handwritten-note { align-self: flex-start }
+:is([data-group="ending"],[data-composition^="snow-"],[data-composition="winter-portrait-pair"]) .book-page-paper {
+  background-color: #f4f4eb;
+}
+[data-composition="snow-heart"] .memory-photo-button { width: min(100%, 24rem); padding: .7rem }
+[data-composition="snow-heart"] .memory-photo-button::before { display: none }
+[data-composition="snow-heart"] .memory-photo-button img { aspect-ratio: 4/3 }
+[data-composition="snow-keepsake"] .book-page-heading { margin-top: auto; text-align: center }
+[data-composition="snow-keepsake"] .memory-copy { text-align: center }
+[data-composition="snow-keepsake"] .memory-photo-button { width: min(68%,14rem) }
+[data-composition="snow-keepsake"] .book-handwritten-note { align-self: center }
+.book-gingerbread-page .memory-photo-shelf { align-items: start }
+.book-gingerbread-page .memory-photo-button { padding: .35rem; height: 100% }
+.book-gingerbread-page .memory-photo-button img { aspect-ratio: 4/3 }
+.book-gingerbread-page .book-page-heading, .book-gingerbread-page .memory-copy { text-align: center }
+.book-gingerbread-page .memory-copy { max-width: 41rem; align-self: center }
+.book-ending-page .book-page-paper { text-align: center; padding-bottom: 2rem }
+.book-ending-page .book-page-heading h3 { font-size: clamp(2.4rem,9cqw,5.25rem); color: var(--wine) }
+.book-ending-page .memory-copy { max-width: 32rem; margin-inline: auto; font-size: clamp(1.16rem,4.7cqw,1.55rem) }
+.book-ending-page .book-pressed-flower {
+  display: block;
+  width: min(60%,12.5rem);
+  height: 8.5rem;
+  margin: 1.8rem auto 0;
+  background: url("../assets/art/sprig.svg") center/contain no-repeat;
+}
+.book-ending-page .book-handwritten-note { align-self: center; padding-top: 2rem }
+@container (min-width: 319px) {
+  [data-composition="city-contact-sheet"] .memory-photo-shelf { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@container (min-width: 570px) {
+  .book-gingerbread-page .memory-photo-shelf { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem }
+  .book-gingerbread-page .photo-handwritten-caption { font-size: 1.1rem }
+}
+
+/* Hinges and the shadow moving over the paper. All depth disappears at rest. */
+.book-spread:has(.book-flip-sheet) { perspective: 1900px }
+.book-flip-sheet {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transform-origin: left center;
+}
+.flip-right { left: 50% }
+.flip-left { left: 0; transform-origin: right center }
+.flip-mobile { left: 0; width: 100% }
+.flip-mobile.flip-backward { transform-origin: right center }
+.book-flip-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--ivory);
+  overflow: hidden;
+  box-shadow: 0 4px 24px #25170536;
+}
+.book-flip-face .book-page { min-height: 100% }
+.book-flip-back { transform: rotateY(180deg) }
+.book-flip-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #391f0c44, transparent 12%, #43240512 74%, #fff8df55);
+  opacity: var(--turn-shade,.45);
+}
+@keyframes leafForward {
+  0% { transform: rotateY(0deg) }
+  44% { transform: rotateY(-77deg) }
+  100% { transform: rotateY(-180deg) }
+}
+@keyframes leafBack {
+  0% { transform: rotateY(0deg) }
+  44% { transform: rotateY(77deg) }
+  100% { transform: rotateY(180deg) }
+}
+@keyframes openCover {
+  0% { transform: perspective(1300px) rotateY(0) }
+  78% { opacity: 1 }
+  100% { opacity: 0; transform: perspective(1300px) rotateY(-151deg) }
+}
+@keyframes backCover {
+  from { opacity: 0; transform: perspective(1200px) rotateY(84deg) }
+  to { opacity: 1; transform: none }
+}
+@keyframes uncover {
+  from { opacity: .16; clip-path: inset(0 0 0 46%) }
+  to { opacity: 1; clip-path: inset(0) }
+}
+@keyframes closeSpine {
+  to { transform: perspective(1400px) rotateY(68deg); opacity: 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book-flip-sheet:not(.is-dragging,.is-settling).flip-forward { animation: leafForward var(--page-turn) cubic-bezier(.36,.1,.4,1) both }
+  .book-flip-sheet:not(.is-dragging,.is-settling).flip-backward { animation: leafBack var(--page-turn) cubic-bezier(.36,.1,.4,1) both }
+  .is-opening .book-cover { animation: openCover .78s var(--hinge) both }
+  .is-opening-spread .book-spread { animation: uncover .52s var(--settle) }
+  .is-closing .book-cover { animation: openCover .68s .08s var(--hinge) reverse both }
+  .is-closing .book-spread { animation: closeSpine .64s .1s var(--hinge) both }
+  .is-closing-forward .book-spread { transform-origin: left center }
+  .is-closing-backward .book-spread { transform-origin: right center }
+  .is-revealing-back-forward .book-back-cover { animation: backCover .58s var(--hinge) }
+  .is-returning-from-back .book-back-cover, .is-closing-from-back .book-back-cover { animation: backCover .52s var(--hinge) reverse both }
+  .is-closing-from-back .book-cover { animation: backCover .45s .3s var(--hinge) both }
+  .book-feature-arrive-forward { animation: uncover .55s var(--hinge) }
+  .book-feature-arrive-backward { animation: uncover .55s var(--hinge) }
+}
