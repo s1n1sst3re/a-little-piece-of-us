@@ -25,7 +25,7 @@
     Не удалось загрузить альбом. <button type="button">Попробовать ещё раз</button>
   </aside>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="На главную"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20C9 17 2 13 2 7.5C2 1.5 10 2 12 9C13 2 22 1 22 7C22 13 15 18 10 21"/></svg><span>A little piece of us</span></a>
+    <a class="brand" href="#" aria-label="A little piece of us · На главную"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20C9 17 2 13 2 7.5C2 1.5 10 2 12 9C13 2 22 1 22 7C22 13 15 18 10 21"/></svg><span>A little piece of us</span></a>
     <nav class="nav" aria-label="Навигация">
       <a href="#letter">письмо</a>
       <a href="#memories">книга</a>
@@ -41,11 +41,11 @@
         <div class="eyebrow">a collection of little moments</div>
         <div class="heart-stage" aria-hidden="true">
           <div class="print landscape">
-            <img src="./assets/photos/optimized/17june2026%203-480.webp" width="480" height="360" alt="" decoding="async">
+            <img data-src="./assets/photos/optimized/17june2026%203-480.webp" width="480" height="360" alt="" decoding="async">
           </div>
           <div class="print portrait">
-            <img src="./assets/photos/optimized/26december2026-960.webp"
-              srcset="./assets/photos/optimized/26december2026-480.webp 480w, ./assets/photos/optimized/26december2026-960.webp 960w, ./assets/photos/26december2026.jpg 1280w"
+            <img data-src="./assets/photos/optimized/26december2026-960.webp"
+              data-srcset="./assets/photos/optimized/26december2026-480.webp 480w, ./assets/photos/optimized/26december2026-960.webp 960w, ./assets/photos/26december2026.jpg 1280w"
               sizes="(max-width: 760px) min(61vw, 276px), min(34vw, 410px)" width="1280" height="960" alt="" fetchpriority="high">
             <div class="hero-foot">some moments deserve to stay</div>
           </div>
@@ -130,7 +130,7 @@
           <button class="book-close-button" id="book-close" type="button"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg><span class="tool-label">Закрыть книгу ×</span></button>
         </div>
         <div class="book-cover-wrap">
-          <button class="book-cover" id="book-open" type="button" aria-label="Открыть книгу воспоминаний">
+          <button class="book-cover" id="book-open" type="button">
             <span class="book-cover-spine"></span>
             <span class="book-cover-corner tl" aria-hidden="true"></span><span class="book-cover-corner tr" aria-hidden="true"></span>
             <span class="book-cover-corner bl" aria-hidden="true"></span><span class="book-cover-corner br" aria-hidden="true"></span>
@@ -147,7 +147,7 @@
           <div class="book-pages" id="book-pages"></div>
           <div class="book-gutter" aria-hidden="true"></div>
         </div>
-        <button class="book-back-cover" id="book-back-cover" type="button" aria-label="Закрыть книгу с задней стороны">
+        <button class="book-back-cover" id="book-back-cover" type="button">
           <span class="back-cover-spine" aria-hidden="true"></span>
           <span class="back-cover-frame" aria-hidden="true"></span>
           <span class="back-cover-symbol" aria-hidden="true">✦</span>
@@ -286,7 +286,7 @@
         <section class="final-scroll-wrap" id="final-scroll-wrap" aria-label="Свиток с новогодним письмом">
           <button class="final-scroll-trigger" id="final-scroll-trigger" type="button"
             aria-expanded="false" aria-controls="final-manuscript-paper"
-            aria-label="Потянуть за золотую ниточку и развернуть новогоднее письмо">
+            aria-label="Потяни за ниточку, чтобы развернуть новогоднее письмо">
             <span class="final-scroll-roll" aria-hidden="true">
               <span class="final-scroll-roll-paper"></span>
               <span class="final-scroll-roll-cap final-scroll-roll-cap-left"></span>
@@ -365,6 +365,11 @@
 
     const archive = document.getElementById('archive');
     document.body.dataset.sealed = '';
+    // Keep speculative preloaders from requesting the prints on the invitation screen.
+    for (const print of archive.content.querySelectorAll('img[data-src]')) {
+      if (print.dataset.srcset) print.srcset = print.dataset.srcset;
+      print.src = print.dataset.src;
+    }
     archive.replaceWith(archive.content);
 
     // Individual compositions, bound to the existing chronological memory order.

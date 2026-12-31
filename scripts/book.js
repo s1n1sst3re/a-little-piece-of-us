@@ -180,8 +180,8 @@ export function mountBook({ memories, bookPageCompositions, photoManifest, birth
         : 'нажми, чтобы открыть';
       const arrow = document.createElement('b');
       arrow.textContent = '↗';
+      arrow.setAttribute('aria-hidden', 'true');
       bookCoverOpenHint.replaceChildren(hint + ' ', arrow);
-      bookCover.setAttribute('aria-label', 'Открыть книгу воспоминаний, ' + hint);
     }
     updateBookResumeHint();
 
@@ -279,8 +279,8 @@ export function mountBook({ memories, bookPageCompositions, photoManifest, birth
         const rect = bookStage.getBoundingClientRect();
         const header = document.querySelector('.topbar').getBoundingClientRect().bottom;
         if (opening || rect.top < header - 3 || rect.top > header + 105) {
-            bookStage.scrollIntoView({
-                block: 'start',
+            window.scrollTo({
+                top: window.scrollY + rect.top - header - 8,
                 behavior: opening && !reduced.matches ? 'smooth' : 'instant'
             });
         }
@@ -636,7 +636,6 @@ export function mountBook({ memories, bookPageCompositions, photoManifest, birth
           row.classList.add('is-current');
           row.setAttribute('aria-current', 'page');
         }
-        row.setAttribute('aria-label', 'Перейти к странице ' + (index + 1) + ': ' + item.title);
 
         const number = document.createElement('span');
         number.className = 'book-contents-number';
@@ -673,6 +672,7 @@ export function mountBook({ memories, bookPageCompositions, photoManifest, birth
 
         const arrow = document.createElement('span');
         arrow.className = 'book-contents-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
         arrow.textContent = isCurrent ? '•' : '↗';
         row.append(number, preview, detail, arrow);
 

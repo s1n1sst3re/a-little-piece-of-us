@@ -94,17 +94,19 @@ function mountLetter() {
     paper.classList.add('is-closing');
     envelope.classList.add('closing');
     envelope.classList.remove('open');
-    settleAfter(flap, 'envelopeFlapOpen', 940, () => {
+    // Release the paper's height when it has folded. Waiting for the wax
+    // seal as well would reflow the next section long after the tap.
+    settleAfter(paper, 'unfold', 440, () => {
       const restore = readingHere();
       paper.hidden = true;
       paper.classList.remove('is-closing');
-      envelope.classList.remove('closing');
-      toggle.disabled = close.disabled = false;
-      hint.textContent = 'нажми, чтобы открыть';
-      if (restore) {
-        toggle.focus({ preventScroll: true });
-        window.scrollTo({ top: originalY, behavior: 'instant' });
-      }
+      if (restore) window.scrollTo({ top: originalY, behavior: 'instant' });
+      settleAfter(flap, 'envelopeFlapOpen', 560, () => {
+        envelope.classList.remove('closing');
+        toggle.disabled = close.disabled = false;
+        hint.textContent = 'нажми, чтобы открыть';
+        if (restore && readingHere()) toggle.focus({ preventScroll: true });
+      });
     });
   }
   toggle.addEventListener('click', () => setLetterOpen(true));
@@ -126,8 +128,8 @@ function mountKeepsake() {
   function toggle() {
     const opened = wrap.classList.toggle('is-unrolled');
     trigger.setAttribute('aria-expanded', String(opened));
-    trigger.setAttribute('aria-label', opened ? 'Свернуть новогоднее письмо' : 'Потянуть за ниточку и развернуть новогоднее письмо');
     action.textContent = opened ? 'ЗАПИСКА РАЗВЁРНУТА · СВЕРНУТЬ' : 'ПОТЯНИ ЗА НИТОЧКУ';
+    trigger.setAttribute('aria-label', action.textContent + (opened ? ' новогоднее письмо' : ', чтобы развернуть новогоднее письмо'));
     paper.setAttribute('aria-hidden', String(!opened));
     paper.inert = !opened;
   }

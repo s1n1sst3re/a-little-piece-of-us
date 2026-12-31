@@ -12,6 +12,7 @@
 }
 .memory-section .section-head { padding-inline: 1rem }
 .book-stage {
+  container: bookcase / inline-size;
   overflow-anchor: none;
   margin: 0 auto;
   max-width: 35rem;
@@ -186,7 +187,7 @@
 }
 .book-reading-progress span { height: 100%; background: var(--wine); display: block; transition: width var(--lift) var(--settle) }
 .book-hint { grid-area: hint; font: 500 .875rem/1.5 var(--sans); text-align: center; margin: .875rem 0 0; padding: 0 1rem; color: var(--muted) }
-@media (max-width: 760px) {
+@container bookcase (max-width: 42rem) {
   .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .book-page-count { min-width: 3.75rem; margin-inline: 1.4vw }
 }
@@ -209,6 +210,17 @@
 }
 @media (max-height: 480px) {
   .book-controls { position: relative; top: auto }
+}
+
+@container bookcase (max-width: 42rem) {
+  .book-controls { gap: 1px; padding-inline: 0 }
+  .book-controls button:not(.book-nav-button) { padding-inline: 0 }
+  .book-controls .icon { width: min(1.3rem,28px); height: min(1.3rem,28px) }
+}
+@container bookcase (max-width: 15rem) {
+  .book-controls { display: grid; grid-template-columns: repeat(5,minmax(44px,1fr)); justify-items: center }
+  .book-page-count { grid-area: 2 / 1 / 3 / -1 }
+  .book-contents-button { margin-left: 0 }
 }
 
 /* The open album is a normal flow document, without a scaled or fixed canvas. */

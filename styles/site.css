@@ -162,6 +162,7 @@ a { color: inherit; text-decoration: none }
 /* Compact, opaque navigation keeps live text out of backdrop layers in Safari. */
 .topbar, .nav, .nav a, .brand { display: flex; align-items: center }
 .topbar {
+  container: masthead / inline-size;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -173,7 +174,7 @@ a { color: inherit; text-decoration: none }
   color: var(--pine);
 }
 .brand { min-width: 44px; min-height: 44px; justify-content: center; gap: .65rem; font: italic 600 1.625rem/1 var(--title) }
-.brand .icon { width: 1.75rem; height: 1.75rem; color: var(--wine); transform: rotate(-9deg) }
+.brand .icon { width: min(1.75rem,34px); height: min(1.75rem,34px); color: var(--wine); transform: rotate(-9deg) }
 .brand span { display: none }
 .nav { flex: 1; justify-content: space-evenly; max-width: 35rem; margin-inline: auto }
 .nav a {
@@ -206,6 +207,14 @@ a { color: inherit; text-decoration: none }
 @media (max-width: 22rem) {
   .nav a { font-size: .73rem }
   .topbar { padding-inline: 3px }
+}
+@container masthead (max-width: 40rem) {
+  .brand span { display: none }
+  .nav { max-width: none; justify-content: space-evenly }
+}
+@container masthead (max-width: 17.5rem) {
+  .nav { flex-wrap: wrap }
+  .nav a { flex: 0 0 auto; min-height: min(44px,1.44rem); padding-inline: .2em; white-space: nowrap }
 }
 
 /* Two prints from the album rest on the first postcard. */
@@ -436,7 +445,7 @@ a { color: inherit; text-decoration: none }
   box-shadow: inset 1px 2px 3px #48131fc9, 0 1px 1px #ffbaa399;
 }
 .envelope-seal .icon { width: 51%; height: auto; transform: rotate(-10deg) }
-.envelope-hint { position: absolute; bottom: 9%; color: #6a3a29; font: 600 clamp(1.05rem,5vw,1.43rem)/1.1 var(--hand); transition: opacity .16s }
+.envelope-hint { position: absolute; bottom: 9%; color: #5c3023; background: #f4e3bf var(--fiber); font: 600 clamp(1.05rem,5vw,1.43rem)/1.1 var(--hand); transition: opacity .16s }
 .envelope-art.open .envelope-hint { opacity: 0 }
 .envelope-art.open .envelope-seal { opacity: 0 }
 .envelope-art.open .envelope-flap { z-index: 0; transform: rotateX(180deg) }

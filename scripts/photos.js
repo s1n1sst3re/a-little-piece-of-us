@@ -161,7 +161,7 @@ function makeViewer() {
     }
   }
 
-  function renderLightbox(target) {
+  function renderLightbox(target, retrying = false) {
     if (!items.length) return;
     const id = ++request;
     index = (target + items.length) % items.length;
@@ -194,7 +194,8 @@ function makeViewer() {
       retry.hidden = false;
       caption.textContent = label + ' · не удалось загрузить';
     };
-    image.src = original(item.file);
+    // WebKit can reuse the failed response if a retry uses the very same URL.
+    image.src = original(item.file) + (retrying ? '?retry=' + id : '');
   }
 
   function openLightbox(item, collection, trigger) {
@@ -204,7 +205,7 @@ function makeViewer() {
     renderLightbox(items.indexOf(item));
   }
 
-  retry.addEventListener('click', () => renderLightbox(index));
+  retry.addEventListener('click', () => renderLightbox(index, true));
   prev.addEventListener('click', () => renderLightbox(index - 1));
   next.addEventListener('click', () => renderLightbox(index + 1));
   zoom.addEventListener('click', () => setZoom(!zoomed()));
@@ -325,11 +326,11 @@ function mountGallery(items, openLightbox) {
       tile.type = 'button';
       const { date, title } = labelFor(item);
       tile.dataset.search = normalize([item.caption, date, item.date].join(' '));
-      tile.setAttribute('aria-label', 'Открыть фотографию: ' + date + ', ' + title);
       const frame = part('span', 'book-gallery-frame');
-      const img = thumbnail(item.file, item.caption, '(max-width: 480px) 46vw, 260px');
+      const img = thumbnail(item.file, '', '(max-width: 480px) 46vw, 260px');
       const number = part('span', 'book-gallery-number', String(index + 1).padStart(2, '0'));
       const view = part('span', 'book-gallery-view', '↗');
+      view.setAttribute('aria-hidden', 'true');
       frame.append(img, number, view);
       const caption = part('span', 'book-gallery-caption');
       caption.append(part('small', 'book-gallery-date', date), part('span', 'book-gallery-title', title));
@@ -359,14 +360,14 @@ export function mountPhotos({ memories, photoManifest, randomPhotoManifest }) {
     const button = part('button', isBook ? 'memory-photo-button' : 'tree-ornament');
     button.type = 'button';
     button.style.setProperty('--photo-index', String(index));
-    button.setAttribute('aria-label', 'Открыть фотографию: ' + (photo.caption || photo.file));
-    const img = preview(photo.file, photo.caption || 'Фотография из архива');
+    const img = preview(photo.file, isBook ? '' : photo.caption || 'Фотография из архива');
     button.appendChild(img);
     if (isBook) {
       const {date, title} = labelFor(photo);
       button.append(part('span', 'photo-date-label', date), part('span', 'photo-handwritten-caption', title));
       resize.observe(img);
     } else {
+      button.setAttribute('aria-label', 'Открыть фотографию ' + (index + 1) + ' из ' + ornaments.length + ' · ' + photo.caption);
       const cap = part('span', 'bauble-cap');
       cap.setAttribute('aria-hidden', 'true');
       button.appendChild(cap);
