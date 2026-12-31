@@ -14,6 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
   <style>
+    [hidden] { display:none !important; }
 
     :root {
       color-scheme: dark;
@@ -2236,8 +2237,8 @@
       z-index: 0;
       pointer-events: none;
       top: -160px;
-      left: -5%;
-      right: -5%;
+      left: 0;
+      right: 0;
       height: 310px;
       background:
         radial-gradient(ellipse at 13% 56%, rgba(235,190,103,.24), transparent 30%);
@@ -15210,8 +15211,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#354b36 0%,transparent 38rem),
         button.disabled = false;
         button.classList.add('is-ready');
         button.addEventListener('click', function () {
-          const memoryItems = photoItems.filter(function (item) { return item.isMemory; });
-          openLightbox(memoryItems.indexOf(photoItem), memoryItems);
+          const collection = photoItems.filter(item => item.isMemory === photoItem.isMemory);
+          openLightbox(collection.indexOf(photoItem), collection);
         });
       }, { once: true });
 
@@ -15434,10 +15435,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#354b36 0%,transparent 38rem),
         tile.append(frame, caption);
         tile.setAttribute('aria-label', 'Открыть фотографию: ' + date.textContent + ', ' + title.textContent);
         tile.addEventListener('click', function () {
-          const indexInArchive = memoryItems.indexOf(item);
-          if (indexInArchive >= 0) {
-            openLightbox(indexInArchive, memoryItems);
-          }
+          const selection = memoryItems.filter((photo, i) => !bookGalleryGrid.children[i].hidden);
+          openLightbox(selection.indexOf(item), selection);
         });
         bookGalleryGrid.appendChild(tile);
       });
@@ -15453,7 +15452,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#354b36 0%,transparent 38rem),
           tile.hidden = !show;
           if (show) visible += 1;
         });
-        total.textContent = visible + (visible === 1 ? ' фотография' : visible >= 2 && visible <= 4 ? ' фотографии' : ' фотографий');
+        const form = new Intl.PluralRules('ru').select(visible);
+        total.textContent = visible + (form === 'one' ? ' фотография' : form === 'few' ? ' фотографии' : ' фотографий');
         empty.hidden = visible !== 0;
       }
       search.oninput = filterGalleryItems;
@@ -15495,12 +15495,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#354b36 0%,transparent 38rem),
 
     function focusModalStart(dialog, target) {
       if (!dialog || !target) return;
-      const moveFocus = function () {
-        if (dialog.classList.contains('open')) target.focus({ preventScroll: true });
-      };
-      moveFocus();
-      // Keyboard activation can restore focus to the activating button after its click event.
-      window.setTimeout(moveFocus, 50);
+      if (dialog.classList.contains('open')) target.focus({ preventScroll: true });
     }
 
     function getOpenModalDialog() {
@@ -15631,6 +15626,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#354b36 0%,transparent 38rem),
     function revealLetterAfterEnvelope(sequence, continueButton) {
       if (sequence !== letterOpenSequence || !envelopeArt.classList.contains('open')) return;
       letterPaper.hidden = false;
+      letterToggle.querySelector('.envelope-hint').textContent = 'письмо открыто';
       if (continueButton) continueButton.hidden = false;
       requestAnimationFrame(function () {
         if (sequence === letterOpenSequence && envelopeArt.classList.contains('open')) {
