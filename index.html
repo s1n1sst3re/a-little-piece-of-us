@@ -13438,6 +13438,48 @@
       .book-flip-sheet,.book-cover,.letter-paper { animation:none !important; transition:none !important; }
     }
 
+  
+    /* Reading surface: no permanent 3D context or rasterized transforms.
+       Perspective belongs to the moving leaf, not the live text. */
+    #memory-book-stage, #memory-book-stage #book-spread, #book-pages {
+      transform-style:flat !important;
+      -webkit-transform-style:flat !important;
+    }
+    #memory-book-stage.is-open:not(.is-opening-spread):not(.is-closing) {
+      perspective:none !important; transform:none !important;
+      filter:none !important; will-change:auto !important;
+    }
+    #memory-book-stage #book-spread { perspective:1900px; }
+    #memory-book-stage.is-open:not(.is-opening-spread):not(.is-closing) #book-spread:not(:has(> .book-flip-sheet)) {
+      perspective:none !important;
+    }
+    #book-pages, #book-pages > .book-page, #book-pages > .book-page .book-page-paper,
+    #book-pages > .book-page .memory-detail, #book-pages > .book-page .memory-photo-button,
+    #book-pages > .book-page .memory-photo-button img {
+      transform:none !important; filter:none !important;
+      backface-visibility:visible !important; -webkit-backface-visibility:visible !important;
+      transform-style:flat !important; will-change:auto !important;
+    }
+    #book-pages > .book-page.is-visible { animation:none !important; opacity:1 !important; }
+    #book-pages > .book-page.book-feature-arrive-forward,
+    #book-pages > .book-page.book-feature-arrive-backward {
+      animation: sharpPageArrival .24s ease-out both !important;
+    }
+    @keyframes sharpPageArrival { from { opacity:.65; } to { opacity:1; } }
+    .site-reveal.is-in-view { transform:none !important; filter:none !important; }
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    @media (max-width:760px) {
+      .topbar { padding-top:max(12px,env(safe-area-inset-top)) !important; }
+      .topbar.is-scrolled { padding-top:max(8px,env(safe-area-inset-top)) !important; }
+      .book-controls { padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+      #memory-book-stage { touch-action:pan-y pinch-zoom; }
+      #book-pages > .book-page .memory-detail { overflow-wrap:anywhere; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #book-pages > .book-page.book-feature-arrive-forward,
+      #book-pages > .book-page.book-feature-arrive-backward { animation:none !important; }
+    }
+
   </style>
 </head>
 <body>
